@@ -1,0 +1,85 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Vet & Build (linux/amd64)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.22'
+          cache: true
+
+      - name: Go env
+        run: go version && go env GOOS GOARCH CGO_ENABLED
+
+      - name: Verify modules
+        run: go mod verify
+
+      - name: Go vet
+        run: go vet ./...
+
+      - name: Build daemon
+        run: go build ./cmd/sil-cloud
+
+      - name: Build all packages
+        run: go build ./...
+
+      - name: Smoke test (version & help)
+        run: |
+          ./sil-cloud version
+          ./sil-cloud help
+
+  cross:
+    name: Cross-build (linux/arm64 · Termux)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.22'
+          cache: true
+
+      - name: Build arm64 binary
+        env:
+          CGO_ENABLED: '0'
+          GOOS: linux
+          GOARCH: arm64
+        run: go build -trimpath -ldflags "-s -w" -o sil-cloud-linux-arm64 ./cmd/sil-cloud
+
+      - name: Build amd64 binary
+        env:
+          CGO_ENABLED: '0'
+          GOOS: linux
+          GOARCH: amd64
+        run: go build -trimpath -ldflags "-s -w" -o sil-cloud-linux-amd64 ./cmd/sil-cloud
+
+      - name: Upload binaries
+        uses: actions/upload-artifact@v4
+        with:
+          name: sil-cloud-binaries
+          path: |
+            sil-cloud-linux-amd64
+            sil-cloud-linux-arm64
+          if-no-files-found: error
+          retention-days: 7

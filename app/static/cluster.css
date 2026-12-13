@@ -1,0 +1,76 @@
+/* SIL Cloud — стили кластера устройств и модалки «Интеграции и узлы».
+   Часть фиксированной чёрно-белой темы; подключается после style.css
+   и переиспользует его переменные. */
+
+.nodes-bar {
+	position: sticky; top: var(--top-h); z-index: 19;
+	display: flex; gap: 8px; align-items: center; flex-wrap: nowrap;
+	overflow-x: auto; padding: 10px 16px;
+	background: var(--glass);
+	backdrop-filter: blur(16px);
+	-webkit-backdrop-filter: blur(16px);
+	border-bottom: 1px solid var(--border);
+	scrollbar-width: thin;
+}
+
+.node-pill {
+	appearance: none; display: inline-flex; align-items: center; gap: 8px;
+	border: 1px solid var(--border); background: rgba(255, 255, 255, 0.04); color: var(--text);
+	border-radius: 999px; padding: 7px 14px; cursor: pointer; flex: none;
+	font-family: var(--font-sans);
+	max-width: 320px; transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+.node-pill:hover { border-color: var(--border-hover); background: rgba(255, 255, 255, 0.08); }
+.node-pill.active {
+	border-color: #ffffff; background: #ffffff; color: #050505;
+}
+.node-pill.active:hover { box-shadow: var(--glow); }
+.node-pill.active .node-name { color: #050505; font-weight: 700; }
+.node-pill.active .node-meta { color: rgba(5, 5, 5, 0.55); }
+.node-pill.offline { opacity: 0.7; }
+.node-pill.offline.active { opacity: 1; }
+
+.node-dot { width: 9px; height: 9px; border-radius: 50%; flex: none; display: inline-block; }
+.node-dot.on { background: var(--ok); box-shadow: 0 0 8px rgba(50, 215, 75, 0.55); animation: pulse 2s infinite; }
+.node-dot.off { background: var(--danger); box-shadow: 0 0 8px rgba(255, 69, 58, 0.5); }
+
+.node-name { font-size: 13px; font-weight: 600; white-space: nowrap; letter-spacing: -0.01em; }
+.node-meta {
+	font-size: 11px; color: var(--muted); white-space: nowrap;
+	overflow: hidden; text-overflow: ellipsis; max-width: 190px;
+}
+.node-action { flex: none; }
+
+.cluster-panel { border-left: 3px solid #ffffff; }
+
+.tabs { display: flex; gap: 6px; padding: 14px 18px 0; flex-wrap: wrap; }
+.tab {
+	appearance: none; border: 1px solid var(--border);
+	background: rgba(255, 255, 255, 0.04); color: var(--muted); cursor: pointer;
+	font-family: var(--font-sans); font-size: 13px; font-weight: 600; padding: 8px 15px;
+	border-radius: 999px;
+	transition: border-color 0.15s, background 0.15s, color 0.15s, box-shadow 0.15s;
+}
+.tab:hover { border-color: var(--border-hover); color: var(--text); }
+.tab.active { background: #ffffff; color: #050505; border-color: #ffffff; font-weight: 700; }
+.tab.active:hover { box-shadow: var(--glow); }
+
+.tab-pane { display: grid; gap: 12px; }
+.node-rows { display: grid; gap: 8px; }
+.node-row {
+	display: grid; grid-template-columns: 1fr 1.5fr 1fr 36px 36px;
+	gap: 6px; align-items: center;
+}
+.node-row input { font-size: 12px; }
+.kind-checks { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.kind-row { font-size: 12px; }
+
+@media (max-width: 680px) {
+	.nodes-bar { padding: 8px 12px; }
+	.node-meta { display: none; }
+	.node-row { grid-template-columns: 1fr 1fr 34px 34px; }
+	.node-row input:nth-child(3) { grid-column: 1 / -1; }
+	.kind-checks { grid-template-columns: 1fr; }
+	.tabs { padding: 10px 12px 0; }
+	.tab { font-size: 12px; padding: 7px 12px; }
+}

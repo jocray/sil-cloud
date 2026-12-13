@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="100%" height="100%" role="img" aria-label="SIL Cloud">
+  <g fill="none"
+     stroke="currentColor"
+     stroke-width="10"
+     stroke-linecap="round"
+     stroke-linejoin="round">
+    <path d="M 49 34
+             C 37 34 27 40 27 50
+             C 27 60 49 60 49 70
+             C 49 80 39 86 27 86" />
+
+
+    <path d="M 61 34 V 86" />
+
+    <path d="M 73 34 V 86 H 93" />
+  </g>
+</svg>

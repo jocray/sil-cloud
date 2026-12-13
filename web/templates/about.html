@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<meta name="color-scheme" content="dark">
+	<meta name="theme-color" content="#050505">
+	<title data-ru="О проекте — SIL Cloud" data-en="About — SIL Cloud">О проекте — SIL Cloud</title>
+	<meta name="description" content="Зачем нужен SIL Cloud: личное мини-облако для ваших проектов, локации с лимитами ресурсов, присмотр за проектами и честное сравнение с Docker."
+		data-ru-content="Зачем нужен SIL Cloud: личное мини-облако для ваших проектов, локации с лимитами ресурсов, присмотр за проектами и честное сравнение с Docker."
+		data-en-content="Why SIL Cloud exists: a personal mini-cloud for your projects, locations with resource limits, project supervision and an honest Docker comparison.">
+	<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='24' fill='%23ffffff'/%3E%3Cg fill='none' stroke='%23050505' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M49 34C37 34 27 40 27 50C27 60 49 60 49 70C49 80 39 86 27 86'/%3E%3Cpath d='M61 34V86'/%3E%3Cpath d='M73 34V86H93'/%3E%3C/g%3E%3C/svg%3E">
+	<link rel="stylesheet" href="../css/base.css">
+	<link rel="stylesheet" href="../css/layout.css">
+	<link rel="stylesheet" href="../css/components.css">
+</head>
+<body>
+	<a class="skip-link" href="#main" data-ru="Перейти к содержимому" data-en="Skip to content">Перейти к содержимому</a>
+	<header class="site-header" id="top">
+		<div class="header-inner">
+			<a class="brand" href="../index.html" aria-label="SIL Cloud">
+				<span class="brand-mark"><img src="../image/logo/silcloud.svg" alt="" width="120" height="120"></span>
+				<span class="brand-text">
+					<span class="brand-name">SIL Cloud</span>
+					<span class="brand-tag" data-ru="JOCRAY Lab · микро-оркестратор" data-en="JOCRAY Lab · micro-orchestrator">JOCRAY Lab · микро-оркестратор</span>
+				</span>
+			</a>
+			<nav class="site-nav" id="siteNav" aria-label="Основная навигация"
+				data-ru-aria-label="Основная навигация" data-en-aria-label="Main navigation">
+				<a href="../index.html" data-ru="Главная" data-en="Home">Главная</a>
+				<a href="about.html" data-ru="О проекте" data-en="About">О проекте</a>
+				<a href="possibilities.html" data-ru="Возможности" data-en="Features">Возможности</a>
+				<a href="documentation.html" data-ru="Документация" data-en="Docs">Документация</a>
+				<a class="nav-github" href="https://github.com/jocray/sil-cloud" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+			</nav>
+			<div class="header-actions">
+				<div class="lang-switch" role="group" aria-label="Язык страницы"
+					data-ru-aria-label="Язык страницы" data-en-aria-label="Page language">
+					<button type="button" class="lang-btn active" data-lang="ru" aria-pressed="true">RU</button>
+					<button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+				</div>
+				<button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="siteNav"
+					aria-label="Открыть меню" data-ru-aria-label="Открыть меню" data-en-aria-label="Open menu">
+					<span></span><span></span><span></span>
+				</button>
+			</div>
+		</div>
+	</header>
+	<main id="main">
+		<div class="page-head">
+			<p class="kicker" data-ru="О проекте" data-en="About">О проекте</p>
+			<h1 data-ru="Several Independent Locations" data-en="Several Independent Locations">Several Independent Locations</h1>
+			<p class="section-lead"
+				data-ru="Название расшифровывается просто: «несколько независимых мест». Каждый ваш проект получает своё место на устройстве — папку, команду запуска и долю ресурсов — и живёт рядом с другими, не мешая им. А вы видите всё в одной консоли: с ноутбука, сервера или смартфона."
+				data-en="The name spells out the idea: several independent locations. Each of your projects gets its own place on the device — a folder, a launch command and a share of resources — and lives next to the others without getting in their way. You see everything in one console: on a laptop, a server or a phone.">Название расшифровывается просто: «несколько независимых мест». Каждый ваш проект получает своё место на устройстве — папку, команду запуска и долю ресурсов — и живёт рядом с другими, не мешая им. А вы видите всё в одной консоли: с ноутбука, сервера или смартфона.</p>
+		</div>
+		<section class="section" id="concept">
+			<div class="section-head reveal">
+				<h2 data-ru="Локация — ваш проект со своим уголком" data-en="A location is your project with its own corner">Локация — ваш проект со своим уголком</h2>
+			</div>
+			<div class="about-grid">
+				<div class="about-text reveal">
+					<p data-ru="Представьте: на старом ноутбуке крутится Telegram-бот, на домашнем сервере — парсер цен, а телефон в Termux синхронизирует заметки. Раньше это были три отдельных хозяйства с тремя способами запуска и тремя местами, где что-то может сломаться. В SIL Cloud это три локации в одной консоли: у каждой свои файлы, своя команда, свои лимиты памяти и процессора, свои логи."
+						data-en="Picture this: a Telegram bot runs on an old laptop, a price scraper on a home server, and a phone with Termux syncs your notes. It used to be three separate setups with three launch rituals and three places for things to break. In SIL Cloud these are three locations in one console: each with its own files, command, memory/CPU limits and logs.">Представьте: на старом ноутбуке крутится Telegram-бот, на домашнем сервере — парсер цен, а телефон в Termux синхронизирует заметки. Раньше это были три отдельных хозяйства с тремя способами запуска и тремя местами, где что-то может сломаться. В SIL Cloud это три локации в одной консоли: у каждой свои файлы, своя команда, свои лимиты памяти и процессора, свои логи.</p>
+					<p data-ru="Все данные живут в одной папке на устройстве. Резервная копия — обычное копирование этой папки, а отдельный проект можно упаковать в один архив и перенести куда угодно. Никаких баз данных, внешних сервисов и обязательной регистрации."
+						data-en="All data lives in a single folder on the device. A backup is just copying that folder, and any single project can be packed into one archive and moved anywhere. No databases, no external services, no mandatory sign-ups.">Все данные живут в одной папке на устройстве. Резервная копия — обычное копирование этой папки, а отдельный проект можно упаковать в один архив и перенести куда угодно. Никаких баз данных, внешних сервисов и обязательной регистрации.</p>
+				</div>
+				<ul class="stats reveal">
+					<li><b>1</b><span data-ru="папка — весь проект целиком" data-en="folder holds the whole project">папка — весь проект целиком</span></li>
+					<li><b>1</b><span data-ru="архив — и проект переезжает" data-en="archive moves it anywhere">архив — и проект переезжает</span></li>
+					<li><b>0</b><span data-ru="общих настроек между проектами" data-en="shared settings between projects">общих настроек между проектами</span></li>
+					<li><b>24/7</b><span data-ru="присмотр и авто-перезапуск" data-en="supervision &amp; auto-restart">присмотр и авто-перезапуск</span></li>
+				</ul>
+			</div>
+		</section>
+		<section class="section" id="how">
+			<div class="section-head reveal">
+				<h2 data-ru="Как это работает" data-en="How it works">Как это работает</h2>
+				<p class="section-lead" data-ru="Один файл делает работу целой команды инструментов — и ничего не нужно устанавливать рядом."
+					data-en="One file does the job of a whole toolchain — and nothing else needs to be installed.">Один файл делает работу целой команды инструментов — и ничего не нужно устанавливать рядом.</p>
+			</div>
+			<ol class="steps">
+				<li class="reveal">
+					<span class="step-num">01</span>
+					<h3 data-ru="Вы запускаете SIL Cloud" data-en="You launch SIL Cloud">Вы запускаете SIL Cloud</h3>
+					<p data-ru="На ноутбуке, сервере или смартфоне. Он поднимает консоль в браузере и берёт на себя запуск, остановку и наблюдение за проектами."
+						data-en="On a laptop, a server or a phone. It brings up the console in your browser and takes over starting, stopping and watching your projects.">На ноутбуке, сервере или смартфоне. Он поднимает консоль в браузере и берёт на себя запуск, остановку и наблюдение за проектами.</p>
+				</li>
+				<li class="reveal">
+					<span class="step-num">02</span>
+					<h3 data-ru="Проекты живут в локациях" data-en="Projects live in locations">Проекты живут в локациях</h3>
+					<p data-ru="Загрузите файлы через браузер, задайте команду и лимиты. SIL Cloud сам найдёт свободный порт и даст проекту аккуратную ссылку."
+						data-en="Upload files through the browser, set the command and limits. SIL Cloud finds a free port itself and gives the project a tidy link.">Загрузите файлы через браузер, задайте команду и лимиты. SIL Cloud сам найдёт свободный порт и даст проекту аккуратную ссылку.</p>
+				</li>
+				<li class="reveal">
+					<span class="step-num">03</span>
+					<h3 data-ru="Вы просто смотрите" data-en="You just watch">Вы просто смотрите</h3>
+					<p data-ru="Карточки показывают состояние, расход ресурсов и живые логи. Если проект упал — он поднимется сам, а вам придёт уведомление в Telegram."
+						data-en="Cards show the state, resource usage and live logs. If a project crashes, it restarts on its own and you get a Telegram notification.">Карточки показывают состояние, расход ресурсов и живые логи. Если проект упал — он поднимется сам, а вам придёт уведомление в Telegram.</p>
+				</li>
+			</ol>
+			<ol class="doc-list reveal">
+				<li data-ru="Веб-консоль: карточки проектов, живые логи, файловый менеджер и лента событий — всё в браузере, без установки приложений."
+					data-en="Web console: project cards, live logs, a file manager and an event feed — all in the browser, no apps to install.">Веб-консоль: карточки проектов, живые логи, файловый менеджер и лента событий — всё в браузере, без установки приложений.</li>
+				<li data-ru="Ссылки на проекты: показывайте демо по ссылке, а не по IP-адресу с портом."
+					data-en="Project links: share a demo by a link, not by an IP address with a port.">Ссылки на проекты: показывайте демо по ссылке, а не по IP-адресу с портом.</li>
+				<li data-ru="Присмотр: автозапуск при старте, авто-перезапуск после аварий, честные лимиты памяти и процессора."
+					data-en="Supervision: auto-start on boot, auto-restart after crashes, honest memory and CPU limits.">Присмотр: автозапуск при старте, авто-перезапуск после аварий, честные лимиты памяти и процессора.</li>
+				<li data-ru="Кластер: ноутбук, сервер и телефон объединяются в одну консоль с общей сводкой ресурсов."
+					data-en="Cluster: a laptop, a server and a phone join one console with a shared resource summary.">Кластер: ноутбук, сервер и телефон объединяются в одну консоль с общей сводкой ресурсов.</li>
+				<li data-ru="Telegram: уведомления о проблемах и управление проектами прямо из чата."
+					data-en="Telegram: problem alerts and project control right from the chat.">Telegram: уведомления о проблемах и управление проектами прямо из чата.</li>
+				<li data-ru="Переезд: любой проект упаковывается в один архив и разворачивается на другом устройстве."
+					data-en="Migration: any project packs into one archive and unpacks on another device.">Переезд: любой проект упаковывается в один архив и разворачивается на другом устройстве.</li>
+			</ol>
+		</section>
+		<section class="section" id="supervisor">
+			<div class="section-head reveal">
+				<h2 data-ru="Присмотр за проектами" data-en="Project supervision">Присмотр за проектами</h2>
+				<p class="section-lead" data-ru="Каждый проект всегда в одном из понятных состояний — они видны на карточке в консоли."
+					data-en="Every project is always in one of a few clear states — you can see them on the card in the console.">Каждый проект всегда в одном из понятных состояний — они видны на карточке в консоли.</p>
+			</div>
+			<table class="doc-table reveal">
+				<thead><tr><th data-ru="Состояние" data-en="State">Состояние</th><th data-ru="Что это значит" data-en="What it means">Что это значит</th></tr></thead>
+				<tbody>
+					<tr><td data-ru="Работает" data-en="Running">Работает</td><td data-ru="Проект запущен, ссылка открывается, ресурсы под наблюдением" data-en="The project is up, the link opens, resources are being watched">Проект запущен, ссылка открывается, ресурсы под наблюдением</td></tr>
+					<tr><td data-ru="Остановлена" data-en="Stopped">Остановлена</td><td data-ru="Выключена вами или завершилась сама, без ошибок" data-en="Turned off by you or finished on its own, without errors">Выключена вами или завершилась сама, без ошибок</td></tr>
+					<tr><td data-ru="Останавливается" data-en="Stopping">Останавливается</td><td data-ru="Завершается аккуратно: даём проекту время сохранить данные" data-en="Shutting down gracefully: the project gets time to save its data">Завершается аккуратно: даём проекту время сохранить данные</td></tr>
+					<tr><td data-ru="Авария" data-en="Crashed">Авария</td><td data-ru="Проект упал или превысил лимит памяти — причина видна в логах" data-en="The project crashed or exceeded its memory limit — the reason is in the logs">Проект упал или превысил лимит памяти — причина видна в логах</td></tr>
+				</tbody>
+			</table>
+			<ol class="doc-list reveal">
+				<li data-ru="Автозапуск: отмеченные проекты поднимаются сами, когда устройство включается и SIL Cloud стартует."
+					data-en="Auto-start: marked projects come up on their own when the device boots and SIL Cloud starts.">Автозапуск: отмеченные проекты поднимаются сами, когда устройство включается и SIL Cloud стартует.</li>
+				<li data-ru="Авто-перезапуск: после аварии проект поднимается снова — сначала через секунду, потом с нарастающими паузами до полуминуты, чтобы не «молотить» впустую."
+					data-en="Auto-restart: after a crash the project comes back — first in a second, then with growing pauses up to half a minute, so it does not hammer in vain.">Авто-перезапуск: после аварии проект поднимается снова — сначала через секунду, потом с нарастающими паузами до полуминуты, чтобы не «молотить» впустую.</li>
+				<li data-ru="Ручная остановка — это решение: вы остановили проект сами, и никто не запустит его обратно без вашей команды."
+					data-en="A manual stop is a decision: you stopped the project yourself, and nothing will start it again without your command.">Ручная остановка — это решение: вы остановили проект сами, и никто не запустит его обратно без вашей команды.</li>
+				<li data-ru="Каждое событие — запуск, остановка, авария, перезапуск — попадает в ленту с точным временем. Всегда понятно, что и когда произошло."
+					data-en="Every event — start, stop, crash, restart — lands in the feed with an exact timestamp. You always know what happened and when.">Каждое событие — запуск, остановка, авария, перезапуск — попадает в ленту с точным временем. Всегда понятно, что и когда произошло.</li>
+			</ol>
+		</section>
+		<section class="section" id="watchdog">
+			<div class="section-head reveal">
+				<h2 data-ru="Память и процессор — по-честному" data-en="Memory and CPU, honestly">Память и процессор — по-честному</h2>
+				<p class="section-lead" data-ru="Каждому проекту — своя доля. SIL Cloud проверяет потребление каждые пару секунд и вмешивается, когда границы нарушены."
+					data-en="Every project gets its own share. SIL Cloud checks usage every couple of seconds and steps in when the boundaries are crossed.">Каждому проекту — своя доля. SIL Cloud проверяет потребление каждые пару секунд и вмешивается, когда границы нарушены.</p>
+			</div>
+			<div class="about-text reveal">
+				<p data-ru="Память: если проект съел больше выделенного, SIL Cloud аккуратно его останавливает, записывает причину и — если включён авто-перезапуск — поднимает заново. Бот с утечкой памяти больше не утянет за собой весь домашний сервер."
+					data-en="Memory: if a project eats more than it was given, SIL Cloud stops it gracefully, records the reason and — if auto-restart is on — brings it back. A bot with a memory leak will no longer drag the whole home server down with it.">Память: если проект съел больше выделенного, SIL Cloud аккуратно его останавливает, записывает причину и — если включён авто-перезапуск — поднимает заново. Бот с утечкой памяти больше не утянет за собой весь домашний сервер.</p>
+				<p data-ru="Процессор: задайте долю — например, половину ядра — и проект, который разогнался сверх квоты, будет мягко притормаживаться. Парсер не помешает медиасерверу, аHeavy задача не «съест» весь ноутбук."
+					data-en="CPU: set a share — say, half a core — and a project that runs beyond its quota gets gently slowed down. A scraper will not disturb the media server, and a heavy job will not eat the whole laptop.">Процессор: задайте долю — например, половину ядра — и проект, который разогнался сверх квоты, будет мягко притормаживаться. Парсер не помешает медиасерверу, а тяжёлая задача не «съест» весь ноутбук.</p>
+				<p data-ru="Консоль показывает две шкалы: сколько зарезервировано лимитами и сколько потребляется на самом деле. Если сумма лимитов больше, чем есть у устройства, вы увидите честное предупреждение — работать так можно, но осознанно. Наблюдение можно отключить для проектов, которым нужна полная свобода."
+					data-en="The console shows two meters: what is reserved by limits and what is actually consumed. If the sum of limits exceeds what the device has, you get an honest warning — it works, but you should know. Watching can be turned off for projects that need full freedom.">Консоль показывает две шкалы: сколько зарезервировано лимитами и сколько потребляется на самом деле. Если сумма лимитов больше, чем есть у устройства, вы увидите честное предупреждение — работать так можно, но осознанно. Наблюдение можно отключить для проектов, которым нужна полная свобода.</p>
+			</div>
+		</section>
+		<section class="section" id="docker">
+			<div class="section-head reveal">
+				<h2 data-ru="SIL Cloud и Docker: честное сравнение" data-en="SIL Cloud vs Docker: an honest comparison">SIL Cloud и Docker: честное сравнение</h2>
+			</div>
+			<table class="doc-table reveal">
+				<thead><tr><th data-ru="Аспект" data-en="Aspect">Аспект</th><th>Docker</th><th>SIL Cloud</th></tr></thead>
+				<tbody>
+					<tr><td data-ru="Что установить" data-en="What to install">Что установить</td><td data-ru="Движок контейнеров и службы" data-en="A container engine and services">Движок контейнеров и службы</td><td data-ru="Один файл — и всё работает" data-en="One file — and everything works">Один файл — и всё работает</td></tr>
+					<tr><td data-ru="Как выглядит проект" data-en="What a project looks like">Как выглядит проект</td><td data-ru="Образ, который нужно собрать" data-en="An image you have to build">Образ, который нужно собрать</td><td data-ru="Папка с файлами и командой запуска" data-en="A folder with files and a launch command">Папка с файлами и командой запуска</td></tr>
+					<tr><td data-ru="Изоляция" data-en="Isolation">Изоляция</td><td data-ru="Полная: своя файловая система и сеть" data-en="Full: its own file system and network">Полная: своя файловая система и сеть</td><td data-ru="Общая машина: своё пространство, но без «стен»" data-en="Shared machine: its own space, but no walls">Общая машина: своё пространство, но без «стен»</td></tr>
+					<tr><td data-ru="Лимиты ресурсов" data-en="Resource limits">Лимиты ресурсов</td><td data-ru="Жёсткие ограничения на уровне системы" data-en="Hard limits enforced by the system">Жёсткие ограничения на уровне системы</td><td data-ru="Наблюдение и мягкое вмешательство при превышении" data-en="Watching and gentle intervention when exceeded">Наблюдение и мягкое вмешательство при превышении</td></tr>
+					<tr><td data-ru="Права" data-en="Privileges">Права</td><td data-ru="Обычно нужны права администратора" data-en="Usually needs administrator privileges">Обычно нужны права администратора</td><td data-ru="Обычный пользователь, работает и на телефоне" data-en="A regular user, works on a phone too">Обычный пользователь, работает и на телефоне</td></tr>
+					<tr><td data-ru="Запуск проекта" data-en="Launching a project">Запуск проекта</td><td data-ru="Сборка образа и команды контейнера" data-en="Building an image and container commands">Сборка образа и команды контейнера</td><td data-ru="Загрузили файлы — нажали «Старт»" data-en="Upload the files — press Start">Загрузили файлы — нажали «Старт»</td></tr>
+				</tbody>
+			</table>
+			<p class="callout reveal"
+				data-ru="Вывод: SIL Cloud — про удобство и присмотр за вашим собственным кодом на ваших устройствах. Для запуска недоверенных программ нужна настоящая изоляция — контейнеры или виртуальные машины. Мы говорим об этом прямо, а не прячем в мелкий шрифт."
+				data-en="Bottom line: SIL Cloud is about convenience and supervision for your own code on your own devices. Running untrusted programs requires real isolation — containers or virtual machines. We say this openly instead of hiding it in fine print.">Вывод: SIL Cloud — про удобство и присмотр за вашим собственным кодом на ваших устройствах. Для запуска недоверенных программ нужна настоящая изоляция — контейнеры или виртуальные машины. Мы говорим об этом прямо, а не прячем в мелкий шрифт.</p>
+		</section>
+		<section class="section" id="security">
+			<div class="section-head reveal">
+				<h2 data-ru="Спокойствие и ваши данные" data-en="Peace of mind and your data">Спокойствие и ваши данные</h2>
+			</div>
+			<ol class="doc-list reveal">
+				<li data-ru="Консоль защищена токеном: без него никто не увидит ваши проекты и не сможет ими управлять. По умолчанию консоль доступна только с самого устройства."
+					data-en="The console is protected by a token: without it no one can see or control your projects. By default the console is reachable only from the device itself.">Консоль защищена токеном: без него никто не увидит ваши проекты и не сможет ими управлять. По умолчанию консоль доступна только с самого устройства.</li>
+				<li data-ru="Файлы проектов не выходят за свою папку: загрузка, скачивание и удаление ограничены пространством локации."
+					data-en="Project files never leave their folder: uploads, downloads and deletions are confined to the location's space.">Файлы проектов не выходят за свою папку: загрузка, скачивание и удаление ограничены пространством локации.</li>
+				<li data-ru="Импортированные проекты никогда не запускаются сами: сначала вы смотрите команду и настройки, потом решаете, стартовать ли."
+					data-en="Imported projects never start on their own: first you review the command and settings, then you decide whether to start.">Импортированные проекты никогда не запускаются сами: сначала вы смотрите команду и настройки, потом решаете, стартовать ли.</li>
+				<li data-ru="Telegram-бот слушается только владельца: команды из чужих чатов игнорируются, а «протухшие» сообщения после простоя не выполняются."
+					data-en="The Telegram bot obeys only its owner: commands from other chats are ignored, and stale messages after downtime are not executed.">Telegram-бот слушается только владельца: команды из чужих чатов игнорируются, а «протухшие» сообщения после простоя не выполняются.</li>
+				<li data-ru="Секреты остаются секретами: токены подключённых устройств и бота хранятся закрыто и не показываются в интерфейсе."
+					data-en="Secrets stay secret: tokens of connected devices and the bot are stored privately and never shown in the interface.">Секреты остаются секретами: токены подключённых устройств и бота хранятся закрыто и не показываются в интерфейсе.</li>
+			</ol>
+			<p class="doc-more reveal" data-i18n-html
+				data-ru="Дальше: <a href='possibilities.html'>возможности</a> · <a href='documentation.html'>документация</a> · технические подробности — в <a href='https://github.com/jocray/sil-cloud/blob/main/docs/ru/0.md' target='_blank' rel='noopener'>главе 0 на GitHub</a>"
+				data-en="Next: <a href='possibilities.html'>features</a> · <a href='documentation.html'>documentation</a> · technical details — in <a href='https://github.com/jocray/sil-cloud/blob/main/docs/en/0.md' target='_blank' rel='noopener'>chapter 0 on GitHub</a>">Дальше: <a href="possibilities.html">возможности</a> · <a href="documentation.html">документация</a> · технические подробности — в <a href="https://github.com/jocray/sil-cloud/blob/main/docs/ru/0.md" target="_blank" rel="noopener">главе 0 на GitHub</a></p>
+		</section>
+	</main>
+	<footer class="site-footer">
+		<div class="footer-inner">
+			<a class="footer-brand" href="https://jocray.ru" target="_blank" rel="noopener">
+				<img src="../image/logo/jocray_symbol.png" alt="JOCRAY Lab" width="28" height="28">
+				<span>© 2026 JOCRAY Lab</span>
+			</a>
+			<p class="footer-tag" data-ru="SIL Cloud — персональный микро-оркестратор. Один файл, без CDN и внешних зависимостей."
+				data-en="SIL Cloud — a personal micro-orchestrator. One file, no CDN, no external dependencies.">SIL Cloud — персональный микро-оркестратор. Один файл, без CDN и внешних зависимостей.</p>
+			<nav class="footer-links" aria-label="Ссылки" data-ru-aria-label="Ссылки" data-en-aria-label="Links">
+				<a href="../index.html" data-ru="Главная" data-en="Home">Главная</a>
+				<a href="possibilities.html" data-ru="Возможности" data-en="Features">Возможности</a>
+				<a href="documentation.html" data-ru="Документация" data-en="Docs">Документация</a>
+				<a href="https://github.com/jocray/sil-cloud" target="_blank" rel="noopener">GitHub</a>
+			</nav>
+		</div>
+	</footer>
+	<div id="toast" class="toast" role="status" aria-live="polite"></div>
+	<script src="../js/i18n.js"></script>
+	<script src="../js/ui.js"></script>
+</body>
+</html>

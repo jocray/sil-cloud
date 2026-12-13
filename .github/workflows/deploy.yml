@@ -1,0 +1,114 @@
+name: Deploy site to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'web/**'
+      - 'public/**'
+      - '.github/workflows/deploy.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build site (_site)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Assemble site from web/ and public/
+        run: |
+          set -euo pipefail
+          rm -rf _site
+          mkdir -p _site
+          # содержимое web/ → корень сайта (index.html, templates/, css/, js/)
+          cp -R web/. _site/
+          # содержимое public/ → корень сайта (fonts/, image/, robots.txt, sitemap.xml)
+          cp -R public/. _site/
+          # отключаем Jekyll: отдаём файлы как есть
+          touch _site/.nojekyll
+          echo "--- _site ---"
+          find _site -maxdepth 3 -print | sort
+      - name: Check required assets
+        run: |
+          set -euo pipefail
+          for f in \
+            _site/index.html \
+            _site/templates/about.html \
+            _site/templates/possibilities.html \
+            _site/templates/documentation.html \
+            _site/css/base.css \
+            _site/css/layout.css \
+            _site/css/components.css \
+            _site/js/i18n.js \
+            _site/js/ui.js \
+            _site/fonts/JOCRAY-Regular.ttf \
+            _site/fonts/JOCRAY-Bold.ttf \
+            _site/image/logo/silcloud.svg \
+            _site/image/logo/jocray_symbol.png \
+            _site/image/preview/silcloud-banner.png \
+            _site/image/preview/silcloud-banner_ru.png
+          do
+            test -f "$f" || { echo "Missing asset: $f"; exit 1; }
+          done
+      - name: Check internal links resolve
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import html.parser, pathlib, sys, urllib.parse
+          root = pathlib.Path('_site')
+          broken = []
+          class P(html.parser.HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.links = []
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  if tag in ('a', 'link') and a.get('href'):
+                      self.links.append(a['href'])
+                  if tag in ('script', 'img') and a.get('src'):
+                      self.links.append(a['src'])
+          for page in sorted(root.rglob('*.html')):
+              p = P()
+              p.feed(page.read_text(encoding='utf-8'))
+              for href in p.links:
+                  if href.startswith(('http://', 'https://', 'data:', '#', 'mailto:')):
+                      continue
+                  path = urllib.parse.urlparse(href).path
+                  if not path:
+                      continue
+                  if not (page.parent / path).resolve().exists():
+                      broken.append(f'{page.relative_to(root)} -> {href}')
+          if broken:
+              print('Broken internal links:')
+              for b in broken:
+                  print(' ', b)
+              sys.exit(1)
+          print('All internal links OK')
+          PY
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
