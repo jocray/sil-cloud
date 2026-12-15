@@ -36,7 +36,7 @@ soft black shadows. Do not introduce new colors: reuse variables from `style.css
 - No external requests: CDN fonts (Google Fonts, etc.), icon libraries,
   CSS/JS frameworks, npm, bundlers, and transpilation are forbidden. Only pure HTML5,
   modular CSS, and Vanilla JS with `'use strict'` in every file.
-- Website fonts — local JOCRAY (`public/fonts/JOCRAY-Regular.ttf`, `JOCRAY-Bold.ttf`,
+- Website fonts — local JOCRAY (`public/fonts/JOCRAY-Regular.woff2`, `JOCRAY-Bold.woff2`,
   `@font-face` in `base.css`); console — local/system stack `--font-sans` / `--font-mono`.
   Icons — inline SVG or Unicode glyphs.
 - The console is embedded into the binary: `//go:embed static` in `app/embed.go`. A new asset goes
