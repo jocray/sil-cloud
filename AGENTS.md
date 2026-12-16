@@ -1,29 +1,14 @@
 # AGENTS.md · SIL Cloud
 
-Main entry point for AI agents (Claude Code, Qwen, Cursor, Windsurf).
-Read this file in full before any task, then read the relevant skills from the table below.
-A task may span multiple areas — read all applicable skills.
+Main entry point for AI agents (Claude Code, Qwen, Cursor, Windsurf). Read this file in full before any task, then read the relevant skills from the table below. A task may span multiple areas — read all applicable skills.
 
 ## Project
 
-SIL Cloud (Several Independent Locations) — a personal micro-orchestrator by JOCRAY Lab.
-A single static Go binary turns a Linux PC, home server, or Android smartphone (Termux)
-into a personal mini-cloud: process supervisor, resource watchdog (RAM-kill + CPU throttling),
-reverse proxy `/loc/<slug>/`, file manager, live logs, `.zip` snapshots,
-a cluster of up to 16 devices, a Telegram bot, and webhooks.
+SIL Cloud (Several Independent Locations) — a personal micro-orchestrator by JOCRAY. A single static Go binary turns a Linux PC, home server, or Android smartphone (Termux) into a personal mini-cloud: process supervisor, resource watchdog (RAM-kill + CPU throttling), reverse proxy `/loc/<slug>/`, file manager, live logs, `.zip` snapshots, a cluster of up to 16 devices, a Telegram bot, and webhooks.
 
-Version — `config.Version` in `internal/config/config.go` (currently 0.1.0), license MIT.
-Target platforms — `linux/amd64`, `linux/arm64` (Android/Termux). On macOS/Windows the project
-compiles and the console/API work, but launching locations is an intentional stub.
+Version — `config.Version` in `internal/config/config.go` (currently 0.1.1), license MIT. Target platforms — `linux/amd64`, `linux/arm64` (Android/Termux). On macOS/Windows the project compiles and the console/API work, but launching locations is an intentional stub.
 
-Zero external dependencies: standard Go library only (`go.mod` = module + go 1.22),
-everything builds with `CGO_ENABLED=0`.
-Console and website — vanilla HTML/CSS/JS without CDN or bundlers; the console is embedded
-into the binary via `embed`.
-
-Boundaries are honest: quota observation with reaction (watchdog, 2 s step), no namespaces/cgroups.
-A tool for trusted code, not a replacement for Docker/Kubernetes.
-Go comments and API error messages — in Russian; documentation is bilingual (RU/EN).
+Zero external dependencies: standard Go library only (`go.mod` = module + go 1.22), everything builds with `CGO_ENABLED=0`. Console and website — vanilla HTML/CSS/JS without CDN or bundlers; the console is embedded into the binary via `embed`. Boundaries are honest: quota observation with reaction (watchdog, 2 s step), no namespaces/cgroups. A tool for trusted code, not a replacement for Docker/Kubernetes. Go comments and API error messages — in Russian; documentation is bilingual (RU/EN).
 
 Repository: https://github.com/jocray/sil-cloud · Website: https://jocray.github.io/sil-cloud/
 
@@ -69,11 +54,7 @@ go build -o sil-cloud ./cmd/sil-cloud
 ./sil-cloud help
 ```
 
-If you edit `app/static/` or `web/`, run the asset and internal link checks
-from `.github/workflows/deploy.yml`, open the console, and click "Demo".
-
-If you change behavior, flags, or limits, synchronously update `docs/en/`, `docs/ru/`,
-`README.md`, `README_ru.md`, and record it in `CHANGELOG.md`.
+If you edit `app/static/` or `web/`, run the asset and internal link checks from `.github/workflows/deploy.yml`, open the console, and click "Demo". If you change behavior, flags, or limits, synchronously update `docs/en/`, `docs/ru/`, `README.md`, `README_ru.md`, and record it in `CHANGELOG/`.
 
 ## Profile Skills — When to Read Which
 
@@ -81,7 +62,7 @@ If you change behavior, flags, or limits, synchronously update `docs/en/`, `docs
 | --- | --- |
 | `.agents/skills/pure-go-stdlib/SKILL.md` | Any Go backend: `cmd/`, `internal/`, `app/embed.go` |
 | `.agents/skills/bw-embedded-ui/SKILL.md` | Embedded console `app/static/` and website `web/` |
-| `.agents/skills/jocray-docs-style/SKILL.md` | Documentation `docs/`, `README.md`, `README_ru.md`, `CHANGELOG.md` (and website texts) |
+| `.agents/skills/jocray-docs-style/SKILL.md` | Documentation `docs/`, `README.md`, `README_ru.md`, `CHANGELOG/` (and website texts) |
 
 ## Untouchable Invariants (details in the skills)
 
@@ -89,8 +70,7 @@ If you change behavior, flags, or limits, synchronously update `docs/en/`, `docs
 - Atomic config writes (`.tmp` + `os.Rename`); `daemon.json` and `settings.json` — permissions `0600`.
 - File operations — only inside the location's `files/`: `safeRelPath` + `filepath.EvalSymlinks`.
 - Snapshot import: anti-zip-slip, symlinks forbidden, port → 0 (auto-select), `auto_start` → false.
-- Tokens are compared via `crypto/subtle.ConstantTimeCompare`; secrets never appear
-  in the settings API (only `has_token` / `has_bot_token`), event feed, logs, or documentation examples.
+- Tokens are compared via `crypto/subtle.ConstantTimeCompare`; secrets never appear in the settings API (only `has_token` / `has_bot_token`), event feed, logs, or documentation examples.
 - Console and website theme — fixed Black & White; theme switcher is forbidden.
 - Do not remove or "simplify" Termux/`/proc` fallbacks and non-Linux stubs.
 
@@ -103,5 +83,4 @@ go build -o sil-cloud ./cmd/sil-cloud
 # check the card, live logs, files, and opening /loc/demo/
 ```
 
-Replace secrets in issues/PRs/screenshots with placeholders. Vulnerabilities — only via private
-Security advisory (see `CONTRIBUTING.md`), not via public issues.
+Replace secrets in issues/PRs/screenshots with placeholders. Vulnerabilities — only via private Security advisory (see `CONTRIBUTING.md`), not via public issues.

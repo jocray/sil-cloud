@@ -4,12 +4,12 @@
 
 **Turn any old laptop, home server, or Android phone (Termux) into a personal mini-cloud with resource limits, project links, and Telegram alerts — in a single Go binary.**
 
-[Open Website](https://jocray.github.io/sil-cloud/) · [Русская версия](README_ru.md) · [Changelog](CHANGELOG.md)
+[Open Website](https://jocray.github.io/sil-cloud/) · [Русская версия](README_ru.md) · [Changelog](CHANGELOG/)
 
-![Version](https://img.shields.io/badge/version-0.1.0-ffffff?style=flat-square&labelColor=050505)
+![Version](https://img.shields.io/badge/version-0.1.1-ffffff?style=flat-square&labelColor=050505)
 ![License](https://img.shields.io/badge/license-MIT-ffffff?style=flat-square&labelColor=050505)
 ![Platform](https://img.shields.io/badge/platform-linux_%26_Termux-ffffff?style=flat-square&labelColor=050505)
-![JOCRAY Lab](https://img.shields.io/badge/JOCRAY-Lab-050505?style=flat-square&labelColor=ffffff)
+![JOCRAY](https://img.shields.io/badge/JOCRAY-050505?style=flat-square&labelColor=ffffff)
 
 **SIL = Several Independent Locations.** Every project gets its own place on your device — a folder, a launch command and a share of RAM/CPU — and lives next to the others without getting in their way.
 
@@ -36,13 +36,13 @@ And it is honest about what it is: a lightweight supervisor with observable quot
 
 1. **Launch the daemon.** Build the binary and run `./sil-cloud serve --token "my-secret"` — the console is served at `http://127.0.0.1:8080/`.
 2. **Log in.** Enter the token on the login screen. It is remembered by the browser; the logout button clears it.
-3. **Add a project.** Press Demo for an instant built-in example, or New location: upload files (ELF binaries and shebang scripts get `chmod +x` automatically), set a command like `./myapp --port $SIL_PORT`, pick RAM/CPU limits.
-4. **Start and open.** Press Start — SIL Cloud picks a free port, supervises the process group and exposes the app at `/loc/<slug>/`. Watch live logs, resource meters and the event feed.
+3. **Add a project.** Press **Demo** for an instant built-in example, or **New location**: upload files (ELF binaries and shebang scripts get `chmod +x` automatically), set a command like `./myapp --port $SIL_PORT`, pick RAM/CPU limits.
+4. **Start and open.** Press **Start** — SIL Cloud picks a free port, supervises the process group and exposes the app at `/loc/<slug>/`. Watch live logs, resource meters and the event feed.
 5. **Grow your cloud.** Connect up to 16 devices in Settings, enable the Telegram bot and webhooks, and export any location as a `.zip` to move it to another device.
 
 ## Installation & Cross-Build
 
-Requires Go 1.22+ (only for building from source). Target platforms: linux/amd64 and linux/arm64, including Android/Termux. A regular user is enough — no root. On macOS/Windows the project compiles and the console works, but launching locations is a deliberate stub.
+Requires Go 1.22+ (only for building from source). Target platforms: `linux/amd64` and `linux/arm64`, including Android/Termux. A regular user is enough — no root. On macOS/Windows the project compiles and the console works, but launching locations is a deliberate stub.
 
 ```bash
 git clone https://github.com/jocray/sil-cloud.git
@@ -90,7 +90,7 @@ The daemon finds `sh` in the Termux `PATH` (there is no `/bin/sh` on Android) an
 | --- | --- | --- | --- |
 | `--data` | `SIL_DATA` | `./sil-data` | Data directory: locations, logs, settings, runtime |
 | `--listen` | `SIL_LISTEN` | `127.0.0.1:8080` | Address of the web console, API and reverse proxy |
-| `--token` | `SIL_TOKEN` | empty | Protection token (empty = no protection) |
+| `--token` | `SIL_TOKEN` | *(empty)* | Protection token (empty = no protection) |
 | `--port-base` | — | `9001` | First auto-selection port for locations (allowed 1024..65000) |
 | `--grace` | — | `10` | Seconds for graceful shutdown before `SIGKILL` (minimum 1) |
 
@@ -102,19 +102,19 @@ SIL Cloud is written in pure Go with zero external dependencies: `go.mod` contai
 
 | Path | Purpose |
 | --- | --- |
-| `cmd/sil-cloud` | Entry point: daemon (`serve`) and CLI client |
+| `cmd/sil-cloud/` | Entry point: daemon (`serve`) and CLI client |
 | `app/` | Embedded console (`embed.go` + `static/`) |
-| `internal/api` | REST API, token auth, reverse proxy, cluster gateway |
-| `internal/manager` | Location orchestration: supervisors, watchdog, ports, events |
-| `internal/proc` | Process groups (PGID), signals, metrics from `/proc` |
-| `internal/location` | Location model & store, file operations, `.zip` snapshots |
-| `internal/logbuf` | Ring log buffer and rotating file log |
-| `internal/hostinfo` | Host metrics (Linux/Android), Termux detection |
-| `internal/cluster` | Remote nodes: polling, cache, summary, proxying |
-| `internal/notify` | Telegram bot, alerts and webhooks |
-| `internal/config` | Daemon flags, `daemon.json`, `settings.json` |
-| `internal/demoserver` | Built-in demo server (the `@demo` command) |
-| `internal/cli` | Thin CLI client to a running daemon |
+| `internal/api/` | REST API, token auth, reverse proxy, cluster gateway |
+| `internal/manager/` | Location orchestration: supervisors, watchdog, ports, events |
+| `internal/proc/` | Process groups (PGID), signals, metrics from `/proc` |
+| `internal/location/` | Location model & store, file operations, `.zip` snapshots |
+| `internal/logbuf/` | Ring log buffer and rotating file log |
+| `internal/hostinfo/` | Host metrics (Linux/Android), Termux detection |
+| `internal/cluster/` | Remote nodes: polling, cache, summary, proxying |
+| `internal/notify/` | Telegram bot, alerts and webhooks |
+| `internal/config/` | Daemon flags, `daemon.json`, `settings.json` |
+| `internal/demoserver/` | Built-in demo server (the `@demo` command) |
+| `internal/cli/` | Thin CLI client to a running daemon |
 | `web/`, `public/` | Multi-page website and assets for GitHub Pages |
 
 Full documentation — four chapters, in English and Russian:
@@ -128,5 +128,6 @@ Full documentation — four chapters, in English and Russian:
 
 ## License
 
-Released under the MIT License · Created by [JOCRAY Lab](https://jocray.ru).
+Released under the MIT License · Created by [JOCRAY](https://jocray.ru).
+
 See [LICENSE](LICENSE) for the full text.

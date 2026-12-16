@@ -4,12 +4,12 @@
 
 **Превратите старый ноутбук, домашний сервер или Android-смартфон (Termux) в личное мини-облако с лимитами ресурсов, ссылками на проекты и Telegram-алертами — в одном Go-бинарнике.**
 
-[Открыть сайт](https://jocray.github.io/sil-cloud/) · [English Version](README.md) · [История изменений](CHANGELOG.md)
+[Открыть сайт](https://jocray.github.io/sil-cloud/) · [English Version](README.md) · [История изменений](CHANGELOG/)
 
-![Version](https://img.shields.io/badge/version-0.1.0-ffffff?style=flat-square&labelColor=050505)
+![Version](https://img.shields.io/badge/version-0.1.1-ffffff?style=flat-square&labelColor=050505)
 ![License](https://img.shields.io/badge/license-MIT-ffffff?style=flat-square&labelColor=050505)
 ![Platform](https://img.shields.io/badge/platform-linux_%26_Termux-ffffff?style=flat-square&labelColor=050505)
-![JOCRAY Lab](https://img.shields.io/badge/JOCRAY-Lab-050505?style=flat-square&labelColor=ffffff)
+![JOCRAY](https://img.shields.io/badge/JOCRAY-050505?style=flat-square&labelColor=ffffff)
 
 **SIL = Several Independent Locations** — «несколько независимых мест». Каждый проект получает своё место на устройстве: папку, команду запуска и долю RAM/CPU — и живёт рядом с остальными, не мешая им.
 
@@ -42,7 +42,7 @@ SIL Cloud — третий путь. Вы запускаете один бина
 
 ## Установка и сборка
 
-Нужен Go 1.22+ (только для сборки из исходников). Целевые платформы: linux/amd64 и linux/arm64, включая Android/Termux. Достаточно обычного пользователя — root не нужен. На macOS/Windows проект компилируется и консоль работает, но запуск локаций — осознанный стаб.
+Нужен Go 1.22+ (только для сборки из исходников). Целевые платформы: `linux/amd64` и `linux/arm64`, включая Android/Termux. Достаточно обычного пользователя — root не нужен. На macOS/Windows проект компилируется и консоль работает, но запуск локаций — осознанный стаб.
 
 ```bash
 git clone https://github.com/jocray/sil-cloud.git
@@ -90,7 +90,7 @@ go build -o sil-cloud ./cmd/sil-cloud
 | --- | --- | --- | --- |
 | `--data` | `SIL_DATA` | `./sil-data` | Директория данных: локации, логи, настройки, runtime |
 | `--listen` | `SIL_LISTEN` | `127.0.0.1:8080` | Адрес веб-консоли, API и reverse proxy |
-| `--token` | `SIL_TOKEN` | пусто | Токен защиты (пусто = без защиты) |
+| `--token` | `SIL_TOKEN` | *(пусто)* | Токен защиты (пусто = без защиты) |
 | `--port-base` | — | `9001` | Первый порт автоподбора для локаций (допустимо 1024..65000) |
 | `--grace` | — | `10` | Секунды на graceful-остановку до `SIGKILL` (минимум 1) |
 
@@ -102,19 +102,19 @@ SIL Cloud написан на чистом Go без внешних зависи
 
 | Путь | Назначение |
 | --- | --- |
-| `cmd/sil-cloud` | Точка входа: демон (`serve`) и CLI-клиент |
+| `cmd/sil-cloud/` | Точка входа: демон (`serve`) и CLI-клиент |
 | `app/` | Встроенная консоль (`embed.go` + `static/`) |
-| `internal/api` | REST API, токен-аутентификация, reverse proxy, шлюз кластера |
-| `internal/manager` | Оркестрация локаций: супервизоры, watchdog, порты, события |
-| `internal/proc` | Группы процессов (PGID), сигналы, метрики из `/proc` |
-| `internal/location` | Модель и хранилище локаций, файловые операции, `.zip`-снапшоты |
-| `internal/logbuf` | Кольцевой буфер логов и файловый лог с ротацией |
-| `internal/hostinfo` | Метрики хоста (Linux/Android), детект Termux |
-| `internal/cluster` | Удалённые узлы: опрос, кэш, сводка, проксирование |
-| `internal/notify` | Telegram-бот, алерты и вебхуки |
-| `internal/config` | Флаги демона, `daemon.json`, `settings.json` |
-| `internal/demoserver` | Встроенный демо-сервер (команда `@demo`) |
-| `internal/cli` | Тонкий CLI-клиент к запущенному демону |
+| `internal/api/` | REST API, токен-аутентификация, reverse proxy, шлюз кластера |
+| `internal/manager/` | Оркестрация локаций: супервизоры, watchdog, порты, события |
+| `internal/proc/` | Группы процессов (PGID), сигналы, метрики из `/proc` |
+| `internal/location/` | Модель и хранилище локаций, файловые операции, `.zip`-снапшоты |
+| `internal/logbuf/` | Кольцевой буфер логов и файловый лог с ротацией |
+| `internal/hostinfo/` | Метрики хоста (Linux/Android), детект Termux |
+| `internal/cluster/` | Удалённые узлы: опрос, кэш, сводка, проксирование |
+| `internal/notify/` | Telegram-бот, алерты и вебхуки |
+| `internal/config/` | Флаги демона, `daemon.json`, `settings.json` |
+| `internal/demoserver/` | Встроенный демо-сервер (команда `@demo`) |
+| `internal/cli/` | Тонкий CLI-клиент к запущенному демону |
 | `web/`, `public/` | Многостраничный сайт и ассеты для GitHub Pages |
 
 Полная документация — четыре главы, на русском и английском:
@@ -128,5 +128,6 @@ SIL Cloud написан на чистом Go без внешних зависи
 
 ## Лицензия
 
-Выпущено под лицензией MIT · Создано [JOCRAY Lab](https://jocray.ru).
+Выпущено под лицензией MIT · Создано [JOCRAY](https://jocray.ru).
+
 Полный текст — в файле [LICENSE](LICENSE).
