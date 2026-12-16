@@ -1,7 +1,3 @@
-/* SIL Cloud — консоль JOCRAY Lab. Модуль 3/3: состояние и дашборд.
- * Владеет состоянием кластера/локаций, опросом /api/*, карточками,
- * событиями, экраном токена и шиной sil:state. Vanilla JS, без CDN.
- * Утилиты — utils.js, модальные окна — dialogs.js, кластер — cluster.js. */
 'use strict';
 
 let STATUS = null;

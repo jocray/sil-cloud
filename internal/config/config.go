@@ -1,5 +1,3 @@
-// Package config — конфигурация демона, runtime-файл для связи CLI с демоном
-// и персистентные настройки интеграций/кластера (settings.json).
 package config
 
 import (
@@ -11,25 +9,22 @@ import (
 )
 
 const (
-	Version = "0.1.0"
+	Version = "0.1.1"
 	AppName = "SIL Cloud"
 )
 
-// Daemon — параметры запуска демона (флаги/окружение, не персистятся).
 type Daemon struct {
-	DataDir  string // абсолютный путь к sil-data
-	Listen   string // адрес консоли/API
-	Token    string // токен защиты ("" = без защиты)
-	PortBase int    // первый порт диапазона локаций (по умолчанию 9001)
-	GraceSec int    // таймаут SIGTERM->SIGKILL при остановке
+	DataDir  string
+	Listen   string
+	Token    string
+	PortBase int
+	GraceSec int
 }
 
 func (d Daemon) LocationsDir() string { return filepath.Join(d.DataDir, "locations") }
 func (d Daemon) RuntimePath() string  { return filepath.Join(d.DataDir, "daemon.json") }
 func (d Daemon) SettingsPath() string { return filepath.Join(d.DataDir, "settings.json") }
 
-// Runtime записывается демоном при старте и читается CLI.
-// Содержит токен, поэтому файл создаётся с правами 0600.
 type Runtime struct {
 	Addr      string    `json:"addr"`
 	PID       int       `json:"pid"`

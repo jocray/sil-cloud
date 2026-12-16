@@ -1,6 +1,3 @@
-/* SIL Cloud — консоль JOCRAY Lab. Модуль 1/3: утилиты и общее состояние.
- * DOM-хелперы, форматтеры, API-клиент, токен (TOKEN) и выбранный узел (NODE).
- * Подключается первым; глобальные функции используют dialogs.js, app.js, cluster.js. */
 'use strict';
 
 let TOKEN = localStorage.getItem('sil_token') || '';

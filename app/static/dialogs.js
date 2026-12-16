@@ -1,7 +1,3 @@
-/* SIL Cloud — консоль JOCRAY Lab. Модуль 2/3: модальные окна.
- * Редактор локации, живые логи и файловый менеджер.
- * Использует утилиты utils.js; refresh/currentNodeName определены в app.js
- * и вызываются только во время работы (после загрузки всех скриптов). */
 'use strict';
 
 let logsState = null;   // { slug, after, timer }

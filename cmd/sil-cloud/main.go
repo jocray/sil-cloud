@@ -1,5 +1,3 @@
-// SIL Cloud — персональный микро-оркестратор (JOCRAY Lab).
-// Точка входа: демон (serve / без подкоманды) и CLI-клиент к локальному демону.
 package main
 
 import (
@@ -52,11 +50,11 @@ func run() int {
 }
 
 func usage() {
-	fmt.Print(`SIL Cloud — персональный микро-оркестратор (JOCRAY Lab)
+	fmt.Print(`SIL Cloud — персональный микро-оркестратор (JOCRAY)
 
 Запуск демона (веб-консоль + API + reverse proxy):
   sil-cloud [serve] [--data ./sil-data] [--listen 127.0.0.1:8080]
-            [--token СЕКРЕТ] [--port-base 9001] [--grace 10]
+              [--token СЕКРЕТ] [--port-base 9001] [--grace 10]
 
 CLI (обращается к запущенному демону):
   sil-cloud list                     список локаций и их состояние
@@ -70,7 +68,7 @@ CLI (обращается к запущенному демону):
   Удалённые устройства, Telegram-бот и Webhook настраиваются в консоли
   («⚙ Настройки») и хранятся в <data>/settings.json (права 0600).
   API: GET/PUT /api/settings, GET /api/cluster, POST /api/nodes/test,
-  POST /api/settings/test-notify.
+       POST /api/settings/test-notify.
   Запросы к удалённому узлу: заголовок X-SIL-Node: <id> или ?node=<id>.
 
 Прочее:
@@ -126,11 +124,13 @@ func serve(args []string) int {
 		fmt.Fprintf(os.Stderr, "Ошибка настроек: %v\n", err)
 		return 1
 	}
+
 	mgr, err := manager.New(cfg)
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Ошибка инициализации менеджера: %v\n", err)
 		return 1
 	}
+
 	cl := cluster.New(settings, mgr)
 	nt := notify.New(settings, mgr, cl)
 
@@ -162,6 +162,7 @@ func serve(args []string) int {
 		ReadHeaderTimeout: 10 * time.Second,
 		IdleTimeout:       60 * time.Second,
 	}
+
 	go func() {
 		if err := srv.Serve(ln); err != nil && err != http.ErrServerClosed {
 			fmt.Fprintf(os.Stderr, "HTTP-сервер: %v\n", err)
@@ -173,7 +174,7 @@ func serve(args []string) int {
 	mgr.Boot()
 
 	st := settings.Get()
-	fmt.Printf("SIL Cloud %s — JOCRAY Lab\n", config.Version)
+	fmt.Printf("SIL Cloud %s — JOCRAY\n", config.Version)
 	fmt.Printf("  Данные:   %s\n", cfg.DataDir)
 	fmt.Printf("  Консоль:  http://%s/\n", rt.Addr)
 	fmt.Printf("  Кластер:  %d удалённых узлов (опрос каждые 5с)\n", len(st.Nodes))
@@ -192,7 +193,7 @@ func serve(args []string) int {
 
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	<-ctx.Done()
-	stop() // восстанавливаем обработчики: второй Ctrl+C завершит процесс сразу
+	stop()
 
 	fmt.Println("\nОстанавливаю SIL Cloud…")
 	shCtx, cancel := context.WithTimeout(context.Background(),
@@ -206,7 +207,6 @@ func serve(args []string) int {
 	return 0
 }
 
-// clientAddr приводит адрес слушателя к адресу, по которому его достанет CLI.
 func clientAddr(addr string) string {
 	host, port, err := net.SplitHostPort(addr)
 	if err != nil {
