@@ -1,200 +1,65 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" dir="ltr">
 <head>
-	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-	<meta name="color-scheme" content="dark">
-	<meta name="theme-color" content="#050505">
-	<title data-ru="SIL Cloud — личное мини-облако для ваших устройств · JOCRAY"
-		data-en="SIL Cloud — a personal mini-cloud for your devices · JOCRAY">SIL Cloud — личное мини-облако для ваших устройств · JOCRAY</title>
-	<meta name="description"
-		content="SIL Cloud превращает старый ноутбук, домашний сервер или Android-смартфон в личное мини-облако: проекты с лимитами памяти и процессора, ссылки вместо IP-адресов, Telegram-уведомления и перенос одним архивом. Без Docker и root."
-		data-ru-content="SIL Cloud превращает старый ноутбук, домашний сервер или Android-смартфон в личное мини-облако: проекты с лимитами памяти и процессора, ссылки вместо IP-адресов, Telegram-уведомления и перенос одним архивом. Без Docker и root."
-		data-en-content="SIL Cloud turns an old laptop, a home server or an Android phone into a personal mini-cloud: projects with memory and CPU limits, links instead of IP addresses, Telegram alerts and one-archive migration. No Docker, no root.">
-	<meta property="og:type" content="website">
-	<meta property="og:title" content="SIL Cloud — Several Independent Locations">
-	<meta property="og:description" content="Личное мини-облако на Linux и Android: один файл, без Docker и root."
-		data-ru-content="Личное мини-облако на Linux и Android: один файл, без Docker и root."
-		data-en-content="A personal mini-cloud on Linux and Android: one file, no Docker, no root.">
-	<meta property="og:image" content="https://jocray.github.io/sil-cloud/image/preview/silcloud-banner.png">
-	<meta property="og:url" content="https://jocray.github.io/sil-cloud/">
-	<meta name="twitter:card" content="summary_large_image">
-	<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='24' fill='%23ffffff'/%3E%3Cg fill='none' stroke='%23050505' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M49 34C37 34 27 40 27 50C27 60 49 60 49 70C49 80 39 86 27 86'/%3E%3Cpath d='M61 34V86'/%3E%3Cpath d='M73 34V86H93'/%3E%3C/g%3E%3C/svg%3E">
-	<link rel="stylesheet" href="css/base.css">
-	<link rel="stylesheet" href="css/layout.css">
-	<link rel="stylesheet" href="css/components.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050505">
+<meta name="description" content="SIL Cloud превращает старый ноутбук, домашний сервер или Android-смартфон с Termux в личное мини-облако.">
+<title data-ru="SIL Cloud — мини-облако из ваших устройств" data-en="SIL Cloud — a mini-cloud of your devices" data-es="SIL Cloud — una mini-nube con tus dispositivos" data-fr="SIL Cloud — un mini-cloud à partir de vos appareils" data-ar="SIL Cloud — سحابة صغيرة من أجهزتك" data-zh="SIL Cloud — 由你的设备组成的迷你云">SIL Cloud — мини-облако из ваших устройств</title>
+<link rel="icon" type="image/svg+xml" href="image/logo/silcloud.svg">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
 </head>
-<body>
-	<a class="skip-link" href="#main" data-ru="Перейти к содержимому" data-en="Skip to content">Перейти к содержимому</a>
-	<header class="site-header" id="top">
-		<div class="header-inner">
-			<a class="brand" href="index.html" aria-label="SIL Cloud">
-				<span class="brand-mark"><img src="image/logo/silcloud.svg" alt="" width="120" height="120"></span>
-				<span class="brand-text">
-					<span class="brand-name">SIL Cloud</span>
-					<span class="brand-tag" data-ru="JOCRAY · микро-оркестратор" data-en="JOCRAY · micro-orchestrator">JOCRAY · микро-оркестратор</span>
-				</span>
-			</a>
-			<nav class="site-nav" id="siteNav" aria-label="Основная навигация"
-				data-ru-aria-label="Основная навигация" data-en-aria-label="Main navigation">
-				<a href="index.html" data-ru="Главная" data-en="Home">Главная</a>
-				<a href="templates/about.html" data-ru="О проекте" data-en="About">О проекте</a>
-				<a href="templates/possibilities.html" data-ru="Возможности" data-en="Features">Возможности</a>
-				<a href="templates/documentation.html" data-ru="Документация" data-en="Docs">Документация</a>
-				<a class="nav-github" href="https://github.com/jocray/sil-cloud" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
-			</nav>
-			<div class="header-actions">
-				<div class="lang-switch" role="group" aria-label="Язык страницы"
-					data-ru-aria-label="Язык страницы" data-en-aria-label="Page language">
-					<button type="button" class="lang-btn active" data-lang="ru" aria-pressed="true">RU</button>
-					<button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
-				</div>
-				<button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="siteNav"
-					aria-label="Открыть меню" data-ru-aria-label="Открыть меню" data-en-aria-label="Open menu">
-					<span></span><span></span><span></span>
-				</button>
-			</div>
-		</div>
-	</header>
-	<main id="main">
-		<section class="hero">
-			<div class="hero-inner">
-				<p class="badge" data-ru="Версия 0.1.1 · один файл · без Docker и root"
-					data-en="Version 0.1.1 · one file · no Docker, no root">Версия 0.1.1 · один файл · без Docker и root</p>
-				<h1 class="hero-title">
-					<span class="hero-title-main">SIL Cloud</span>
-					<span class="hero-title-sub">Several Independent Locations</span>
-				</h1>
-				<p class="hero-lead"
-					data-ru="Старый ноутбук, домашний сервер или Android-смартфон с Termux могут больше, чем кажется. SIL Cloud превращает их в личное мини-облако: ваши боты, сайты и скрипты живут рядом, каждый со своей долей памяти и процессора, а управляете вы всем из одной консоли — с компьютера или телефона."
-					data-en="An old laptop, a home server or an Android phone with Termux can do more than you think. SIL Cloud turns them into a personal mini-cloud: your bots, sites and scripts live side by side, each with its own share of memory and CPU, and you manage everything from a single console — on a computer or a phone.">Старый ноутбук, домашний сервер или Android-смартфон с Termux могут больше, чем кажется. SIL Cloud превращает их в личное мини-облако: ваши боты, сайты и скрипты живут рядом, каждый со своей долей памяти и процессора, а управляете вы всем из одной консоли — с компьютера или телефона.</p>
-				<div class="hero-actions">
-					<a class="btn btn-primary" href="templates/documentation.html#docs-0" data-ru="Быстрый старт" data-en="Quick start">Быстрый старт</a>
-					<a class="btn" href="templates/possibilities.html" data-ru="Возможности" data-en="Features">Возможности</a>
-					<a class="btn btn-ghost" href="https://github.com/jocray/sil-cloud" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
-				</div>
-				<ul class="hero-chips">
-					<li data-ru="Linux · ПК и серверы" data-en="Linux · PCs &amp; servers">Linux · ПК и серверы</li>
-					<li>Android · Termux</li>
-					<li data-ru="Один бинарник" data-en="Single binary">Один бинарник</li>
-					<li data-ru="Без Docker и root" data-en="No Docker, no root">Без Docker и root</li>
-				</ul>
-			</div>
-			<figure class="hero-banner reveal">
-				<img src="image/preview/silcloud-banner_ru.png"
-					data-ru-src="image/preview/silcloud-banner_ru.png"
-					data-en-src="image/preview/silcloud-banner.png"
-					alt="Консоль SIL Cloud: карточки проектов, шкалы памяти и процессора, лента событий"
-					data-ru-alt="Консоль SIL Cloud: карточки проектов, шкалы памяти и процессора, лента событий"
-					data-en-alt="SIL Cloud console: project cards, memory and CPU meters, event feed"
-					decoding="async">
-			</figure>
-		</section>
-		<section class="section" id="intro">
-			<div class="section-head reveal">
-				<p class="kicker" data-ru="Что это" data-en="What it is">Что это</p>
-				<h2 data-ru="Мини-облако, которое помещается в один файл" data-en="A mini-cloud that fits into a single file">Мини-облако, которое помещается в один файл</h2>
-			</div>
-			<div class="about-grid">
-				<div class="about-text reveal">
-					<p data-ru="SIL Cloud создан для личных проектов: Telegram-ботов, парсеров, небольших сайтов и демо-стендов. Обычно для такого поднимают сервер, ставят Docker, разбираются с образами и портами. Здесь всё проще: вы запускаете один файл — и получаете консоль, где каждый проект живёт в своей «локации» с собственной папкой, командой запуска и лимитами памяти и процессора."
-						data-en="SIL Cloud is made for personal projects: Telegram bots, scrapers, small sites and demo stands. Usually this means renting a server, installing Docker and wrestling with images and ports. Here it is simpler: you run a single file and get a console where every project lives in its own “location” with its own folder, launch command and memory/CPU limits.">SIL Cloud создан для личных проектов: Telegram-ботов, парсеров, небольших сайтов и демо-стендов. Обычно для такого поднимают сервер, ставят Docker, разбираются с образами и портами. Здесь всё проще: вы запускаете один файл — и получаете консоль, где каждый проект живёт в своей «локации» с собственной папкой, командой запуска и лимитами памяти и процессора.</p>
-					<p class="callout"
-						data-ru="Честные границы: SIL Cloud следит за лимитами и вмешивается при превышении, но не строит стену между проектами и системой. Он идеален для вашего собственного кода; для недоверенных программ используйте контейнеры или виртуальные машины."
-						data-en="Honest limits: SIL Cloud watches the limits and steps in when they are exceeded, but it does not build a wall between your projects and the system. It is perfect for your own code; for untrusted programs use containers or virtual machines.">Честные границы: SIL Cloud следит за лимитами и вмешивается при превышении, но не строит стену между проектами и системой. Он идеален для вашего собственного кода; для недоверенных программ используйте контейнеры или виртуальные машины.</p>
-				</div>
-				<ul class="stats reveal">
-					<li><b>0.1.1</b> <span data-ru="Версия проекта" data-en="Project version">Версия проекта</span></li>
-					<li><b>1</b> <span data-ru="файл — весь сервер внутри" data-en="file holds the whole server">файл — весь сервер внутри</span></li>
-					<li><b>16</b> <span data-ru="устройств в одной консоли" data-en="devices in one console">устройств в одной консоли</span></li>
-					<li><b>0</b> <span data-ru="зависимостей — нечего устанавливать" data-en="dependencies to install">зависимостей — нечего устанавливать</span></li>
-				</ul>
-			</div>
-			<ol class="steps">
-				<li class="reveal">
-					<span class="step-num">01</span>
-					<h3 data-ru="Запустите" data-en="Launch">Запустите</h3>
-					<p data-ru="Один файл поднимает консоль, ссылки на проекты и присмотр за ними. Все данные лежат в одной папке — резервная копия делается обычным копированием."
-						data-en="One file brings up the console, the links to your projects and the supervision around them. All data lives in a single folder — a backup is just a copy.">Один файл поднимает консоль, ссылки на проекты и присмотр за ними. Все данные лежат в одной папке — резервная копия делается обычным копированием.</p>
-				</li>
-				<li class="reveal">
-					<span class="step-num">02</span>
-					<h3 data-ru="Добавьте проекты" data-en="Add projects">Добавьте проекты</h3>
-					<p data-ru="Загрузите бота, скрипт или сайт, задайте команду запуска и долю памяти и процессора. SIL Cloud сам подберёт порт и будет следить за состоянием."
-						data-en="Upload a bot, a script or a site, set the launch command and a share of memory and CPU. SIL Cloud picks a free port itself and keeps an eye on the state.">Загрузите бота, скрипт или сайт, задайте команду запуска и долю памяти и процессора. SIL Cloud сам подберёт порт и будет следить за состоянием.</p>
-				</li>
-				<li class="reveal">
-					<span class="step-num">03</span>
-					<h3 data-ru="Управляйте откуда угодно" data-en="Manage from anywhere">Управляйте откуда угодно</h3>
-					<p data-ru="Карточки проектов, живые логи и файлы — в браузере. Уведомления и команды — в Telegram. Несколько устройств — в одной консоли."
-						data-en="Project cards, live logs and files — in the browser. Alerts and commands — in Telegram. Several devices — in one console.">Карточки проектов, живые логи и файлы — в браузере. Уведомления и команды — в Telegram. Несколько устройств — в одной консоли.</p>
-				</li>
-			</ol>
-		</section>
-		<section class="section" id="quickstart">
-			<div class="section-head reveal">
-				<p class="kicker" data-ru="Как начать" data-en="How to start">Как начать</p>
-				<h2 data-ru="Три шага — и облако работает" data-en="Three steps and your cloud is up">Три шага — и облако работает</h2>
-				<p class="section-lead" data-ru="Никакой настройки инфраструктуры: ни образов, ни конфигов, ни проброса портов. Первый проект можно запустить через минуту после старта."
-					data-en="No infrastructure setup: no images, no configs, no port forwarding. Your first project can be running a minute after launch.">Никакой настройки инфраструктуры: ни образов, ни конфигов, ни проброса портов. Первый проект можно запустить через минуту после старта.</p>
-			</div>
-			<ol class="doc-list reveal">
-				<li data-ru="Запустите SIL Cloud на своём устройстве: ноутбуке, домашнем сервере или смартфоне с Termux. Сборка и запуск занимают пару минут — пошаговая инструкция есть в быстром старте."
-					data-en="Run SIL Cloud on your device: a laptop, a home server or a phone with Termux. Building and launching takes a couple of minutes — the quick start walks you through it.">Запустите SIL Cloud на своём устройстве: ноутбуке, домашнем сервере или смартфоне с Termux. Сборка и запуск занимают пару минут — пошаговая инструкция есть в быстром старте.</li>
-				<li data-ru="Откройте консоль в браузере и нажмите «Демо»: встроенный пример сразу покажет, как выглядит работающий проект — со шкалами ресурсов, логами и ссылкой."
-					data-en="Open the console in a browser and press Demo: the built-in example instantly shows what a running project looks like — resource meters, logs and a link.">Откройте консоль в браузере и нажмите «Демо»: встроенный пример сразу покажет, как выглядит работающий проект — со шкалами ресурсов, логами и ссылкой.</li>
-				<li data-ru="Создайте свою локацию: загрузите файлы, укажите команду и лимиты, нажмите «Старт» — и откройте проект по ссылке. Дальше можно подключить другие устройства и Telegram."
-					data-en="Create your own location: upload the files, set the command and limits, press Start — and open the project by its link. After that, connect your other devices and Telegram.">Создайте свою локацию: загрузите файлы, укажите команду и лимиты, нажмите «Старт» — и откройте проект по ссылке. Дальше можно подключить другие устройства и Telegram.</li>
-			</ol>
-			<p class="doc-more reveal" data-i18n-html
-				data-ru="Команды сборки и запуска — в <a href='templates/documentation.html#docs-0'>быстром старте</a>. Полные инструкции — в <a href='templates/documentation.html'>документации</a>."
-				data-en="Build and launch commands live in the <a href='templates/documentation.html#docs-0'>quick start</a>. Full instructions are in the <a href='templates/documentation.html'>documentation</a>.">Команды сборки и запуска — в <a href="templates/documentation.html#docs-0">быстром старте</a>. Полные инструкции — в <a href="templates/documentation.html">документации</a>.</p>
-		</section>
-		<section class="section" id="sections">
-			<div class="section-head reveal">
-				<p class="kicker" data-ru="Разделы сайта" data-en="Site sections">Разделы сайта</p>
-				<h2 data-ru="Куда дальше" data-en="Where to next">Куда дальше</h2>
-			</div>
-			<div class="features">
-				<a class="feature feature-link reveal" href="templates/about.html">
-					<h3 data-ru="О проекте" data-en="About">О проекте</h3>
-					<p data-ru="Идея Several Independent Locations, честные границы, сравнение с Docker и ответы на вопрос «а безопасно ли это» — простым языком."
-						data-en="The Several Independent Locations idea, honest limits, a Docker comparison and the answer to “is it safe?” — in plain language.">Идея Several Independent Locations, честные границы, сравнение с Docker и ответы на вопрос «а безопасно ли это» — простым языком.</p>
-					<span class="feature-more" data-ru="Читать →" data-en="Read →">Читать →</span>
-				</a>
-				<a class="feature feature-link reveal" href="templates/possibilities.html">
-					<h3 data-ru="Возможности" data-en="Features">Возможности</h3>
-					<p data-ru="Шесть причин попробовать: доли памяти и процессора, кластер устройств, Telegram, ссылки вместо IP-адресов и переезд одним архивом."
-						data-en="Six reasons to try it: memory and CPU shares, a device cluster, Telegram, links instead of IP addresses and one-archive migration.">Шесть причин попробовать: доли памяти и процессора, кластер устройств, Telegram, ссылки вместо IP-адресов и переезд одним архивом.</p>
-					<span class="feature-more" data-ru="Смотреть →" data-en="Explore →">Смотреть →</span>
-				</a>
-				<a class="feature feature-link reveal" href="templates/documentation.html">
-					<h3 data-ru="Документация" data-en="Documentation">Документация</h3>
-					<p data-ru="Все технические детали в одном месте: пошаговые инструкции, команды и справочник API. Команды копируются одним нажатием."
-						data-en="All the technical details in one place: step-by-step guides, commands and the API reference. Copy any command with one click.">Все технические детали в одном месте: пошаговые инструкции, команды и справочник API. Команды копируются одним нажатием.</p>
-					<span class="feature-more" data-ru="Открыть →" data-en="Open →">Открыть →</span>
-				</a>
-			</div>
-		</section>
-	</main>
-	<footer class="site-footer">
-		<div class="footer-inner">
-			<a class="footer-brand" href="https://jocray.ru" target="_blank" rel="noopener">
-				<img src="image/logo/jocray_symbol.png" alt="JOCRAY" width="28" height="28">
-				<span>© 2026 JOCRAY</span>
-			</a>
-			<p class="footer-tag" data-ru="SIL Cloud — персональный микро-оркестратор. Один файл, без CDN и внешних зависимостей."
-				data-en="SIL Cloud — a personal micro-orchestrator. One file, no CDN, no external dependencies.">SIL Cloud — персональный микро-оркестратор. Один файл, без CDN и внешних зависимостей.</p>
-			<nav class="footer-links" aria-label="Ссылки" data-ru-aria-label="Ссылки" data-en-aria-label="Links">
-				<a href="https://jocray.ru" target="_blank" rel="noopener">jocray.ru</a>
-				<a href="https://github.com/jocray/sil-cloud" target="_blank" rel="noopener">GitHub</a>
-				<a href="templates/documentation.html" data-ru="Документация" data-en="Docs">Документация</a>
-				<a href="https://github.com/jocray/sil-cloud/blob/main/LICENSE" target="_blank" rel="noopener" data-ru="Лицензия MIT" data-en="MIT License">Лицензия MIT</a>
-			</nav>
-		</div>
-	</footer>
-	<div id="toast" class="toast" role="status" aria-live="polite"></div>
-	<script src="js/i18n.js"></script>
-	<script src="js/ui.js"></script>
+<body class="page-home">
+<a class="skip-link" href="#main" data-ru="Перейти к содержимому" data-en="Skip to content" data-es="Saltar al contenido" data-fr="Aller au contenu" data-ar="التخطي إلى المحتوى" data-zh="跳到主要内容">Перейти к содержимому</a>
+<header class="site-header" id="top">
+<div class="header-inner">
+<a class="brand" href="./">
+<span class="brand-mark"><img src="image/logo/silcloud.svg" alt="" width="120" height="120"></span>
+<span class="brand-text"><span class="brand-name">SIL Cloud</span></span>
+</a>
+<nav class="site-nav" id="siteNav" aria-label="Main">
+<a href="./" class="active" aria-current="page" data-ru="Главная" data-en="Home" data-es="Inicio" data-fr="Accueil" data-ar="الرئيسية" data-zh="首页">Главная</a>
+<a href="templates/about.html" data-ru="О проекте" data-en="About" data-es="Acerca de" data-fr="À propos" data-ar="حول المشروع" data-zh="关于">О проекте</a>
+<a href="templates/possibilities.html" data-ru="Возможности" data-en="Features" data-es="Posibilidades" data-fr="Fonctionnalités" data-ar="الإمكانات" data-zh="功能">Возможности</a>
+<a href="templates/documentation.html" data-ru="Документация" data-en="Docs" data-es="Documentación" data-fr="Documentation" data-ar="التوثيق" data-zh="文档">Документация</a>
+</nav>
+<div class="header-actions">
+<select class="lang-select" aria-label="Language" data-ru-aria-label="Язык" data-en-aria-label="Language" data-es-aria-label="Idioma" data-fr-aria-label="Langue" data-ar-aria-label="اللغة" data-zh-aria-label="语言">
+<option value="ru">RU</option>
+<option value="en">EN</option>
+<option value="es">ES</option>
+<option value="fr">FR</option>
+<option value="ar">AR</option>
+<option value="zh">ZH</option>
+</select>
+<button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="siteNav" aria-label="Menu" data-ru-aria-label="Открыть меню" data-en-aria-label="Open menu" data-es-aria-label="Abrir menú" data-fr-aria-label="Ouvrir le menu" data-ar-aria-label="افتح القائمة" data-zh-aria-label="打开菜单"><span></span><span></span><span></span></button>
+</div>
+</div>
+</header>
+<main id="main">
+<section class="hero">
+<div class="hero-3d" id="hero3d" aria-hidden="true"><div class="scene-fallback"><img src="image/logo/silcloud.svg" alt=""></div></div>
+<div class="hero-grid"><div class="hero-inner">
+<h1 class="hero-title"><span class="hero-title-main">SIL Cloud</span><span class="hero-title-sub">Several Independent Locations</span></h1>
+<p class="hero-lead" data-ru="Старый ноутбук, домашний сервер или Android-смартфон с Termux могут больше, чем кажется. SIL Cloud превращает их в личное мини-облако: ваши боты, сайты и скрипты живут рядом, каждый со своей долей памяти и процессора, а управляете вы всем из одной консоли — с компьютера или телефона." data-en="An old laptop, a home server or an Android phone with Termux can do more than you think. SIL Cloud turns them into a personal mini-cloud: your bots, sites and scripts live side by side, each with its own share of RAM and CPU, and you manage everything from a single console — on a computer or a phone." data-es="Un portátil viejo, un servidor doméstico o un móvil Android con Termux pueden más de lo que parece. SIL Cloud los convierte en tu mini-nube personal: tus bots, sitios y scripts conviven, cada uno con su parte de memoria y CPU, y lo gestionas todo desde una sola consola, desde el ordenador o el móvil." data-fr="Un vieux portable, un serveur domestique ou un smartphone Android sous Termux peuvent plus que vous ne le pensez. SIL Cloud les transforme en mini-cloud personnel : vos bots, sites et scripts cohabitent, chacun avec sa part de mémoire et de CPU, et vous gérez tout depuis une seule console, sur ordinateur ou téléphone." data-ar="حاسوب محمول قديم أو خادم منزلي أو هاتف أندرويد مع Termux قادرة على أكثر مما تظن. يحوّلها SIL Cloud إلى سحابة صغيرة خاصة بك: روبوتاتك ومواقعك وسكربتاتك تعمل جنبًا إلى جنب، لكل منها حصته من الذاكرة والمعالج، وتدير كل شيء من وحدة تحكم واحدة — من الحاسوب أو الهاتف." data-zh="旧笔记本、家用服务器或装有 Termux 的安卓手机，能做的比你想象的更多。SIL Cloud 把它们变成个人迷你云：你的机器人、网站和脚本比邻而居，各占一份内存和 CPU，而你只需一个控制台就能管理一切——无论电脑还是手机。">Старый ноутбук, домашний сервер или Android-смартфон с Termux могут больше, чем кажется. SIL Cloud превращает их в личное мини-облако: ваши боты, сайты и скрипты живут рядом, каждый со своей долей памяти и процессора, а управляете вы всем из одной консоли — с компьютера или телефона.</p>
+<ul class="hero-chips">
+<li data-ru="Linux · Мини ПК" data-en="Linux · Mini PC" data-es="Linux · Mini PC" data-fr="Linux · Mini PC" data-ar="Linux · حاسوب مصغّر" data-zh="Linux · 迷你主机">Linux · Мини ПК</li>
+<li>Android · Termux</li>
+</ul>
+</div></div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="footer-inner footer-min">
+<a class="footer-brand" href="https://jocray.ru" target="_blank" rel="noopener"><img src="image/logo/jocray.png" alt="JOCRAY" width="28" height="28"><span data-ru="© 2026 JOCRAY. Все права защищены." data-en="© 2026 JOCRAY. All rights reserved." data-es="© 2026 JOCRAY. Todos los derechos reservados." data-fr="© 2026 JOCRAY. Tous droits réservés." data-ar="© 2026 JOCRAY. جميع الحقوق محفوظة." data-zh="© 2026 JOCRAY。保留所有权利。">© 2026 JOCRAY. All rights reserved.</span></a>
+<a class="footer-support" href="https://dalink.to/jocray" target="_blank" rel="noopener" data-ru="Поддержать проект" data-en="Support the project" data-es="Apoyar el proyecto" data-fr="Soutenir le projet" data-ar="ادعم المشروع" data-zh="支持项目">Поддержать проект</a>
+</div>
+</footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="js/i18n.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/hero3d.js"></script>
 </body>
 </html>

@@ -1,35 +1,19 @@
-/* SIL Cloud — сайт JOCRAY Lab. Модуль 2/2: интерфейс.
- * Мобильное меню, подсветка текущей страницы, тень шапки при скролле,
- * вкладки документации (#docs-N + hashchange), копирование в буфер с toast,
- * плавное появление блоков при скролле. Язык переключает i18n.js. */
 'use strict';
 (function () {
   document.documentElement.classList.add('js');
-
   const COPY = {
-    ru: {
-      idle: 'Копировать',
-      done: 'Скопировано ✓',
-      fail: 'Ошибка',
-      toastOk: 'Команда скопирована в буфер обмена',
-      toastFail: 'Не удалось скопировать — выделите текст вручную',
-    },
-    en: {
-      idle: 'Copy',
-      done: 'Copied ✓',
-      fail: 'Failed',
-      toastOk: 'Command copied to clipboard',
-      toastFail: 'Copy failed — select the text manually',
-    },
+    ru: { idle: 'Копировать', done: 'Скопировано ✓', fail: 'Ошибка', toastOk: 'Команда скопирована в буфер обмена', toastFail: 'Не удалось скопировать — выделите текст вручную' },
+    en: { idle: 'Copy', done: 'Copied ✓', fail: 'Failed', toastOk: 'Command copied to clipboard', toastFail: 'Copy failed — select the text manually' },
+    es: { idle: 'Copiar', done: 'Copiado ✓', fail: 'Error', toastOk: 'Comando copiado al portapapeles', toastFail: 'No se pudo copiar — selecciona el texto manualmente' },
+    fr: { idle: 'Copier', done: 'Copié ✓', fail: 'Échec', toastOk: 'Commande copiée dans le presse-papiers', toastFail: 'Échec de la copie — sélectionnez le texte manuellement' },
+    ar: { idle: 'نسخ', done: 'تم النسخ ✓', fail: 'خطأ', toastOk: 'تم نسخ الأمر إلى الحافظة', toastFail: 'تعذّر النسخ — حدّد النص يدويًا' },
+    zh: { idle: '复制', done: '已复制 ✓', fail: '失败', toastOk: '命令已复制到剪贴板', toastFail: '复制失败——请手动选择文本' },
   };
-
   let toastTimer = null;
   const $ = (sel, root) => (root || document).querySelector(sel);
   const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
   const curLang = () => (window.SilI18n && window.SilI18n.lang) || document.documentElement.lang || 'ru';
   const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* ---------- toast ---------- */
   function toast(msg, isErr) {
     const box = $('#toast');
     if (!box) return;
@@ -39,8 +23,6 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => box.classList.remove('show'), 2600);
   }
-
-  /* ---------- копирование кода ---------- */
   async function writeClipboard(text) {
     if (navigator.clipboard && window.isSecureContext) {
       await navigator.clipboard.writeText(text);
@@ -57,7 +39,6 @@
     document.body.removeChild(ta);
     if (!ok) throw new Error('execCommand copy failed');
   }
-
   function initCopy() {
     for (const btn of $$('.copy-btn')) {
       btn.addEventListener('click', async () => {
@@ -83,13 +64,10 @@
       });
     }
   }
-
-  /* ---------- вкладки документации ---------- */
   function initTabs() {
     const tabs = $$('.tab');
     const panes = $$('.pane');
     if (!tabs.length) return;
-
     function activate(i, opts) {
       const o = opts || {};
       tabs.forEach((tab, k) => {
@@ -108,7 +86,6 @@
         if (docs) docs.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' });
       }
     }
-
     tabs.forEach((tab, i) => {
       tab.addEventListener('click', () => activate(i, { hash: true }));
       tab.addEventListener('keydown', (e) => {
@@ -122,7 +99,6 @@
         activate(next, { hash: true, focus: true });
       });
     });
-
     for (const el of $$('[data-doc-tab]')) {
       el.addEventListener('click', (e) => {
         e.preventDefault();
@@ -130,7 +106,6 @@
         activate(i, { hash: true, scroll: true });
       });
     }
-
     function fromHash(scroll) {
       const match = /^#docs-(\d+)$/.exec(location.hash);
       if (!match) return;
@@ -144,8 +119,6 @@
     fromHash(true);
     window.addEventListener('hashchange', () => fromHash(false));
   }
-
-  /* ---------- мобильное меню ---------- */
   function initMenu() {
     const btn = $('#menuBtn');
     const nav = $('#siteNav');
@@ -166,19 +139,15 @@
     });
     window.addEventListener('resize', () => { if (window.innerWidth > 960) setOpen(false); });
   }
-
-  /* ---------- шапка и активная страница ---------- */
   function pageKey(pathname) {
     const last = pathname.split('/').pop();
     return last === '' ? 'index.html' : last;
   }
-
   function initHeader() {
     const header = $('.site-header');
     const onScroll = () => { if (header) header.classList.toggle('scrolled', window.scrollY > 8); };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-
     const current = pageKey(location.pathname);
     for (const link of $$('.site-nav a[href]')) {
       const href = link.getAttribute('href');
@@ -187,8 +156,6 @@
       link.classList.toggle('active', pageKey(url.pathname) === current);
     }
   }
-
-  /* ---------- появление блоков ---------- */
   function initReveal() {
     const items = $$('.reveal');
     if (!items.length) return;
@@ -205,8 +172,6 @@
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
     for (const el of items) observer.observe(el);
   }
-
-  /* ---------- инициализация ---------- */
   function init() {
     initMenu();
     initHeader();
@@ -214,7 +179,6 @@
     initCopy();
     initReveal();
   }
-
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();

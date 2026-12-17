@@ -132,3 +132,11 @@ html.js .reveal.visible { opacity: 1; transform: none; }
   }
   html.js .reveal { opacity: 1; transform: none; }
 }
+/* ---------- v0.1.2: код всегда LTR, RTL-корректировки, шрифты ar/zh ---------- */
+.code-block, .code-block pre, .code-block code, pre, code { direction: ltr; text-align: left; }
+[dir="rtl"] .callout { border-left: 0; border-right: 2px solid #ffffff; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+[dir="rtl"] .doc-list li { padding-left: 0; padding-right: 34px; }
+[dir="rtl"] .doc-list li::before { left: auto; right: 0; }
+[dir="rtl"] .doc-table th { text-align: right; }
+[dir="rtl"] body { font-family: var(--font-sans), 'Segoe UI', Tahoma, Arial, sans-serif; }
+html[lang="zh"] body { font-family: var(--font-sans), 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; }

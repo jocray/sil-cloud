@@ -1,139 +1,112 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" dir="ltr">
 <head>
-	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-	<meta name="color-scheme" content="dark">
-	<meta name="theme-color" content="#050505">
-	<title data-ru="Документация — SIL Cloud" data-en="Documentation — SIL Cloud">Документация — SIL Cloud</title>
-	<meta name="description" content="Интерактивная документация SIL Cloud: быстрый старт, локации, кластер и Telegram-бот, CLI и REST API."
-		data-ru-content="Интерактивная документация SIL Cloud: быстрый старт, локации, кластер и Telegram-бот, CLI и REST API."
-		data-en-content="Interactive SIL Cloud documentation: quick start, locations, cluster and Telegram bot, CLI and REST API.">
-	<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='24' fill='%23ffffff'/%3E%3Cg fill='none' stroke='%23050505' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M49 34C37 34 27 40 27 50C27 60 49 60 49 70C49 80 39 86 27 86'/%3E%3Cpath d='M61 34V86'/%3E%3Cpath d='M73 34V86H93'/%3E%3C/g%3E%3C/svg%3E">
-	<link rel="stylesheet" href="../css/base.css">
-	<link rel="stylesheet" href="../css/layout.css">
-	<link rel="stylesheet" href="../css/components.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050505">
+<meta name="description" content="Интерактивная документация SIL Cloud: быстрый старт, локации, кластер и Telegram-бот, CLI и REST API.">
+<title data-ru="Документация — SIL Cloud" data-en="Documentation — SIL Cloud" data-es="Documentación — SIL Cloud" data-fr="Documentation — SIL Cloud" data-ar="التوثيق — SIL Cloud" data-zh="文档 — SIL Cloud">Документация — SIL Cloud</title>
+<link rel="icon" type="image/svg+xml" href="../image/logo/silcloud.svg">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/layout.css">
+<link rel="stylesheet" href="../css/components.css">
 </head>
-<body>
-	<a class="skip-link" href="#main" data-ru="Перейти к содержимому" data-en="Skip to content">Перейти к содержимому</a>
-	<header class="site-header" id="top">
-		<div class="header-inner">
-			<a class="brand" href="../index.html" aria-label="SIL Cloud">
-				<span class="brand-mark"><img src="../image/logo/silcloud.svg" alt="" width="120" height="120"></span>
-				<span class="brand-text">
-					<span class="brand-name">SIL Cloud</span>
-					<span class="brand-tag" data-ru="JOCRAY · микро-оркестратор" data-en="JOCRAY · micro-orchestrator">JOCRAY · микро-оркестратор</span>
-				</span>
-			</a>
-			<nav class="site-nav" id="siteNav" aria-label="Основная навигация"
-				data-ru-aria-label="Основная навигация" data-en-aria-label="Main navigation">
-				<a href="../index.html" data-ru="Главная" data-en="Home">Главная</a>
-				<a href="about.html" data-ru="О проекте" data-en="About">О проекте</a>
-				<a href="possibilities.html" data-ru="Возможности" data-en="Features">Возможности</a>
-				<a href="documentation.html" data-ru="Документация" data-en="Docs">Документация</a>
-				<a class="nav-github" href="https://github.com/jocray/sil-cloud" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
-			</nav>
-			<div class="header-actions">
-				<div class="lang-switch" role="group" aria-label="Язык страницы"
-					data-ru-aria-label="Язык страницы" data-en-aria-label="Page language">
-					<button type="button" class="lang-btn active" data-lang="ru" aria-pressed="true">RU</button>
-					<button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
-				</div>
-				<button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="siteNav"
-					aria-label="Открыть меню" data-ru-aria-label="Открыть меню" data-en-aria-label="Open menu">
-					<span></span><span></span><span></span>
-				</button>
-			</div>
-		</div>
-	</header>
-	<main id="main">
-		<div class="page-head">
-			<p class="kicker" data-ru="Документация" data-en="Documentation">Документация</p>
-			<h1 data-ru="Интерактивная документация" data-en="Interactive documentation">Интерактивная документация</h1>
-			<p class="section-lead" data-ru="Четыре главы: от сборки бинарника до REST API. Команды копируются в буфер одним нажатием; вкладки поддерживают ссылки вида #docs-N."
-				data-en="Four chapters: from building the binary to the REST API. Copy any command with a single click; tabs support #docs-N deep links.">Четыре главы: от сборки бинарника до REST API. Команды копируются в буфер одним нажатием; вкладки поддерживают ссылки вида #docs-N.</p>
-		</div>
-		<section class="section" id="docs">
-			<div class="tabs" role="tablist" aria-label="Разделы документации"
-				data-ru-aria-label="Разделы документации" data-en-aria-label="Documentation sections">
-				<button class="tab active" type="button" id="tab-0" role="tab" aria-selected="true" aria-controls="pane-0" tabindex="0">
-					<span class="tab-num">01</span> <span data-ru="Быстрый старт" data-en="Quick start">Быстрый старт</span>
-				</button>
-				<button class="tab" type="button" id="tab-1" role="tab" aria-selected="false" aria-controls="pane-1" tabindex="-1">
-					<span class="tab-num">02</span> <span data-ru="Локации" data-en="Locations">Локации</span>
-				</button>
-				<button class="tab" type="button" id="tab-2" role="tab" aria-selected="false" aria-controls="pane-2" tabindex="-1">
-					<span class="tab-num">03</span> <span data-ru="Кластер и бот" data-en="Cluster &amp; bot">Кластер и бот</span>
-				</button>
-				<button class="tab" type="button" id="tab-3" role="tab" aria-selected="false" aria-controls="pane-3" tabindex="-1">
-					<span class="tab-num">04</span> <span data-ru="CLI и API" data-en="CLI &amp; API">CLI и API</span>
-				</button>
-			</div>
-			<div class="panes">
-				<div class="pane active" id="pane-0" role="tabpanel" aria-labelledby="tab-0" tabindex="0">
-					<h3 data-ru="01 · Быстрый старт и сборка" data-en="01 · Quick start and build">01 · Быстрый старт и сборка</h3>
-					<p data-ru="Нужен только Go 1.22+ и Linux — подойдёт и Android c Termux. Root не нужен, внешних зависимостей нет (CGO_ENABLED=0). Соберите бинарник, запустите демон и откройте консоль в браузере."
-						data-en="All you need is Go 1.22+ and Linux — Android with Termux works too. No root, no external dependencies (CGO_ENABLED=0). Build the binary, start the daemon and open the console in a browser.">Нужен только Go 1.22+ и Linux — подойдёт и Android c Termux. Root не нужен, внешних зависимостей нет (CGO_ENABLED=0). Соберите бинарник, запустите демон и откройте консоль в браузере.</p>
-					<h4 data-ru="Сборка из исходников" data-en="Build from source">Сборка из исходников</h4>
-					<div class="code-block">
-						<div class="code-head"><span class="code-title">bash</span><button type="button" class="copy-btn" data-ru="Копировать" data-en="Copy">Копировать</button></div>
-						<pre><code>git clone https://github.com/jocray/sil-cloud.git
+<body class="page-docs">
+<a class="skip-link" href="#main" data-ru="Перейти к содержимому" data-en="Skip to content" data-es="Saltar al contenido" data-fr="Aller au contenu" data-ar="التخطي إلى المحتوى" data-zh="跳到主要内容">Перейти к содержимому</a>
+<header class="site-header" id="top">
+<div class="header-inner">
+<a class="brand" href="../">
+<span class="brand-mark"><img src="../image/logo/silcloud.svg" alt="" width="120" height="120"></span>
+<span class="brand-text"><span class="brand-name">SIL Cloud</span></span>
+</a>
+<nav class="site-nav" id="siteNav" aria-label="Main">
+<a href="../" data-ru="Главная" data-en="Home" data-es="Inicio" data-fr="Accueil" data-ar="الرئيسية" data-zh="首页">Главная</a>
+<a href="about.html" data-ru="О проекте" data-en="About" data-es="Acerca de" data-fr="À propos" data-ar="حول المشروع" data-zh="关于">О проекте</a>
+<a href="possibilities.html" data-ru="Возможности" data-en="Features" data-es="Posibilidades" data-fr="Fonctionnalités" data-ar="الإمكانات" data-zh="功能">Возможности</a>
+<a href="documentation.html" class="active" aria-current="page" data-ru="Документация" data-en="Docs" data-es="Documentación" data-fr="Documentation" data-ar="التوثيق" data-zh="文档">Документация</a>
+</nav>
+<div class="header-actions">
+<select class="lang-select" aria-label="Language" data-ru-aria-label="Язык" data-en-aria-label="Language" data-es-aria-label="Idioma" data-fr-aria-label="Langue" data-ar-aria-label="اللغة" data-zh-aria-label="语言">
+<option value="ru">RU</option>
+<option value="en">EN</option>
+<option value="es">ES</option>
+<option value="fr">FR</option>
+<option value="ar">AR</option>
+<option value="zh">ZH</option>
+</select>
+<button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="siteNav" aria-label="Menu" data-ru-aria-label="Открыть меню" data-en-aria-label="Open menu" data-es-aria-label="Abrir menú" data-fr-aria-label="Ouvrir le menu" data-ar-aria-label="افتح القائمة" data-zh-aria-label="打开菜单"><span></span><span></span><span></span></button>
+</div>
+</div>
+</header>
+<main id="main">
+<div class="page-head">
+<h1 data-ru="Документация" data-en="Documentation" data-es="Documentación" data-fr="Documentation" data-ar="التوثيق" data-zh="文档">Документация</h1>
+<p class="hero-title-sub" data-ru="Интерактивная документация" data-en="Interactive documentation" data-es="Documentación interactiva" data-fr="Documentation interactive" data-ar="توثيق تفاعلي" data-zh="交互式文档">Интерактивная документация</p>
+<p class="section-lead" data-ru="Четыре главы: от сборки бинарника до REST API. Команды копируются в буфер одним нажатием; вкладки поддерживают ссылки вида #docs-N." data-en="Four chapters: from building the binary to the REST API. Commands copy to the clipboard in one click; tabs support links like #docs-N." data-es="Cuatro capítulos: desde compilar el binario hasta la API REST. Los comandos se copian al portapapeles con un clic; las pestañas admiten enlaces como #docs-N." data-fr="Quatre chapitres : de la compilation du binaire à l'API REST. Les commandes se copient en un clic ; les onglets acceptent les liens de type #docs-N." data-ar="أربعة فصول: من بناء الملف التنفيذي إلى REST API. تُنسخ الأوامر إلى الحافظة بنقرة واحدة؛ وتدعم التبويبات روابط مثل #docs-N." data-zh="四个章节：从构建二进制到 REST API。命令一键复制到剪贴板；标签页支持 #docs-N 形式的链接。">Четыре главы: от сборки бинарника до REST API. Команды копируются в буфер одним нажатием; вкладки поддерживают ссылки вида #docs-N.</p>
+</div>
+<div class="container">
+<div class="tabs" role="tablist" aria-label="Documentation chapters">
+<button type="button" class="tab active" id="tab-0" role="tab" aria-selected="true" aria-controls="pane-0"><span class="tab-num">01</span><span data-ru="Быстрый старт" data-en="Quick start" data-es="Inicio rápido" data-fr="Démarrage rapide" data-ar="البداية السريعة" data-zh="快速上手">Быстрый старт</span></button>
+<button type="button" class="tab" id="tab-1" role="tab" aria-selected="false" aria-controls="pane-1" tabindex="-1"><span class="tab-num">02</span><span data-ru="Локации" data-en="Locations" data-es="Ubicaciones" data-fr="Localisations" data-ar="المواقع" data-zh="位置">Локации</span></button>
+<button type="button" class="tab" id="tab-2" role="tab" aria-selected="false" aria-controls="pane-2" tabindex="-1"><span class="tab-num">03</span><span data-ru="Кластер и бот" data-en="Cluster &amp; bot" data-es="Clúster y bot" data-fr="Cluster et bot" data-ar="العنقود والروبوت" data-zh="集群与机器人">Кластер и бот</span></button>
+<button type="button" class="tab" id="tab-3" role="tab" aria-selected="false" aria-controls="pane-3" tabindex="-1"><span class="tab-num">04</span><span data-ru="CLI и API" data-en="CLI &amp; API" data-es="CLI y API" data-fr="CLI et API" data-ar="CLI وAPI" data-zh="CLI 与 API">CLI и API</span></button>
+</div>
+<div class="panes">
+<section class="pane active" id="pane-0" role="tabpanel" aria-labelledby="tab-0">
+<h3 data-ru="01 · Быстрый старт и сборка" data-en="01 · Quick start &amp; build" data-es="01 · Inicio rápido y compilación" data-fr="01 · Démarrage rapide et build" data-ar="01 · البداية السريعة والبناء" data-zh="01 · 快速上手与构建">01 · Быстрый старт и сборка</h3>
+<p data-ru="Нужен только Go 1.22+ и Linux — подойдёт и Android c Termux. Root не нужен, внешних зависимостей нет (CGO_ENABLED=0). Соберите бинарник, запустите демон и откройте консоль в браузере." data-en="All you need is Go 1.22+ and Linux — Android with Termux works too. No root required, no external dependencies (CGO_ENABLED=0). Build the binary, start the daemon and open the console in a browser." data-es="Solo necesitas Go 1.22+ y Linux; Android con Termux también sirve. Sin root y sin dependencias externas (CGO_ENABLED=0). Compila el binario, inicia el demonio y abre la consola en el navegador." data-fr="Il faut seulement Go 1.22+ et Linux — Android avec Termux convient aussi. Pas de root, pas de dépendances externes (CGO_ENABLED=0). Compilez le binaire, lancez le démon et ouvrez la console dans le navigateur." data-ar="تحتاج فقط إلى Go 1.22+ ولينكس — وأندرويد مع Termux مناسب أيضًا. لا حاجة إلى root ولا اعتماديات خارجية (CGO_ENABLED=0). ابنِ الملف التنفيذي وشغّل الخفيّ وافتح وحدة التحكم في المتصفح." data-zh="只需要 Go 1.22+ 和 Linux——安卓加 Termux 也行。不需要 root，没有外部依赖（CGO_ENABLED=0）。构建二进制、启动守护进程，然后在浏览器打开控制台。">Нужен только Go 1.22+ и Linux — подойдёт и Android c Termux. Root не нужен, внешних зависимостей нет (CGO_ENABLED=0). Соберите бинарник, запустите демон и откройте консоль в браузере.</p>
+<h4 data-ru="Сборка из исходников" data-en="Building from source" data-es="Compilar desde el código fuente" data-fr="Compilation depuis les sources" data-ar="البناء من المصدر" data-zh="从源码构建">Сборка из исходников</h4>
+<div class="code-block">
+<div class="code-head"><span class="code-title">bash</span><button type="button" class="copy-btn" data-ru="Копировать" data-en="Copy" data-es="Copiar" data-fr="Copier" data-ar="نسخ" data-zh="复制">Копировать</button></div>
+<pre><code>git clone https://github.com/jocray/sil-cloud.git
 cd sil-cloud
-
 # Linux / amd64
 CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags "-s -w" -o sil-cloud ./cmd/sil-cloud
-
-# Linux / arm64 (в том числе Android + Termux)
+<span data-ru="# Linux / arm64 (в том числе Android + Termux)" data-en="# Linux / arm64 (including Android + Termux)" data-es="# Linux / arm64 (incluido Android + Termux)" data-fr="# Linux / arm64 (y compris Android + Termux)" data-ar="# Linux / arm64 (بما في ذلك Android + Termux)" data-zh="# Linux / arm64（包括 Android + Termux）"># Linux / arm64 (в том числе Android + Termux)</span>
 CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -trimpath -ldflags "-s -w" -o sil-cloud ./cmd/sil-cloud
-
 go vet ./...
 ./sil-cloud version</code></pre>
-					</div>
-					<h4 data-ru="Запуск демона" data-en="Run the daemon">Запуск демона</h4>
-					<div class="code-block">
-						<div class="code-head"><span class="code-title">bash</span><button type="button" class="copy-btn" data-ru="Копировать" data-en="Copy">Копировать</button></div>
-						<pre><code>./sil-cloud serve \
+</div>
+<h4 data-ru="Запуск демона" data-en="Starting the daemon" data-es="Iniciar el demonio" data-fr="Lancer le démon" data-ar="تشغيل الخفيّ" data-zh="启动守护进程">Запуск демона</h4>
+<div class="code-block">
+<div class="code-head"><span class="code-title">bash</span><button type="button" class="copy-btn" data-ru="Копировать" data-en="Copy" data-es="Copiar" data-fr="Copier" data-ar="نسخ" data-zh="复制">Копировать</button></div>
+<pre><code>./sil-cloud serve \
   --data ./sil-data \
   --listen 127.0.0.1:8080 \
   --token "my-secret" \
   --port-base 9001 \
   --grace 10</code></pre>
-					</div>
-					<p data-ru="Консоль откроется на http://127.0.0.1:8080/. Если задан --token, введите его на экране входа. Все данные — локации, логи и настройки — живут в директории --data. Остановка: Ctrl+C (повторный — принудительно)."
-						data-en="The console is served at http://127.0.0.1:8080/. If --token is set, enter it on the login screen. All data — locations, logs and settings — lives in the --data directory. Stop with Ctrl+C (a second one forces exit).">Консоль откроется на http://127.0.0.1:8080/. Если задан --token, введите его на экране входа. Все данные — локации, логи и настройки — живут в директории --data. Остановка: Ctrl+C (повторный — принудительно).</p>
-					<h4 data-ru="Флаги демона" data-en="Daemon flags">Флаги демона</h4>
-					<table class="doc-table">
-						<thead>
-							<tr><th data-ru="Флаг" data-en="Flag">Флаг</th><th data-ru="По умолчанию" data-en="Default">По умолчанию</th><th data-ru="Назначение" data-en="Purpose">Назначение</th></tr>
-						</thead>
-						<tbody>
-							<tr><td><code>--data</code> / <code>SIL_DATA</code></td><td><code>./sil-data</code></td><td data-ru="Директория данных: локации, логи, настройки, runtime" data-en="Data directory: locations, logs, settings, runtime">Директория данных: локации, логи, настройки, runtime</td></tr>
-							<tr><td><code>--listen</code> / <code>SIL_LISTEN</code></td><td><code>127.0.0.1:8080</code></td><td data-ru="Адрес веб-консоли, API и прокси" data-en="Address of the console, API and proxy">Адрес веб-консоли, API и прокси</td></tr>
-							<tr><td><code>--token</code> / <code>SIL_TOKEN</code></td><td data-ru="пусто" data-en="empty">пусто</td><td data-ru="Токен защиты консоли и API (пусто = без защиты)" data-en="Console and API protection token (empty = no protection)">Токен защиты консоли и API (пусто = без защиты)</td></tr>
-							<tr><td><code>--port-base</code></td><td><code>9001</code></td><td data-ru="Первый порт диапазона автоподбора (1024..65000)" data-en="First port of the auto-selection range (1024..65000)">Первый порт диапазона автоподбора (1024..65000)</td></tr>
-							<tr><td><code>--grace</code></td><td><code>10</code></td><td data-ru="Секунды на graceful-остановку до SIGKILL (минимум 1)" data-en="Seconds for graceful shutdown before SIGKILL (minimum 1)">Секунды на graceful-остановку до SIGKILL (минимум 1)</td></tr>
-						</tbody>
-					</table>
-					<h4 data-ru="Android / Termux" data-en="Android / Termux">Android / Termux</h4>
-					<div class="code-block">
-						<div class="code-head"><span class="code-title">bash</span><button type="button" class="copy-btn" data-ru="Копировать" data-en="Copy">Копировать</button></div>
-						<pre><code>pkg update -y
+</div>
+<p data-ru="Консоль откроется на http://127.0.0.1:8080/. Если задан --token, введите его на экране входа. Все данные — локации, логи и настройки — живут в директории --data. Остановка: Ctrl+C (повторный — принудительно)." data-en="The console opens at http://127.0.0.1:8080/. If --token is set, enter it on the login screen. All data — locations, logs and settings — lives in the --data directory. Stop: Ctrl+C (a second one forces it)." data-es="La consola se abre en http://127.0.0.1:8080/. Si defines --token, introdúcelo en la pantalla de acceso. Todos los datos — ubicaciones, registros y ajustes — viven en el directorio --data. Parada: Ctrl+C (el segundo es forzoso)." data-fr="La console s'ouvre sur http://127.0.0.1:8080/. Si --token est défini, saisissez-le sur l'écran de connexion. Toutes les données — localisations, journaux et réglages — vivent dans le répertoire --data. Arrêt : Ctrl+C (un second est forcé)." data-ar="تُفتح وحدة التحكم على http://127.0.0.1:8080/. إذا ضُبط --token فأدخله في شاشة الدخول. كل البيانات — المواقع والسجلات والإعدادات — تعيش في مجلد --data. الإيقاف: Ctrl+C (والثاني قسري)." data-zh="控制台在 http://127.0.0.1:8080/ 打开。若设置了 --token，请在登录页输入。所有数据——位置、日志和设置——都在 --data 目录里。停止：Ctrl+C（再按一次强制退出）。">Консоль откроется на http://127.0.0.1:8080/. Если задан --token, введите его на экране входа. Все данные — локации, логи и настройки — живут в директории --data. Остановка: Ctrl+C (повторный — принудительно).</p>
+<h4 data-ru="Флаги демона" data-en="Daemon flags" data-es="Flags del demonio" data-fr="Options du démon" data-ar="رايات الخفيّ" data-zh="守护进程参数">Флаги демона</h4>
+<table class="doc-table">
+<thead><tr><th data-ru="Флаг" data-en="Flag" data-es="Flag" data-fr="Option" data-ar="الراية" data-zh="参数">Флаг</th><th data-ru="По умолчанию" data-en="Default" data-es="Por defecto" data-fr="Par défaut" data-ar="الافتراضي" data-zh="默认值">По умолчанию</th><th data-ru="Назначение" data-en="Purpose" data-es="Función" data-fr="Rôle" data-ar="الغرض" data-zh="用途">Назначение</th></tr></thead>
+<tbody>
+<tr><td>--data / SIL_DATA</td><td>./sil-data</td><td data-ru="Директория данных: локации, логи, настройки, runtime" data-en="Data directory: locations, logs, settings, runtime" data-es="Directorio de datos: ubicaciones, registros, ajustes, runtime" data-fr="Répertoire de données : localisations, journaux, réglages, runtime" data-ar="مجلد البيانات: المواقع والسجلات والإعدادات وruntime" data-zh="数据目录：位置、日志、设置、runtime">Директория данных: локации, логи, настройки, runtime</td></tr>
+<tr><td>--listen / SIL_LISTEN</td><td>127.0.0.1:8080</td><td data-ru="Адрес веб-консоли, API и прокси" data-en="Address of the web console, API and proxy" data-es="Dirección de la consola web, la API y el proxy" data-fr="Adresse de la console web, de l'API et du proxy" data-ar="عنوان وحدة التحكم الويب وAPI والوكيل" data-zh="网页控制台、API 与代理的地址">Адрес веб-консоли, API и прокси</td></tr>
+<tr><td>--token / SIL_TOKEN</td><td data-ru="пусто" data-en="empty" data-es="vacío" data-fr="vide" data-ar="فارغ" data-zh="空">пусто</td><td data-ru="Токен защиты консоли и API (пусто = без защиты)" data-en="Token protecting the console and API (empty = no protection)" data-es="Token de protección de la consola y la API (vacío = sin protección)" data-fr="Jeton de protection de la console et de l'API (vide = sans protection)" data-ar="رمز حماية وحدة التحكم وAPI (فارغ = بلا حماية)" data-zh="保护控制台与 API 的令牌（空 = 不保护）">Токен защиты консоли и API (пусто = без защиты)</td></tr>
+<tr><td>--port-base</td><td>9001</td><td data-ru="Первый порт диапазона автоподбора (1024..65000)" data-en="First port of the auto-pick range (1024..65000)" data-es="Primer puerto del rango de selección automática (1024..65000)" data-fr="Premier port de la plage d'auto-sélection (1024..65000)" data-ar="أول منفذ في نطاق الاختيار التلقائي (1024..65000)" data-zh="自动选端口范围的起始端口（1024..65000）">Первый порт диапазона автоподбора (1024..65000)</td></tr>
+<tr><td>--grace</td><td>10</td><td data-ru="Секунды на graceful-остановку до SIGKILL (минимум 1)" data-en="Seconds for graceful shutdown before SIGKILL (minimum 1)" data-es="Segundos de parada elegante antes de SIGKILL (mínimo 1)" data-fr="Secondes d'arrêt propre avant SIGKILL (minimum 1)" data-ar="ثواني الإيقاف الأنيق قبل SIGKILL (الحد الأدنى 1)" data-zh="SIGKILL 前优雅停止的秒数（最少 1）">Секунды на graceful-остановку до SIGKILL (минимум 1)</td></tr>
+</tbody>
+</table>
+<h4>Android / Termux</h4>
+<div class="code-block">
+<div class="code-head"><span class="code-title">bash</span><button type="button" class="copy-btn" data-ru="Копировать" data-en="Copy" data-es="Copiar" data-fr="Copier" data-ar="نسخ" data-zh="复制">Копировать</button></div>
+<pre><code>pkg update -y
 pkg install golang git termux-api -y
 termux-wake-lock
-
 git clone https://github.com/jocray/sil-cloud.git
 cd sil-cloud
 go build -o sil-cloud ./cmd/sil-cloud
 ./sil-cloud serve --data ~/sil-data --listen 127.0.0.1:8080 --token "my-secret"</code></pre>
-					</div>
-					<h4 data-ru="Автозапуск через systemd" data-en="Autostart with systemd">Автозапуск через systemd</h4>
-					<div class="code-block">
-						<div class="code-head"><span class="code-title">ini · /etc/systemd/system/sil-cloud.service</span><button type="button" class="copy-btn" data-ru="Копировать" data-en="Copy">Копировать</button></div>
-						<pre><code>[Unit]
+</div>
+<h4 data-ru="Автозапуск через systemd" data-en="Auto-start via systemd" data-es="Autoarranque con systemd" data-fr="Démarrage auto via systemd" data-ar="التشغيل التلقائي عبر systemd" data-zh="通过 systemd 自启">Автозапуск через systemd</h4>
+<div class="code-block">
+<div class="code-head"><span class="code-title">ini · /etc/systemd/system/sil-cloud.service</span><button type="button" class="copy-btn" data-ru="Копировать" data-en="Copy" data-es="Copiar" data-fr="Copier" data-ar="نسخ" data-zh="复制">Копировать</button></div>
+<pre><code>[Unit]
 Description=SIL Cloud — personal micro-orchestrator (JOCRAY)
 After=network-online.target
 Wants=network-online.target
-
 [Service]
 Type=simple
 User=sil
@@ -144,227 +117,189 @@ Restart=on-failure
 RestartSec=3
 KillSignal=SIGTERM
 TimeoutStopSec=40
-
 [Install]
 WantedBy=multi-user.target</code></pre>
-					</div>
-					<p class="callout" data-ru="Открываете консоль в сеть (--listen 0.0.0.0:8080)? Обязательно задайте --token: без него API, прокси и файловый менеджер доступны всем в сети. Токен — единственный барьер между сетью и запуском процессов на вашем хосте."
-						data-en="Exposing the console to the network (--listen 0.0.0.0:8080)? Always set --token: without it the API, proxy and file manager are open to everyone on the network. The token is the only barrier between the network and process execution on your host.">Открываете консоль в сеть (--listen 0.0.0.0:8080)? Обязательно задайте --token: без него API, прокси и файловый менеджер доступны всем в сети. Токен — единственный барьер между сетью и запуском процессов на вашем хосте.</p>
-					<p class="doc-more" data-i18n-html
-						data-ru="Полная глава — <a href='https://github.com/jocray/sil-cloud/blob/main/docs/ru/1.md' target='_blank' rel='noopener'>docs/ru/1.md</a> · <a href='https://github.com/jocray/sil-cloud/blob/main/docs/en/1.md' target='_blank' rel='noopener'>docs/en/1.md</a>"
-						data-en="Full chapter — <a href='https://github.com/jocray/sil-cloud/blob/main/docs/en/1.md' target='_blank' rel='noopener'>docs/en/1.md</a> · <a href='https://github.com/jocray/sil-cloud/blob/main/docs/ru/1.md' target='_blank' rel='noopener'>docs/ru/1.md</a>">Полная глава — <a href="https://github.com/jocray/sil-cloud/blob/main/docs/ru/1.md" target="_blank" rel="noopener">docs/ru/1.md</a> · <a href="https://github.com/jocray/sil-cloud/blob/main/docs/en/1.md" target="_blank" rel="noopener">docs/en/1.md</a></p>
-				</div>
-				<div class="pane" id="pane-1" role="tabpanel" aria-labelledby="tab-1" tabindex="0">
-					<h3 data-ru="02 · Локации и нарезка ресурсов" data-en="02 · Locations and resource limits">02 · Локации и нарезка ресурсов</h3>
-					<p data-ru="Локация — независимое приложение со своей директорией files/, командой, окружением, портом и квотами. Создайте её кнопкой «Новая локация» в консоли или через POST /api/locations."
-						data-en="A location is an independent app with its own files/ directory, command, environment, port and quotas. Create it with the New location button in the console or via POST /api/locations.">Локация — независимое приложение со своей директорией files/, командой, окружением, портом и квотами. Создайте её кнопкой «Новая локация» в консоли или через POST /api/locations.</p>
-					<ol class="doc-list">
-						<li data-ru="Загрузите файлы: ELF-бинарники и скрипты с shebang автоматически получают chmod +x (до 256 МБ на файл)." data-en="Upload files: ELF binaries and scripts with a shebang get chmod +x automatically (up to 256 MB per file).">Загрузите файлы: ELF-бинарники и скрипты с shebang автоматически получают chmod +x (до 256 МБ на файл).</li>
-						<li data-ru="Задайте команду: она выполняется через sh -c в директории files/, порт доступен как $SIL_PORT. Простые команды оборачиваются в exec." data-en="Set the command: it runs via sh -c inside files/, the port is available as $SIL_PORT. Simple commands are wrapped in exec.">Задайте команду: она выполняется через sh -c в директории files/, порт доступен как $SIL_PORT. Простые команды оборачиваются в exec.</li>
-						<li data-ru="Укажите лимиты: RAM в МБ и квоту CPU в долях ядра (0.5 = половина ядра). При создании 0 = дефолт (256 МБ / 1.0), при редактировании 0 = без лимита." data-en="Set the limits: RAM in MB and a CPU quota in core fractions (0.5 = half a core). On creation 0 means defaults (256 MB / 1.0); when editing, 0 means unlimited.">Укажите лимиты: RAM в МБ и квоту CPU в долях ядра (0.5 = половина ядра). При создании 0 = дефолт (256 МБ / 1.0), при редактировании 0 = без лимита.</li>
-						<li data-ru="Нажмите «Старт». Watchdog проверяет группу каждые 2 секунды, а после аварии срабатывает авто-перезапуск с backoff 1→30 с." data-en="Press Start. The watchdog checks the group every 2 seconds, and auto-restart kicks in after a crash with a 1→30 s backoff.">Нажмите «Старт». Watchdog проверяет группу каждые 2 секунды, а после аварии срабатывает авто-перезапуск с backoff 1→30 с.</li>
-					</ol>
-					<h4 data-ru="Поля конфигурации" data-en="Configuration fields">Поля конфигурации</h4>
-					<table class="doc-table">
-						<thead><tr><th data-ru="Поле" data-en="Field">Поле</th><th data-ru="Правила и значение" data-en="Rules and meaning">Правила и значение</th></tr></thead>
-						<tbody>
-							<tr><td><code>name</code></td><td data-ru="1..100 символов, отображаемое имя" data-en="1..100 characters, display name">1..100 символов, отображаемое имя</td></tr>
-							<tr><td><code>slug</code></td><td data-ru="a-z, 0-9, дефис; 1..32; пусто = автогенерация из имени (с транслитерацией кириллицы)" data-en="a-z, 0-9, dash; 1..32; empty = auto-generated from the name (with Cyrillic transliteration)">a-z, 0-9, дефис; 1..32; пусто = автогенерация из имени (с транслитерацией кириллицы)</td></tr>
-							<tr><td><code>command</code></td><td data-ru="Команда для sh -c; @demo — встроенный сервер; пусто = запуск невозможен" data-en="Command for sh -c; @demo — built-in server; empty = cannot start">Команда для sh -c; @demo — встроенный сервер; пусто = запуск невозможен</td></tr>
-							<tr><td><code>env</code></td><td data-ru="До 100 переменных; ключ ≤ 256 символов без =; значение ≤ 8192 символов" data-en="Up to 100 variables; key ≤ 256 chars without =; value ≤ 8192 chars">До 100 переменных; ключ ≤ 256 символов без =; значение ≤ 8192 символов</td></tr>
-							<tr><td><code>max_ram_mb</code></td><td data-ru="Лимит RAM в МБ; 0 при создании → 256, при PATCH → без лимита" data-en="RAM limit in MB; 0 on creation → 256, on PATCH → unlimited">Лимит RAM в МБ; 0 при создании → 256, при PATCH → без лимита</td></tr>
-							<tr><td><code>max_cpu</code></td><td data-ru="Доли ядра, 0..1024; 0 при создании → 1.0, при PATCH → без лимита" data-en="Core fractions, 0..1024; 0 on creation → 1.0, on PATCH → unlimited">Доли ядра, 0..1024; 0 при создании → 1.0, при PATCH → без лимита</td></tr>
-							<tr><td><code>port</code></td><td data-ru="0 = автоподбор, иначе 1024..65535" data-en="0 = auto-selection, otherwise 1024..65535">0 = автоподбор, иначе 1024..65535</td></tr>
-							<tr><td><code>auto_start</code> / <code>auto_restart</code> / <code>enforce_limits</code></td><td data-ru="Автозапуск при старте демона / перезапуск после аварии / watchdog" data-en="Start with the daemon / restart after a crash / watchdog">Автозапуск при старте демона / перезапуск после аварии / watchdog</td></tr>
-						</tbody>
-					</table>
-					<h4 data-ru="Команда локации" data-en="Location command">Команда локации</h4>
-					<div class="code-block">
-						<div class="code-head"><span class="code-title">bash</span><button type="button" class="copy-btn" data-ru="Копировать" data-en="Copy">Копировать</button></div>
-						<pre><code># бинарник
+</div>
+<p data-ru="Открываете консоль в сеть (--listen 0.0.0.0:8080)? Обязательно задайте --token: без него API, прокси и файловый менеджер доступны всем в сети. Токен — единственный барьер между сетью и запуском процессов на вашем хосте." data-en="Opening the console to the network (--listen 0.0.0.0:8080)? Be sure to set --token: without it the API, proxy and file manager are open to everyone on the network. The token is the only barrier between the network and process execution on your host." data-es="¿Abres la consola a la red (--listen 0.0.0.0:8080)? Define --token sí o sí: sin él, la API, el proxy y el gestor de archivos quedan abiertos a toda la red. El token es la única barrera entre la red y la ejecución de procesos en tu host." data-fr="Vous ouvrez la console au réseau (--listen 0.0.0.0:8080) ? Définissez impérativement --token : sans lui, l'API, le proxy et le gestionnaire de fichiers sont ouverts à tout le réseau. Le jeton est la seule barrière entre le réseau et l'exécution de processus sur votre hôte." data-ar="تفتح وحدة التحكم على الشبكة (--listen 0.0.0.0:8080)؟ اضبط --token حتمًا: بدونه تكون API والوكيل ومدير الملفات متاحة لكل من على الشبكة. الرمز هو الحاجز الوحيد بين الشبكة وتشغيل العمليات على مضيفك." data-zh="要把控制台开放到网络（--listen 0.0.0.0:8080）？务必设置 --token：没有它，API、代理和文件管理器对全网敞开。令牌是网络与你主机上进程执行之间唯一的屏障。">Открываете консоль в сеть (--listen 0.0.0.0:8080)? Обязательно задайте --token: без него API, прокси и файловый менеджер доступны всем в сети. Токен — единственный барьер между сетью и запуском процессов на вашем хосте.</p>
+<p class="doc-more"><span data-ru="Полная глава —" data-en="Full chapter —" data-es="Capítulo completo —" data-fr="Chapitre complet —" data-ar="الفصل الكامل —" data-zh="完整章节 —">Полная глава —</span> <a href="https://github.com/jocray/sil-cloud/blob/main/docs/ru/1.md" target="_blank" rel="noopener">docs/ru/1.md</a> · <a href="https://github.com/jocray/sil-cloud/blob/main/docs/en/1.md" target="_blank" rel="noopener">docs/en/1.md</a></p>
+</section>
+<section class="pane" id="pane-1" role="tabpanel" aria-labelledby="tab-1">
+<h3 data-ru="02 · Локации и нарезка ресурсов" data-en="02 · Locations &amp; resource slicing" data-es="02 · Ubicaciones y reparto de recursos" data-fr="02 · Localisations et découpage des ressources" data-ar="02 · المواقع وتقسيم الموارد" data-zh="02 · 位置与资源切分">02 · Локации и нарезка ресурсов</h3>
+<p data-ru="Локация — независимое приложение со своей директорией files/, командой, окружением, портом и квотами. Создайте её кнопкой «Новая локация» в консоли или через POST /api/locations." data-en="A location is an independent app with its own files/ directory, command, environment, port and quotas. Create it with the “New location” button in the console or via POST /api/locations." data-es="Una ubicación es una aplicación independiente con su directorio files/, comando, entorno, puerto y cuotas. Créala con el botón «Nueva ubicación» de la consola o mediante POST /api/locations." data-fr="Une localisation est une application indépendante avec son répertoire files/, sa commande, son environnement, son port et ses quotas. Créez-la via le bouton « Nouvelle localisation » de la console ou par POST /api/locations." data-ar="الموقع تطبيق مستقل بمجلد files/ خاص وأمر وبيئة ومنفذ وحصص. أنشئه بزر «موقع جديد» في وحدة التحكم أو عبر POST /api/locations." data-zh="位置是一个独立应用，拥有自己的 files/ 目录、命令、环境变量、端口和配额。用控制台的“新建位置”按钮或 POST /api/locations 创建。">Локация — независимое приложение со своей директорией files/, командой, окружением, портом и квотами. Создайте её кнопкой «Новая локация» в консоли или через POST /api/locations.</p>
+<ol class="steps">
+<li><span class="step-num">01</span><p data-ru="Загрузите файлы: ELF-бинарники и скрипты с shebang автоматически получают chmod +x (до 256 МБ на файл)." data-en="Upload files: ELF binaries and scripts with a shebang automatically get chmod +x (up to 256 MB per file)." data-es="Sube los archivos: los binarios ELF y los scripts con shebang reciben chmod +x automáticamente (hasta 256 MB por archivo)." data-fr="Téléversez les fichiers : les binaires ELF et les scripts avec shebang reçoivent automatiquement chmod +x (jusqu'à 256 Mo par fichier)." data-ar="ارفع الملفات: ملفات ELF التنفيذية والسكربتات ذات shebang تحصل تلقائيًا على chmod +x (حتى 256 ميغابايت للملف)." data-zh="上传文件：ELF 二进制和带 shebang 的脚本会自动获得 chmod +x（单文件最大 256 MB）。">Загрузите файлы: ELF-бинарники и скрипты с shebang автоматически получают chmod +x (до 256 МБ на файл).</p></li>
+<li><span class="step-num">02</span><p data-ru="Задайте команду: она выполняется через sh -c в директории files/, порт доступен как $SIL_PORT. Простые команды оборачиваются в exec." data-en="Set the command: it runs via sh -c in the files/ directory, the port is available as $SIL_PORT. Simple commands are wrapped in exec." data-es="Define el comando: se ejecuta con sh -c en el directorio files/, el puerto está disponible como $SIL_PORT. Los comandos simples se envuelven en exec." data-fr="Définissez la commande : elle s'exécute via sh -c dans le répertoire files/, le port est disponible en $SIL_PORT. Les commandes simples sont enveloppées dans exec." data-ar="حدّد الأمر: يُنفّذ عبر sh -c داخل مجلد files/، والمنفذ متاح كـ $SIL_PORT. الأوامر البسيطة تُغلّف بـ exec." data-zh="设置命令：它在 files/ 目录里通过 sh -c 执行，端口以 $SIL_PORT 提供。简单命令会包上 exec。">Задайте команду: она выполняется через sh -c в директории files/, порт доступен как $SIL_PORT. Простые команды оборачиваются в exec.</p></li>
+<li><span class="step-num">03</span><p data-ru="Укажите лимиты: RAM в МБ и квоту CPU в долях ядра (0.5 = половина ядра). При создании 0 = дефолт (256 МБ / 1.0), при редактировании 0 = без лимита." data-en="Set limits: RAM in MB and a CPU quota in core fractions (0.5 = half a core). On creation 0 = default (256 MB / 1.0); when editing 0 = no limit." data-es="Indica los límites: RAM en MB y cuota de CPU en fracciones de núcleo (0.5 = medio núcleo). Al crear, 0 = por defecto (256 MB / 1.0); al editar, 0 = sin límite." data-fr="Indiquez les limites : RAM en Mo et quota CPU en fractions de cœur (0.5 = un demi-cœur). À la création, 0 = défaut (256 Mo / 1.0) ; en édition, 0 = sans limite." data-ar="حدّد الحدود: الذاكرة بالميغابايت وحصة المعالج بأجزاء النواة (0.5 = نصف نواة). عند الإنشاء 0 = الافتراضي (256 ميغابايت / 1.0)، وعند التحرير 0 = بلا حد." data-zh="设置限额：内存以 MB 计，CPU 配额按核心份额（0.5 = 半个核心）。创建时 0 = 默认（256 MB / 1.0），编辑时 0 = 不限制。">Укажите лимиты: RAM в МБ и квоту CPU в долях ядра (0.5 = половина ядра). При создании 0 = дефолт (256 МБ / 1.0), при редактировании 0 = без лимита.</p></li>
+<li><span class="step-num">04</span><p data-ru="Нажмите «Старт». Watchdog проверяет группу каждые 2 секунды, а после аварии срабатывает авто-перезапуск с backoff 1→30 с." data-en="Press “Start”. The watchdog checks the group every 2 seconds, and after a crash auto-restart kicks in with a 1→30 s backoff." data-es="Pulsa «Start». El watchdog comprueba el grupo cada 2 segundos y, tras un fallo, el reinicio automático actúa con backoff de 1→30 s." data-fr="Cliquez sur « Start ». Le watchdog vérifie le groupe toutes les 2 secondes et, après un crash, le redémarrage auto s'active avec un backoff de 1→30 s." data-ar="اضغط «تشغيل». يفحص الحارس المجموعة كل ثانيتين، وبعد العطل تعمل إعادة التشغيل التلقائية بتراجع 1→30 ثانية." data-zh="点“启动”。Watchdog 每 2 秒检查一次进程组，崩溃后自动重启按 1→30 秒退避。">Нажмите «Старт». Watchdog проверяет группу каждые 2 секунды, а после аварии срабатывает авто-перезапуск с backoff 1→30 с.</p></li>
+</ol>
+<h4 data-ru="Поля конфигурации" data-en="Configuration fields" data-es="Campos de configuración" data-fr="Champs de configuration" data-ar="حقول الإعداد" data-zh="配置字段">Поля конфигурации</h4>
+<table class="doc-table">
+<thead><tr><th data-ru="Поле" data-en="Field" data-es="Campo" data-fr="Champ" data-ar="الحقل" data-zh="字段">Поле</th><th data-ru="Правила и значение" data-en="Rules and meaning" data-es="Reglas y significado" data-fr="Règles et signification" data-ar="القواعد والمعنى" data-zh="规则与含义">Правила и значение</th></tr></thead>
+<tbody>
+<tr><td>name</td><td data-ru="1..100 символов, отображаемое имя" data-en="1..100 characters, display name" data-es="1..100 caracteres, nombre visible" data-fr="1..100 caractères, nom affiché" data-ar="1..100 حرف، الاسم المعروض" data-zh="1..100 个字符，显示名称">1..100 символов, отображаемое имя</td></tr>
+<tr><td>slug</td><td data-ru="a-z, 0-9, дефис; 1..32; пусто = автогенерация из имени (с транслитерацией кириллицы)" data-en="a-z, 0-9, hyphen; 1..32; empty = auto-generated from the name (with Cyrillic transliteration)" data-es="a-z, 0-9, guion; 1..32; vacío = autogenerado desde el nombre (con transliteración del cirílico)" data-fr="a-z, 0-9, tiret ; 1..32 ; vide = généré depuis le nom (avec translittération du cyrillique)" data-ar="a-z و0-9 وشرطة؛ 1..32؛ فارغ = توليد تلقائي من الاسم (مع نقل حرفي للسيريلية)" data-zh="a-z、0-9、连字符；1..32；留空 = 由名称自动生成（含西里尔转写）">a-z, 0-9, дефис; 1..32; пусто = автогенерация из имени (с транслитерацией кириллицы)</td></tr>
+<tr><td>command</td><td data-ru="Команда для sh -c; @demo — встроенный сервер; пусто = запуск невозможен" data-en="Command for sh -c; @demo — built-in server; empty = cannot start" data-es="Comando para sh -c; @demo — servidor integrado; vacío = no se puede iniciar" data-fr="Commande pour sh -c ; @demo — serveur intégré ; vide = lancement impossible" data-ar="أمر لـ sh -c؛ @demo — خادم مدمج؛ فارغ = لا يمكن التشغيل" data-zh="供 sh -c 执行的命令；@demo — 内置服务器；留空 = 无法启动">Команда для sh -c; @demo — встроенный сервер; пусто = запуск невозможен</td></tr>
+<tr><td>env</td><td data-ru="До 100 переменных; ключ ≤ 256 символов без =; значение ≤ 8192 символов" data-en="Up to 100 variables; key ≤ 256 characters without =; value ≤ 8192 characters" data-es="Hasta 100 variables; clave ≤ 256 caracteres sin =; valor ≤ 8192 caracteres" data-fr="Jusqu'à 100 variables ; clé ≤ 256 caractères sans = ; valeur ≤ 8192 caractères" data-ar="حتى 100 متغير؛ المفتاح ≤ 256 حرفًا بلا =؛ القيمة ≤ 8192 حرفًا" data-zh="最多 100 个变量；键 ≤ 256 字符且不含 =；值 ≤ 8192 字符">До 100 переменных; ключ ≤ 256 символов без =; значение ≤ 8192 символов</td></tr>
+<tr><td>max_ram_mb</td><td data-ru="Лимит RAM в МБ; 0 при создании → 256, при PATCH → без лимита" data-en="RAM limit in MB; 0 on creation → 256, on PATCH → no limit" data-es="Límite de RAM en MB; 0 al crear → 256, en PATCH → sin límite" data-fr="Limite de RAM en Mo ; 0 à la création → 256, en PATCH → sans limite" data-ar="حد الذاكرة بالميغابايت؛ 0 عند الإنشاء → 256، وفي PATCH → بلا حد" data-zh="内存限额（MB）；创建时 0 → 256，PATCH 时 0 → 不限制">Лимит RAM в МБ; 0 при создании → 256, при PATCH → без лимита</td></tr>
+<tr><td>max_cpu</td><td data-ru="Доли ядра, 0..1024; 0 при создании → 1.0, при PATCH → без лимита" data-en="Core fractions, 0..1024; 0 on creation → 1.0, on PATCH → no limit" data-es="Fracciones de núcleo, 0..1024; 0 al crear → 1.0, en PATCH → sin límite" data-fr="Fractions de cœur, 0..1024 ; 0 à la création → 1.0, en PATCH → sans limite" data-ar="أجزاء النواة، 0..1024؛ 0 عند الإنشاء → 1.0، وفي PATCH → بلا حد" data-zh="核心份额，0..1024；创建时 0 → 1.0，PATCH 时 0 → 不限制">Доли ядра, 0..1024; 0 при создании → 1.0, при PATCH → без лимита</td></tr>
+<tr><td>port</td><td data-ru="0 = автоподбор, иначе 1024..65535" data-en="0 = auto-pick, otherwise 1024..65535" data-es="0 = selección automática, si no 1024..65535" data-fr="0 = auto-sélection, sinon 1024..65535" data-ar="0 = اختيار تلقائي، وإلا 1024..65535" data-zh="0 = 自动挑选，否则 1024..65535">0 = автоподбор, иначе 1024..65535</td></tr>
+<tr><td>auto_start / auto_restart / enforce_limits</td><td data-ru="Автозапуск при старте демона / перезапуск после аварии / watchdog" data-en="Auto-start when the daemon starts / restart after a crash / watchdog" data-es="Autoarranque al iniciar el demonio / reinicio tras fallo / watchdog" data-fr="Démarrage auto au lancement du démon / redémarrage après crash / watchdog" data-ar="تشغيل تلقائي عند بدء الخفيّ / إعادة تشغيل بعد العطل / الحارس" data-zh="守护进程启动时自启 / 崩溃后重启 / watchdog">Автозапуск при старте демона / перезапуск после аварии / watchdog</td></tr>
+</tbody>
+</table>
+<h4 data-ru="Команда локации" data-en="Location command" data-es="Comando de la ubicación" data-fr="Commande de la localisation" data-ar="أمر الموقع" data-zh="位置命令">Команда локации</h4>
+<div class="code-block">
+<div class="code-head"><span class="code-title">bash</span><button type="button" class="copy-btn" data-ru="Копировать" data-en="Copy" data-es="Copiar" data-fr="Copier" data-ar="نسخ" data-zh="复制">Копировать</button></div>
+<pre><code><span data-ru="# бинарник" data-en="# binary" data-es="# binario" data-fr="# binaire" data-ar="# ملف تنفيذي" data-zh="# 二进制"># бинарник</span>
 ./myapp --port $SIL_PORT --host 127.0.0.1
-
 # python
 python3 -m http.server "$SIL_PORT" --bind 127.0.0.1
-
 # node
 node server.js --port "$SIL_PORT"
-
-# встроенное демо без файлов
+<span data-ru="# встроенное демо без файлов" data-en="# built-in demo without files" data-es="# demo integrada sin archivos" data-fr="# démo intégrée sans fichiers" data-ar="# عرض مدمج بدون ملفات" data-zh="# 内置演示，无需文件"># встроенное демо без файлов</span>
 @demo</code></pre>
-					</div>
-					<h4 data-ru="Системные переменные" data-en="System variables">Системные переменные</h4>
-					<table class="doc-table">
-						<thead><tr><th data-ru="Переменная" data-en="Variable">Переменная</th><th data-ru="Значение" data-en="Value">Значение</th></tr></thead>
-						<tbody>
-							<tr><td><code>SIL_LOCATION_NAME</code></td><td data-ru="Название локации" data-en="Location name">Название локации</td></tr>
-							<tr><td><code>SIL_LOCATION_SLUG</code></td><td data-ru="Slug локации (a-z, 0-9, дефис)" data-en="Location slug (a-z, 0-9, dash)">Slug локации (a-z, 0-9, дефис)</td></tr>
-							<tr><td><code>SIL_PORT</code></td><td data-ru="Назначенный порт приложения" data-en="Assigned application port">Назначенный порт приложения</td></tr>
-							<tr><td><code>SIL_MAX_RAM_MB</code></td><td data-ru="Лимит RAM в МБ (0 = без лимита)" data-en="RAM limit in MB (0 = unlimited)">Лимит RAM в МБ (0 = без лимита)</td></tr>
-							<tr><td><code>SIL_MAX_CPU</code></td><td data-ru="Квота CPU в долях ядра (0 = без лимита)" data-en="CPU quota in core fractions (0 = unlimited)">Квота CPU в долях ядра (0 = без лимита)</td></tr>
-						</tbody>
-					</table>
-					<p data-ru="HOME и PWD указывают на files/ локации. Пользовательские ENV переопределяют окружение демона, но системные SIL_* всегда побеждают. Изменения команды/ENV/порта применяются после перезапуска; лимиты и флаги watchdog — сразу."
-						data-en="HOME and PWD point to the location files/ directory. Custom ENV overrides the daemon environment, but the system SIL_* variables always win. Command/ENV/port changes apply after a restart; limits and watchdog flags apply immediately.">HOME и PWD указывают на files/ локации. Пользовательские ENV переопределяют окружение демона, но системные SIL_* всегда побеждают. Изменения команды/ENV/порта применяются после перезапуска; лимиты и флаги watchdog — сразу.</p>
-					<h4 data-ru="Прокси и снапшоты" data-en="Proxy and snapshots">Прокси и снапшоты</h4>
-					<p data-ru="Приложение слушает 127.0.0.1:$SIL_PORT и открывается через /loc/&lt;slug&gt;/ (редирект 307, WebSocket, X-Forwarded-Prefix). Используйте относительные ссылки. Экспорт/импорт .zip сохраняет бит +x; при импорте порт сбрасывается, auto_start выключается; лимиты — 256 МБ на файл, 512 МБ суммарно, 10 000 файлов."
-						data-en="The app listens on 127.0.0.1:$SIL_PORT and is exposed via /loc/&lt;slug&gt;/ (307 redirect, WebSocket, X-Forwarded-Prefix). Use relative links. .zip export/import preserves the +x bit; on import the port resets and auto_start is disabled; limits are 256 MB per file, 512 MB total, 10,000 files.">Приложение слушает 127.0.0.1:$SIL_PORT и открывается через /loc/&lt;slug&gt;/ (редирект 307, WebSocket, X-Forwarded-Prefix). Используйте относительные ссылки. Экспорт/импорт .zip сохраняет бит +x; при импорте порт сбрасывается, auto_start выключается; лимиты — 256 МБ на файл, 512 МБ суммарно, 10 000 файлов.</p>
-					<div class="code-block">
-						<div class="code-head"><span class="code-title">bash</span><button type="button" class="copy-btn" data-ru="Копировать" data-en="Copy">Копировать</button></div>
-						<pre><code>curl -H "Authorization: Bearer $SIL_TOKEN" -o my-bot.zip \
+</div>
+<h4 data-ru="Системные переменные" data-en="System variables" data-es="Variables del sistema" data-fr="Variables système" data-ar="متغيرات النظام" data-zh="系统变量">Системные переменные</h4>
+<table class="doc-table">
+<thead><tr><th data-ru="Переменная" data-en="Variable" data-es="Variable" data-fr="Variable" data-ar="المتغير" data-zh="变量">Переменная</th><th data-ru="Значение" data-en="Value" data-es="Valor" data-fr="Valeur" data-ar="القيمة" data-zh="含义">Значение</th></tr></thead>
+<tbody>
+<tr><td>SIL_LOCATION_NAME</td><td data-ru="Название локации" data-en="Location name" data-es="Nombre de la ubicación" data-fr="Nom de la localisation" data-ar="اسم الموقع" data-zh="位置名称">Название локации</td></tr>
+<tr><td>SIL_LOCATION_SLUG</td><td data-ru="Slug локации (a-z, 0-9, дефис)" data-en="Location slug (a-z, 0-9, hyphen)" data-es="Slug de la ubicación (a-z, 0-9, guion)" data-fr="Slug de la localisation (a-z, 0-9, tiret)" data-ar="معرّف الموقع (a-z و0-9 وشرطة)" data-zh="位置的 slug（a-z、0-9、连字符）">Slug локации (a-z, 0-9, дефис)</td></tr>
+<tr><td>SIL_PORT</td><td data-ru="Назначенный порт приложения" data-en="Assigned application port" data-es="Puerto asignado a la aplicación" data-fr="Port attribué à l'application" data-ar="المنفذ المخصص للتطبيق" data-zh="分配给应用的端口">Назначенный порт приложения</td></tr>
+<tr><td>SIL_MAX_RAM_MB</td><td data-ru="Лимит RAM в МБ (0 = без лимита)" data-en="RAM limit in MB (0 = no limit)" data-es="Límite de RAM en MB (0 = sin límite)" data-fr="Limite de RAM en Mo (0 = sans limite)" data-ar="حد الذاكرة بالميغابايت (0 = بلا حد)" data-zh="内存限额（MB，0 = 不限制）">Лимит RAM в МБ (0 = без лимита)</td></tr>
+<tr><td>SIL_MAX_CPU</td><td data-ru="Квота CPU в долях ядра (0 = без лимита)" data-en="CPU quota in core fractions (0 = no limit)" data-es="Cuota de CPU en fracciones de núcleo (0 = sin límite)" data-fr="Quota CPU en fractions de cœur (0 = sans limite)" data-ar="حصة المعالج بأجزاء النواة (0 = بلا حد)" data-zh="CPU 配额（按核心份额，0 = 不限制）">Квота CPU в долях ядра (0 = без лимита)</td></tr>
+</tbody>
+</table>
+<p data-ru="HOME и PWD указывают на files/ локации. Пользовательские ENV переопределяют окружение демона, но системные SIL_* всегда побеждают. Изменения команды/ENV/порта применяются после перезапуска; лимиты и флаги watchdog — сразу." data-en="HOME and PWD point to the location's files/. User ENV overrides the daemon environment, but system SIL_* always wins. Command/ENV/port changes apply after a restart; limits and watchdog flags apply immediately." data-es="HOME y PWD apuntan a files/ de la ubicación. Las ENV del usuario sobrescriben el entorno del demonio, pero las SIL_* del sistema siempre ganan. Los cambios de comando/ENV/puerto se aplican tras reiniciar; los límites y flags del watchdog, al instante." data-fr="HOME et PWD pointent vers files/ de la localisation. Les ENV utilisateur remplacent l'environnement du démon, mais les SIL_* système gagnent toujours. Les changements de commande/ENV/port s'appliquent après redémarrage ; les limites et options du watchdog, immédiatement." data-ar="يشير HOME وPWD إلى files/ الخاص بالموقع. تتجاوز ENV الخاصة بالمستخدم بيئة الخفيّ، لكن SIL_* النظامية تفوز دائمًا. تُطبق تغييرات الأمر/ENV/المنفذ بعد إعادة التشغيل؛ أما الحدود ورايات الحارس ففورًا." data-zh="HOME 和 PWD 指向该位置的 files/。用户 ENV 会覆盖守护进程环境，但系统 SIL_* 永远优先。命令/ENV/端口的改动重启后生效；限额和 watchdog 开关立即生效。">HOME и PWD указывают на files/ локации. Пользовательские ENV переопределяют окружение демона, но системные SIL_* всегда побеждают. Изменения команды/ENV/порта применяются после перезапуска; лимиты и флаги watchdog — сразу.</p>
+<h4 data-ru="Прокси и снапшоты" data-en="Proxy &amp; snapshots" data-es="Proxy y snapshots" data-fr="Proxy et instantanés" data-ar="الوكيل واللقطات" data-zh="代理与快照">Прокси и снапшоты</h4>
+<p data-ru="Приложение слушает 127.0.0.1:$SIL_PORT и открывается через /loc/&lt;slug&gt;/ (редирект 307, WebSocket, X-Forwarded-Prefix). Используйте относительные ссылки. Экспорт/импорт .zip сохраняет бит +x; при импорте порт сбрасывается, auto_start выключается; лимиты — 256 МБ на файл, 512 МБ суммарно, 10 000 файлов." data-en="The app listens on 127.0.0.1:$SIL_PORT and opens via /loc/&lt;slug&gt;/ (307 redirect, WebSocket, X-Forwarded-Prefix). Use relative links. .zip export/import preserves the +x bit; on import the port is reset and auto_start is turned off; limits — 256 MB per file, 512 MB total, 10,000 files." data-es="La aplicación escucha en 127.0.0.1:$SIL_PORT y se abre por /loc/&lt;slug&gt;/ (redirección 307, WebSocket, X-Forwarded-Prefix). Usa enlaces relativos. Exportar/importar .zip conserva el bit +x; al importar el puerto se reinicia y auto_start se apaga; límites: 256 MB por archivo, 512 MB en total, 10 000 archivos." data-fr="L'application écoute sur 127.0.0.1:$SIL_PORT et s'ouvre via /loc/&lt;slug&gt;/ (redirection 307, WebSocket, X-Forwarded-Prefix). Utilisez des liens relatifs. L'export/import .zip préserve le bit +x ; à l'import le port est réinitialisé et auto_start désactivé ; limites — 256 Mo par fichier, 512 Mo au total, 10 000 fichiers." data-ar="يستمع التطبيق على 127.0.0.1:$SIL_PORT ويُفتح عبر /loc/&lt;slug&gt;/ (إعادة توجيه 307، WebSocket، X-Forwarded-Prefix). استخدم روابط نسبية. يحفظ تصدير/استيراد .zip بت +x؛ عند الاستيراد يُصفّر المنفذ ويُطفأ auto_start؛ الحدود — 256 ميغابايت للملف و512 إجماليًا و10 000 ملف." data-zh="应用监听 127.0.0.1:$SIL_PORT，通过 /loc/&lt;slug&gt;/ 打开（307 重定向、WebSocket、X-Forwarded-Prefix）。请使用相对链接。.zip 导出/导入保留 +x 位；导入时端口重置、auto_start 关闭；限制——单文件 256 MB、总计 512 MB、10 000 个文件。">Приложение слушает 127.0.0.1:$SIL_PORT и открывается через /loc/&lt;slug&gt;/ (редирект 307, WebSocket, X-Forwarded-Prefix). Используйте относительные ссылки. Экспорт/импорт .zip сохраняет бит +x; при импорте порт сбрасывается, auto_start выключается; лимиты — 256 МБ на файл, 512 МБ суммарно, 10 000 файлов.</p>
+<div class="code-block">
+<div class="code-head"><span class="code-title">bash</span><button type="button" class="copy-btn" data-ru="Копировать" data-en="Copy" data-es="Copiar" data-fr="Copier" data-ar="نسخ" data-zh="复制">Копировать</button></div>
+<pre><code>curl -H "Authorization: Bearer $SIL_TOKEN" -o my-bot.zip \
   "http://127.0.0.1:8080/api/locations/my-bot/export"
-
 curl -X POST -H "Authorization: Bearer $SIL_TOKEN" \
   -F "snapshot=@my-bot.zip" "http://127.0.0.1:8080/api/import"</code></pre>
-					</div>
-					<p class="doc-more" data-i18n-html
-						data-ru="Полная глава — <a href='https://github.com/jocray/sil-cloud/blob/main/docs/ru/2.md' target='_blank' rel='noopener'>docs/ru/2.md</a> · <a href='https://github.com/jocray/sil-cloud/blob/main/docs/en/2.md' target='_blank' rel='noopener'>docs/en/2.md</a>"
-						data-en="Full chapter — <a href='https://github.com/jocray/sil-cloud/blob/main/docs/en/2.md' target='_blank' rel='noopener'>docs/en/2.md</a> · <a href='https://github.com/jocray/sil-cloud/blob/main/docs/ru/2.md' target='_blank' rel='noopener'>docs/ru/2.md</a>">Полная глава — <a href="https://github.com/jocray/sil-cloud/blob/main/docs/ru/2.md" target="_blank" rel="noopener">docs/ru/2.md</a> · <a href="https://github.com/jocray/sil-cloud/blob/main/docs/en/2.md" target="_blank" rel="noopener">docs/en/2.md</a></p>
-				</div>
-				<div class="pane" id="pane-2" role="tabpanel" aria-labelledby="tab-2" tabindex="0">
-					<h3 data-ru="03 · Кластер устройств и Telegram-бот" data-en="03 · Device cluster and Telegram bot">03 · Кластер устройств и Telegram-бот</h3>
-					<p data-ru="Один демон может управлять другими: подключите до 16 устройств и переключайтесь между ними прямо в шапке консоли. Опрос /api/status идёт каждые 5 секунд, события node_online/node_offline попадают в ленту и алерты."
-						data-en="One daemon can manage the others: connect up to 16 devices and switch between them right in the console header. /api/status is polled every 5 seconds; node_online/node_offline events go to the feed and alerts.">Один демон может управлять другими: подключите до 16 устройств и переключайтесь между ними прямо в шапке консоли. Опрос /api/status идёт каждые 5 секунд, события node_online/node_offline попадают в ленту и алерты.</p>
-					<h4 data-ru="Подключение узлов" data-en="Connecting nodes">Подключение узлов</h4>
-					<div class="code-block">
-						<div class="code-head"><span class="code-title">bash · удалённое устройство</span><button type="button" class="copy-btn" data-ru="Копировать" data-en="Copy">Копировать</button></div>
-						<pre><code>sil-cloud serve --listen 0.0.0.0:8080 --token "node-secret"</code></pre>
-					</div>
-					<table class="doc-table">
-						<thead><tr><th data-ru="Поле" data-en="Field">Поле</th><th data-ru="Правила" data-en="Rules">Правила</th></tr></thead>
-						<tbody>
-							<tr><td data-ru="Название" data-en="Name">Название</td><td data-ru="1..60 символов" data-en="1..60 characters">1..60 символов</td></tr>
-							<tr><td>URL</td><td data-ru="http:// или https://, только хост и базовый путь; без схемы подставится http://" data-en="http:// or https://, host and base path only; without a scheme http:// is assumed">http:// или https://, только хост и базовый путь; без схемы подставится http://</td></tr>
-							<tr><td data-ru="Токен" data-en="Token">Токен</td><td data-ru="--token удалённого демона; пустое поле у сохранённого узла = оставить прежний" data-en="The remote daemon --token; an empty field on a saved node keeps the previous token">--token удалённого демона; пустое поле у сохранённого узла = оставить прежний</td></tr>
-							<tr><td>ID</td><td data-ru="Автогенерация; a-z, 0-9, дефис, 1..32; local зарезервирован" data-en="Auto-generated; a-z, 0-9, dash, 1..32; local is reserved">Автогенерация; a-z, 0-9, дефис, 1..32; local зарезервирован</td></tr>
-						</tbody>
-					</table>
-					<h4 data-ru="Маршрутизация запросов на узел" data-en="Routing requests to a node">Маршрутизация запросов на узел</h4>
-					<table class="doc-table">
-						<thead><tr><th data-ru="Способ" data-en="Method">Способ</th><th data-ru="Пример" data-en="Example">Пример</th><th data-ru="Когда" data-en="When">Когда</th></tr></thead>
-						<tbody>
-							<tr><td data-ru="Заголовок" data-en="Header">Заголовок</td><td><code>X-SIL-Node: phone</code></td><td data-ru="API из консоли и скриптов" data-en="API from the console and scripts">API из консоли и скриптов</td></tr>
-							<tr><td>Query</td><td><code>?node=phone</code></td><td data-ru="Ссылки скачивания, экспорта, открытия приложения" data-en="Download, export and app-opening links">Ссылки скачивания, экспорта, открытия приложения</td></tr>
-							<tr><td>Cookie</td><td><code>sil_node_&lt;slug&gt;</code></td><td data-ru="Относительные ссылки внутри удалённого приложения" data-en="Relative links inside a remote app">Относительные ссылки внутри удалённого приложения</td></tr>
-						</tbody>
-					</table>
-					<p data-ru="Всегда локальные эндпоинты: /api/settings, /api/settings/test-notify, /api/nodes/test, /api/cluster. Шлюз сначала проверяет локальный токен, затем проксирует запрос с токеном узла, убирая локальные креды и node-маршрутизацию."
-						data-en="Always-local endpoints: /api/settings, /api/settings/test-notify, /api/nodes/test, /api/cluster. The gateway first checks the local token, then proxies the request with the node token, stripping local credentials and node routing.">Всегда локальные эндпоинты: /api/settings, /api/settings/test-notify, /api/nodes/test, /api/cluster. Шлюз сначала проверяет локальный токен, затем проксирует запрос с токеном узла, убирая локальные креды и node-маршрутизацию.</p>
-					<h4 data-ru="Telegram-бот" data-en="Telegram bot">Telegram-бот</h4>
-					<p data-ru="Создайте бота у @BotFather, скопируйте Bot Token и узнайте свой Chat ID. В консоли: «Настройки → Telegram и Webhooks». Сообщения из чужих чатов игнорируются, команды старше 120 секунд не выполняются, бот работает через long polling за NAT."
-						data-en="Create a bot with @BotFather, copy the Bot Token and find out your Chat ID. In the console: Settings → Telegram and Webhooks. Messages from other chats are ignored, commands older than 120 seconds are not executed, the bot uses long polling behind NAT.">Создайте бота у @BotFather, скопируйте Bot Token и узнайте свой Chat ID. В консоли: «Настройки → Telegram и Webhooks». Сообщения из чужих чатов игнорируются, команды старше 120 секунд не выполняются, бот работает через long polling за NAT.</p>
-					<table class="doc-table">
-						<thead><tr><th data-ru="Команда" data-en="Command">Команда</th><th data-ru="Действие" data-en="Action">Действие</th></tr></thead>
-						<tbody>
-							<tr><td><code>/status</code></td><td data-ru="Хост и сводка по всему кластеру" data-en="Host and cluster summary">Хост и сводка по всему кластеру</td></tr>
-							<tr><td><code>/list</code></td><td data-ru="Все локации и их состояние (до 40 строк)" data-en="All locations and their state (up to 40 lines)">Все локации и их состояние (до 40 строк)</td></tr>
-							<tr><td><code>/start &lt;slug&gt;</code></td><td data-ru="Запустить локацию" data-en="Start a location">Запустить локацию</td></tr>
-							<tr><td><code>/stop &lt;slug&gt;</code></td><td data-ru="Остановить локацию" data-en="Stop a location">Остановить локацию</td></tr>
-							<tr><td><code>/restart &lt;slug&gt;</code></td><td data-ru="Перезапустить локацию" data-en="Restart a location">Перезапустить локацию</td></tr>
-							<tr><td><code>/logs &lt;slug&gt;</code></td><td data-ru="Последние 20 строк лога" data-en="Last 20 log lines">Последние 20 строк лога</td></tr>
-							<tr><td><code>/help</code></td><td data-ru="Справка по командам" data-en="Command reference">Справка по командам</td></tr>
-						</tbody>
-					</table>
-					<p data-ru="Алерты по типам событий: crash, oom, restart, error, node_offline, node_online, stop, throttle. По умолчанию включены crash, oom, restart и node_offline; для crash/oom прикладываются последние 5 строк лога. Webhook отправляет JSON POST на все события оркестратора."
-						data-en="Alerts per event type: crash, oom, restart, error, node_offline, node_online, stop, throttle. By default crash, oom, restart and node_offline are enabled; crash/oom messages include the last 5 log lines. The webhook sends a JSON POST for every orchestrator event.">Алерты по типам событий: crash, oom, restart, error, node_offline, node_online, stop, throttle. По умолчанию включены crash, oom, restart и node_offline; для crash/oom прикладываются последние 5 строк лога. Webhook отправляет JSON POST на все события оркестратора.</p>
-					<p class="doc-more" data-i18n-html
-						data-ru="Полная глава — <a href='https://github.com/jocray/sil-cloud/blob/main/docs/ru/3.md' target='_blank' rel='noopener'>docs/ru/3.md</a> · <a href='https://github.com/jocray/sil-cloud/blob/main/docs/en/3.md' target='_blank' rel='noopener'>docs/en/3.md</a>"
-						data-en="Full chapter — <a href='https://github.com/jocray/sil-cloud/blob/main/docs/en/3.md' target='_blank' rel='noopener'>docs/en/3.md</a> · <a href='https://github.com/jocray/sil-cloud/blob/main/docs/ru/3.md' target='_blank' rel='noopener'>docs/ru/3.md</a>">Полная глава — <a href="https://github.com/jocray/sil-cloud/blob/main/docs/ru/3.md" target="_blank" rel="noopener">docs/ru/3.md</a> · <a href="https://github.com/jocray/sil-cloud/blob/main/docs/en/3.md" target="_blank" rel="noopener">docs/en/3.md</a></p>
-				</div>
-				<div class="pane" id="pane-3" role="tabpanel" aria-labelledby="tab-3" tabindex="0">
-					<h3 data-ru="04 · CLI и REST API" data-en="04 · CLI and REST API">04 · CLI и REST API</h3>
-					<p data-ru="CLI обращается к запущенному демону: адрес и токен берутся из sil-data/daemon.json (права 0600) или задаются флагами --api и --token. Флаги можно ставить и до, и после позиционных аргументов."
-						data-en="The CLI talks to a running daemon: the address and token are read from sil-data/daemon.json (mode 0600) or set with the --api and --token flags. Flags may appear before or after positional arguments.">CLI обращается к запущенному демону: адрес и токен берутся из sil-data/daemon.json (права 0600) или задаются флагами --api и --token. Флаги можно ставить и до, и после позиционных аргументов.</p>
-					<div class="code-block">
-						<div class="code-head"><span class="code-title">bash</span><button type="button" class="copy-btn" data-ru="Копировать" data-en="Copy">Копировать</button></div>
-						<pre><code>sil-cloud list
+</div>
+<p class="doc-more"><span data-ru="Полная глава —" data-en="Full chapter —" data-es="Capítulo completo —" data-fr="Chapitre complet —" data-ar="الفصل الكامل —" data-zh="完整章节 —">Полная глава —</span> <a href="https://github.com/jocray/sil-cloud/blob/main/docs/ru/2.md" target="_blank" rel="noopener">docs/ru/2.md</a> · <a href="https://github.com/jocray/sil-cloud/blob/main/docs/en/2.md" target="_blank" rel="noopener">docs/en/2.md</a></p>
+</section>
+<section class="pane" id="pane-2" role="tabpanel" aria-labelledby="tab-2">
+<h3 data-ru="03 · Кластер устройств и Telegram-бот" data-en="03 · Device cluster &amp; Telegram bot" data-es="03 · Clúster de dispositivos y bot de Telegram" data-fr="03 · Cluster d'appareils et bot Telegram" data-ar="03 · عنقود الأجهزة وروبوت تيليغرام" data-zh="03 · 设备集群与 Telegram 机器人">03 · Кластер устройств и Telegram-бот</h3>
+<p data-ru="Один демон может управлять другими: подключите до 16 устройств и переключайтесь между ними прямо в шапке консоли. Опрос /api/status идёт каждые 5 секунд, события node_online/node_offline попадают в ленту и алерты." data-en="One daemon can manage others: connect up to 16 devices and switch between them right in the console header. /api/status is polled every 5 seconds; node_online/node_offline events go to the feed and alerts." data-es="Un demonio puede gestionar otros: conecta hasta 16 dispositivos y cambia entre ellos desde la cabecera de la consola. /api/status se consulta cada 5 segundos; los eventos node_online/node_offline van al feed y a las alertas." data-fr="Un démon peut en gérer d'autres : connectez jusqu'à 16 appareils et passez de l'un à l'autre dans l'en-tête de la console. /api/status est interrogé toutes les 5 secondes ; les événements node_online/node_offline vont dans le flux et les alertes." data-ar="يمكن لخفيّ واحد إدارة آخرين: اربط حتى 16 جهازًا وتنقّل بينها من ترويسة وحدة التحكم. يُستعلم /api/status كل 5 ثوانٍ، وتذهب أحداث node_online/node_offline إلى السجل والتنبيهات." data-zh="一个守护进程可以管理其他守护进程：接入最多 16 台设备，在控制台顶栏直接切换。每 5 秒轮询一次 /api/status，node_online/node_offline 事件进入事件流和告警。">Один демон может управлять другими: подключите до 16 устройств и переключайтесь между ними прямо в шапке консоли. Опрос /api/status идёт каждые 5 секунд, события node_online/node_offline попадают в ленту и алерты.</p>
+<h4 data-ru="Подключение узлов" data-en="Connecting nodes" data-es="Conectar nodos" data-fr="Connexion des nœuds" data-ar="ربط العقد" data-zh="接入节点">Подключение узлов</h4>
+<div class="code-block">
+<div class="code-head"><span class="code-title" data-ru="bash · удалённое устройство" data-en="bash · remote device" data-es="bash · dispositivo remoto" data-fr="bash · appareil distant" data-ar="bash · الجهاز البعيد" data-zh="bash · 远程设备">bash · удалённое устройство</span><button type="button" class="copy-btn" data-ru="Копировать" data-en="Copy" data-es="Copiar" data-fr="Copier" data-ar="نسخ" data-zh="复制">Копировать</button></div>
+<pre><code>sil-cloud serve --listen 0.0.0.0:8080 --token "node-secret"</code></pre>
+</div>
+<table class="doc-table">
+<thead><tr><th data-ru="Поле" data-en="Field" data-es="Campo" data-fr="Champ" data-ar="الحقل" data-zh="字段">Поле</th><th data-ru="Правила" data-en="Rules" data-es="Reglas" data-fr="Règles" data-ar="القواعد" data-zh="规则">Правила</th></tr></thead>
+<tbody>
+<tr><td data-ru="Название" data-en="Name" data-es="Nombre" data-fr="Nom" data-ar="الاسم" data-zh="名称">Название</td><td data-ru="1..60 символов" data-en="1..60 characters" data-es="1..60 caracteres" data-fr="1..60 caractères" data-ar="1..60 حرفًا" data-zh="1..60 个字符">1..60 символов</td></tr>
+<tr><td>URL</td><td data-ru="http:// или https://, только хост и базовый путь; без схемы подставится http://" data-en="http:// or https://, host and base path only; without a scheme http:// is assumed" data-es="http:// o https://, solo host y ruta base; sin esquema se añade http://" data-fr="http:// ou https://, hôte et chemin de base uniquement ; sans schéma, http:// est ajouté" data-ar="http:// أو https://، المضيف والمسار الأساسي فقط؛ بلا مخطط يُضاف http://" data-zh="http:// 或 https://，仅主机和基础路径；不带协议时自动补 http://">http:// или https://, только хост и базовый путь; без схемы подставится http://</td></tr>
+<tr><td data-ru="Токен" data-en="Token" data-es="Token" data-fr="Jeton" data-ar="الرمز" data-zh="令牌">Токен</td><td data-ru="--token удалённого демона; пустое поле у сохранённого узла = оставить прежний" data-en="the remote daemon's --token; an empty field on a saved node = keep the previous one" data-es="el --token del demonio remoto; campo vacío en un nodo guardado = mantener el anterior" data-fr="le --token du démon distant ; champ vide sur un nœud enregistré = garder l'ancien" data-ar="--token الخاص بالخفيّ البعيد؛ حقل فارغ لعقدة محفوظة = إبقاء السابق" data-zh="远程守护进程的 --token；已保存节点留空 = 保留原令牌">--token удалённого демона; пустое поле у сохранённого узла = оставить прежний</td></tr>
+<tr><td>ID</td><td data-ru="Автогенерация; a-z, 0-9, дефис, 1..32; local зарезервирован" data-en="Auto-generated; a-z, 0-9, hyphen, 1..32; local is reserved" data-es="Autogenerado; a-z, 0-9, guion, 1..32; local está reservado" data-fr="Généré automatiquement ; a-z, 0-9, tiret, 1..32 ; local est réservé" data-ar="توليد تلقائي؛ a-z و0-9 وشرطة، 1..32؛ local محجوز" data-zh="自动生成；a-z、0-9、连字符，1..32；local 为保留字">Автогенерация; a-z, 0-9, дефис, 1..32; local зарезервирован</td></tr>
+</tbody>
+</table>
+<h4 data-ru="Маршрутизация запросов на узел" data-en="Routing requests to a node" data-es="Enrutar peticiones a un nodo" data-fr="Routage des requêtes vers un nœud" data-ar="توجيه الطلبات إلى عقدة" data-zh="把请求路由到节点">Маршрутизация запросов на узел</h4>
+<table class="doc-table">
+<thead><tr><th data-ru="Способ" data-en="Method" data-es="Método" data-fr="Méthode" data-ar="الطريقة" data-zh="方式">Способ</th><th data-ru="Пример" data-en="Example" data-es="Ejemplo" data-fr="Exemple" data-ar="مثال" data-zh="示例">Пример</th><th data-ru="Когда" data-en="When" data-es="Cuándo" data-fr="Quand" data-ar="متى" data-zh="适用场景">Когда</th></tr></thead>
+<tbody>
+<tr><td data-ru="Заголовок" data-en="Header" data-es="Cabecera" data-fr="En-tête" data-ar="ترويسة" data-zh="请求头">Заголовок</td><td>X-SIL-Node: phone</td><td data-ru="API из консоли и скриптов" data-en="API from the console and scripts" data-es="API desde la consola y scripts" data-fr="API depuis la console et les scripts" data-ar="API من وحدة التحكم والسكربتات" data-zh="控制台和脚本调用 API">API из консоли и скриптов</td></tr>
+<tr><td>Query</td><td>?node=phone</td><td data-ru="Ссылки скачивания, экспорта, открытия приложения" data-en="Download, export and app-opening links" data-es="Enlaces de descarga, exportación y apertura de la app" data-fr="Liens de téléchargement, d'export et d'ouverture de l'app" data-ar="روابط التنزيل والتصدير وفتح التطبيق" data-zh="下载、导出、打开应用的链接">Ссылки скачивания, экспорта, открытия приложения</td></tr>
+<tr><td>Cookie</td><td>sil_node_&lt;slug&gt;</td><td data-ru="Относительные ссылки внутри удалённого приложения" data-en="Relative links inside a remote app" data-es="Enlaces relativos dentro de la app remota" data-fr="Liens relatifs à l'intérieur de l'app distante" data-ar="روابط نسبية داخل التطبيق البعيد" data-zh="远程应用内部的相对链接">Относительные ссылки внутри удалённого приложения</td></tr>
+</tbody>
+</table>
+<p data-ru="Всегда локальные эндпоинты: /api/settings, /api/settings/test-notify, /api/nodes/test, /api/cluster. Шлюз сначала проверяет локальный токен, затем проксирует запрос с токеном узла, убирая локальные креды и node-маршрутизацию." data-en="Always-local endpoints: /api/settings, /api/settings/test-notify, /api/nodes/test, /api/cluster. The gateway first checks the local token, then proxies the request with the node's token, stripping local credentials and node routing." data-es="Endpoints siempre locales: /api/settings, /api/settings/test-notify, /api/nodes/test, /api/cluster. La pasarela primero valida el token local y luego reenvía la petición con el token del nodo, quitando las credenciales locales y el enrutado de nodo." data-fr="Points d'accès toujours locaux : /api/settings, /api/settings/test-notify, /api/nodes/test, /api/cluster. La passerelle vérifie d'abord le jeton local, puis proxifie la requête avec le jeton du nœud en retirant les identifiants locaux et le routage de nœud." data-ar="نقاط نهاية محلية دائمًا: /api/settings و/api/settings/test-notify و/api/nodes/test و/api/cluster. تتحقق البوابة من الرمز المحلي أولًا ثم تمرر الطلب برمز العقدة، منزوعةً منها بيانات الاعتماد المحلية وتوجيه العقدة." data-zh="始终本地的端点：/api/settings、/api/settings/test-notify、/api/nodes/test、/api/cluster。网关先校验本地令牌，再携带节点令牌转发请求，并剥离本地凭据与节点路由信息。">Всегда локальные эндпоинты: /api/settings, /api/settings/test-notify, /api/nodes/test, /api/cluster. Шлюз сначала проверяет локальный токен, затем проксирует запрос с токеном узла, убирая локальные креды и node-маршрутизацию.</p>
+<h4 data-ru="Telegram-бот" data-en="Telegram bot" data-es="Bot de Telegram" data-fr="Bot Telegram" data-ar="روبوت تيليغرام" data-zh="Telegram 机器人">Telegram-бот</h4>
+<p data-ru="Создайте бота у @BotFather, скопируйте Bot Token и узнайте свой Chat ID. В консоли: «Настройки → Telegram и Webhooks». Сообщения из чужих чатов игнорируются, команды старше 120 секунд не выполняются, бот работает через long polling за NAT." data-en="Create a bot with @BotFather, copy the Bot Token and find out your Chat ID. In the console: “Settings → Telegram &amp; Webhooks”. Messages from other chats are ignored, commands older than 120 seconds are not executed, and the bot works via long polling behind NAT." data-es="Crea un bot con @BotFather, copia el Bot Token y averigua tu Chat ID. En la consola: «Ajustes → Telegram y Webhooks». Los mensajes de chats ajenos se ignoran, las órdenes de más de 120 segundos no se ejecutan y el bot funciona por long polling tras NAT." data-fr="Créez un bot chez @BotFather, copiez le Bot Token et récupérez votre Chat ID. Dans la console : « Réglages → Telegram et Webhooks ». Les messages d'autres chats sont ignorés, les commandes de plus de 120 secondes ne sont pas exécutées, et le bot fonctionne en long polling derrière le NAT." data-ar="أنشئ روبوتًا لدى @BotFather وانسخ Bot Token واعرف Chat ID الخاص بك. في وحدة التحكم: «الإعدادات → تيليغرام وWebhooks». تُتجاهل رسائل الدردشات الغريبة، ولا تُنفّذ الأوامر الأقدم من 120 ثانية، ويعمل الروبوت عبر long polling خلف NAT." data-zh="在 @BotFather 创建机器人，复制 Bot Token 并获取你的 Chat ID。控制台里：“设置 → Telegram 与 Webhooks”。陌生聊天的消息被忽略，超过 120 秒的命令不执行，机器人通过长轮询在 NAT 后工作。">Создайте бота у @BotFather, скопируйте Bot Token и узнайте свой Chat ID. В консоли: «Настройки → Telegram и Webhooks». Сообщения из чужих чатов игнорируются, команды старше 120 секунд не выполняются, бот работает через long polling за NAT.</p>
+<table class="doc-table">
+<thead><tr><th data-ru="Команда" data-en="Command" data-es="Comando" data-fr="Commande" data-ar="الأمر" data-zh="命令">Команда</th><th data-ru="Действие" data-en="Action" data-es="Acción" data-fr="Action" data-ar="الإجراء" data-zh="作用">Действие</th></tr></thead>
+<tbody>
+<tr><td>/status</td><td data-ru="Хост и сводка по всему кластеру" data-en="Host and cluster-wide summary" data-es="Host y resumen de todo el clúster" data-fr="Hôte et vue d'ensemble du cluster" data-ar="المضيف وملخص العنقود كله" data-zh="主机与整个集群概览">Хост и сводка по всему кластеру</td></tr>
+<tr><td>/list</td><td data-ru="Все локации и их состояние (до 40 строк)" data-en="All locations and their state (up to 40 lines)" data-es="Todas las ubicaciones y su estado (hasta 40 líneas)" data-fr="Toutes les localisations et leur état (jusqu'à 40 lignes)" data-ar="كل المواقع وحالاتها (حتى 40 سطرًا)" data-zh="所有位置及其状态（最多 40 行）">Все локации и их состояние (до 40 строк)</td></tr>
+<tr><td>/start &lt;slug&gt;</td><td data-ru="Запустить локацию" data-en="Start a location" data-es="Iniciar una ubicación" data-fr="Démarrer une localisation" data-ar="تشغيل موقع" data-zh="启动位置">Запустить локацию</td></tr>
+<tr><td>/stop &lt;slug&gt;</td><td data-ru="Остановить локацию" data-en="Stop a location" data-es="Detener una ubicación" data-fr="Arrêter une localisation" data-ar="إيقاف موقع" data-zh="停止位置">Остановить локацию</td></tr>
+<tr><td>/restart &lt;slug&gt;</td><td data-ru="Перезапустить локацию" data-en="Restart a location" data-es="Reiniciar una ubicación" data-fr="Redémarrer une localisation" data-ar="إعادة تشغيل موقع" data-zh="重启位置">Перезапустить локацию</td></tr>
+<tr><td>/logs &lt;slug&gt;</td><td data-ru="Последние 20 строк лога" data-en="Last 20 log lines" data-es="Últimas 20 líneas del registro" data-fr="20 dernières lignes du journal" data-ar="آخر 20 سطرًا من السجل" data-zh="最近 20 行日志">Последние 20 строк лога</td></tr>
+<tr><td>/help</td><td data-ru="Справка по командам" data-en="Command help" data-es="Ayuda de comandos" data-fr="Aide des commandes" data-ar="مساعدة الأوامر" data-zh="命令帮助">Справка по командам</td></tr>
+</tbody>
+</table>
+<p data-ru="Алерты по типам событий: crash, oom, restart, error, node_offline, node_online, stop, throttle. По умолчанию включены crash, oom, restart и node_offline; для crash/oom прикладываются последние 5 строк лога. Webhook отправляет JSON POST на все события оркестратора." data-en="Alerts by event type: crash, oom, restart, error, node_offline, node_online, stop, throttle. Enabled by default: crash, oom, restart and node_offline; crash/oom include the last 5 log lines. The webhook sends a JSON POST for every orchestrator event." data-es="Alertas por tipo de evento: crash, oom, restart, error, node_offline, node_online, stop, throttle. Activadas por defecto: crash, oom, restart y node_offline; para crash/oom se adjuntan las últimas 5 líneas del registro. El webhook envía un JSON POST por cada evento del orquestador." data-fr="Alertes par type d'événement : crash, oom, restart, error, node_offline, node_online, stop, throttle. Activées par défaut : crash, oom, restart et node_offline ; crash/oom incluent les 5 dernières lignes du journal. Le webhook envoie un POST JSON pour chaque événement de l'orchestrateur." data-ar="تنبيهات حسب نوع الحدث: crash وoom وrestart وerror وnode_offline وnode_online وstop وthrottle. المفعّل افتراضيًا: crash وoom وrestart وnode_offline؛ ويُرفق مع crash/oom آخر 5 أسطر من السجل. يرسل Webhook طلب JSON POST لكل أحداث المنسّق." data-zh="按事件类型告警：crash、oom、restart、error、node_offline、node_online、stop、throttle。默认开启 crash、oom、restart 和 node_offline；crash/oom 会附上最后 5 行日志。Webhook 对编排器的所有事件发送 JSON POST。">Алерты по типам событий: crash, oom, restart, error, node_offline, node_online, stop, throttle. По умолчанию включены crash, oom, restart и node_offline; для crash/oom прикладываются последние 5 строк лога. Webhook отправляет JSON POST на все события оркестратора.</p>
+<p class="doc-more"><span data-ru="Полная глава —" data-en="Full chapter —" data-es="Capítulo completo —" data-fr="Chapitre complet —" data-ar="الفصل الكامل —" data-zh="完整章节 —">Полная глава —</span> <a href="https://github.com/jocray/sil-cloud/blob/main/docs/ru/3.md" target="_blank" rel="noopener">docs/ru/3.md</a> · <a href="https://github.com/jocray/sil-cloud/blob/main/docs/en/3.md" target="_blank" rel="noopener">docs/en/3.md</a></p>
+</section>
+<section class="pane" id="pane-3" role="tabpanel" aria-labelledby="tab-3">
+<h3 data-ru="04 · CLI и REST API" data-en="04 · CLI &amp; REST API" data-es="04 · CLI y REST API" data-fr="04 · CLI et API REST" data-ar="04 · CLI وREST API" data-zh="04 · CLI 与 REST API">04 · CLI и REST API</h3>
+<p data-ru="CLI обращается к запущенному демону: адрес и токен берутся из sil-data/daemon.json (права 0600) или задаются флагами --api и --token. Флаги можно ставить и до, и после позиционных аргументов." data-en="The CLI talks to a running daemon: the address and token come from sil-data/daemon.json (permissions 0600) or are set with --api and --token flags. Flags can go before or after positional arguments." data-es="La CLI habla con el demonio en ejecución: la dirección y el token se toman de sil-data/daemon.json (permisos 0600) o se fijan con --api y --token. Los flags pueden ir antes o después de los argumentos posicionales." data-fr="Le CLI parle au démon en cours : l'adresse et le jeton viennent de sil-data/daemon.json (droits 0600) ou se définissent via --api et --token. Les options peuvent se placer avant ou après les arguments positionnels." data-ar="تخاطب CLI الخفيّ العامل: يؤخذ العنوان والرمز من sil-data/daemon.json (صلاحيات 0600) أو يُضبطان برايتي --api و--token. يمكن وضع الرايات قبل الوسائط الموضعية أو بعدها." data-zh="CLI 与运行中的守护进程通信：地址和令牌取自 sil-data/daemon.json（权限 0600），或用 --api 和 --token 指定。参数放在位置参数前后都可以。">CLI обращается к запущенному демону: адрес и токен берутся из sil-data/daemon.json (права 0600) или задаются флагами --api и --token. Флаги можно ставить и до, и после позиционных аргументов.</p>
+<div class="code-block">
+<div class="code-head"><span class="code-title">bash</span><button type="button" class="copy-btn" data-ru="Копировать" data-en="Copy" data-es="Copiar" data-fr="Copier" data-ar="نسخ" data-zh="复制">Копировать</button></div>
+<pre><code>sil-cloud list
 sil-cloud status
 sil-cloud start my-bot
 sil-cloud stop my-bot
 sil-cloud restart my-bot
 sil-cloud logs my-bot -n 200 -f
-
 sil-cloud --data /var/lib/sil-cloud list
 sil-cloud list --api 127.0.0.1:8080 --token "secret"</code></pre>
-					</div>
-					<h4 data-ru="Аутентификация API" data-en="API authentication">Аутентификация API</h4>
-					<p data-ru="Все запросы требуют токен, если он задан: Authorization: Bearer, X-SIL-Token, ?token= или cookie sil_token. Запрос к удалённому узлу — заголовок X-SIL-Node или параметр ?node=."
-						data-en="Every request needs the token if it is set: Authorization: Bearer, X-SIL-Token, ?token= or the sil_token cookie. To reach a remote node use the X-SIL-Node header or the ?node= parameter.">Все запросы требуют токен, если он задан: Authorization: Bearer, X-SIL-Token, ?token= или cookie sil_token. Запрос к удалённому узлу — заголовок X-SIL-Node или параметр ?node=.</p>
-					<div class="code-block">
-						<div class="code-head"><span class="code-title">bash</span><button type="button" class="copy-btn" data-ru="Копировать" data-en="Copy">Копировать</button></div>
-						<pre><code>export SIL_TOKEN="my-secret"
+</div>
+<h4 data-ru="Аутентификация API" data-en="API authentication" data-es="Autenticación de la API" data-fr="Authentification de l'API" data-ar="مصادقة API" data-zh="API 认证">Аутентификация API</h4>
+<p data-ru="Все запросы требуют токен, если он задан: Authorization: Bearer, X-SIL-Token, ?token= или cookie sil_token. Запрос к удалённому узлу — заголовок X-SIL-Node или параметр ?node=." data-en="All requests require the token if one is set: Authorization: Bearer, X-SIL-Token, ?token= or the sil_token cookie. A request to a remote node — the X-SIL-Node header or the ?node= parameter." data-es="Todas las peticiones exigen el token si está definido: Authorization: Bearer, X-SIL-Token, ?token= o la cookie sil_token. Petición a un nodo remoto: cabecera X-SIL-Node o parámetro ?node=." data-fr="Toutes les requêtes exigent le jeton s'il est défini : Authorization: Bearer, X-SIL-Token, ?token= ou le cookie sil_token. Requête vers un nœud distant : en-tête X-SIL-Node ou paramètre ?node=." data-ar="تتطلب كل الطلبات الرمز إن ضُبط: Authorization: Bearer أو X-SIL-Token أو ?token= أو كوكي sil_token. الطلب إلى عقدة بعيدة: ترويسة X-SIL-Node أو معامل ?node=." data-zh="设置了令牌时所有请求都需要它：Authorization: Bearer、X-SIL-Token、?token= 或 cookie sil_token。请求远程节点：X-SIL-Node 请求头或 ?node= 参数。">Все запросы требуют токен, если он задан: Authorization: Bearer, X-SIL-Token, ?token= или cookie sil_token. Запрос к удалённому узлу — заголовок X-SIL-Node или параметр ?node=.</p>
+<div class="code-block">
+<div class="code-head"><span class="code-title">bash</span><button type="button" class="copy-btn" data-ru="Копировать" data-en="Copy" data-es="Copiar" data-fr="Copier" data-ar="نسخ" data-zh="复制">Копировать</button></div>
+<pre><code>export SIL_TOKEN="my-secret"
 export SIL_API="http://127.0.0.1:8080"
-
 curl -H "Authorization: Bearer $SIL_TOKEN" "$SIL_API/api/status"
-
 curl -X POST "$SIL_API/api/locations" \
   -H "Authorization: Bearer $SIL_TOKEN" -H "Content-Type: application/json" \
   -d '{"name":"My bot","command":"./my-bot --port $SIL_PORT","max_ram_mb":256,"max_cpu":0.5}'
-
 curl -X POST -H "Authorization: Bearer $SIL_TOKEN" "$SIL_API/api/locations/my-bot/start"
-
 curl -H "Authorization: Bearer $SIL_TOKEN" -H "X-SIL-Node: phone" "$SIL_API/api/locations"</code></pre>
-					</div>
-					<h4 data-ru="Ключевые эндпоинты" data-en="Key endpoints">Ключевые эндпоинты</h4>
-					<table class="doc-table">
-						<thead><tr><th data-ru="Метод и путь" data-en="Method and path">Метод и путь</th><th data-ru="Назначение" data-en="Purpose">Назначение</th></tr></thead>
-						<tbody>
-							<tr><td><code>GET /api/status</code></td><td data-ru="Метрики хоста и сводка аллокаций" data-en="Host metrics and allocation summary">Метрики хоста и сводка аллокаций</td></tr>
-							<tr><td><code>GET /api/events?after=N</code></td><td data-ru="Лента событий (300 последних, монотонный seq)" data-en="Event feed (last 300, monotonic seq)">Лента событий (300 последних, монотонный seq)</td></tr>
-							<tr><td><code>GET /api/locations</code></td><td data-ru="Список локаций с состоянием и метриками" data-en="Locations with state and metrics">Список локаций с состоянием и метриками</td></tr>
-							<tr><td><code>POST /api/locations</code></td><td data-ru="Создать локацию (JSON) → 201" data-en="Create a location (JSON) → 201">Создать локацию (JSON) → 201</td></tr>
-							<tr><td><code>PATCH /api/locations/{slug}</code></td><td data-ru="Частичное обновление конфигурации" data-en="Partial configuration update">Частичное обновление конфигурации</td></tr>
-							<tr><td><code>DELETE /api/locations/{slug}</code></td><td data-ru="Остановить и удалить вместе с файлами → 204" data-en="Stop and delete with files → 204">Остановить и удалить вместе с файлами → 204</td></tr>
-							<tr><td><code>POST …/start · …/stop · …/restart</code></td><td data-ru="Управление процессом локации" data-en="Location process control">Управление процессом локации</td></tr>
-							<tr><td><code>GET …/logs?after=&amp;tail=</code></td><td data-ru="Логи: lines[], last_seq (tail ≤ 3000)" data-en="Logs: lines[], last_seq (tail ≤ 3000)">Логи: lines[], last_seq (tail ≤ 3000)</td></tr>
-							<tr><td><code>GET/POST …/files</code></td><td data-ru="Список файлов / загрузка (multipart file, path, exec)" data-en="File list / upload (multipart file, path, exec)">Список файлов / загрузка (multipart file, path, exec)</td></tr>
-							<tr><td><code>GET/PATCH/DELETE …/files/{path}</code></td><td data-ru="Скачать / chmod +x / удалить файл" data-en="Download / chmod +x / delete a file">Скачать / chmod +x / удалить файл</td></tr>
-							<tr><td><code>GET …/export</code> · <code>POST /api/import</code></td><td data-ru="Экспорт / импорт .zip-снапшота" data-en="Export / import a .zip snapshot">Экспорт / импорт .zip-снапшота</td></tr>
-							<tr><td><code>POST /api/demo</code></td><td data-ru="Создать и запустить демо-локацию (@demo)" data-en="Create and start a demo location (@demo)">Создать и запустить демо-локацию (@demo)</td></tr>
-							<tr><td><code>GET/PUT /api/settings</code></td><td data-ru="Маскированные настройки кластера и интеграций" data-en="Masked cluster and integration settings">Маскированные настройки кластера и интеграций</td></tr>
-							<tr><td><code>GET /api/cluster</code></td><td data-ru="Локальный статус + узлы + суммарные ресурсы" data-en="Local status + nodes + aggregated resources">Локальный статус + узлы + суммарные ресурсы</td></tr>
-							<tr><td><code>POST /api/nodes/test</code> · <code>POST /api/settings/test-notify</code></td><td data-ru="Проверка связи с узлом / тест Telegram и Webhook" data-en="Node connectivity check / Telegram and webhook test">Проверка связи с узлом / тест Telegram и Webhook</td></tr>
-							<tr><td><code>ANY /loc/{slug}/…</code></td><td data-ru="Reverse proxy к приложению (WebSocket поддержан)" data-en="Reverse proxy to the app (WebSocket supported)">Reverse proxy к приложению (WebSocket поддержан)</td></tr>
-						</tbody>
-					</table>
-					<h4 data-ru="Коды ошибок" data-en="Error codes">Коды ошибок</h4>
-					<table class="doc-table">
-						<thead><tr><th data-ru="Код" data-en="Code">Код</th><th data-ru="Когда" data-en="When">Когда</th></tr></thead>
-						<tbody>
-							<tr><td><code>400</code></td><td data-ru="Некорректный JSON, параметры локации, небезопасный путь файла" data-en="Invalid JSON, location parameters, unsafe file path">Некорректный JSON, параметры локации, небезопасный путь файла</td></tr>
-							<tr><td><code>401</code></td><td data-ru="Не передан или не подошёл токен" data-en="Token missing or invalid">Не передан или не подошёл токен</td></tr>
-							<tr><td><code>404</code></td><td data-ru="Локация, файл или узел не найдены" data-en="Location, file or node not found">Локация, файл или узел не найдены</td></tr>
-							<tr><td><code>409</code></td><td data-ru="Slug занят или локация сейчас останавливается (ErrBusy)" data-en="Slug taken or the location is stopping (ErrBusy)">Slug занят или локация сейчас останавливается (ErrBusy)</td></tr>
-							<tr><td><code>502</code></td><td data-ru="Удалённый узел или приложение локации не отвечает" data-en="Remote node or location app is not responding">Удалённый узел или приложение локации не отвечает</td></tr>
-							<tr><td><code>503</code></td><td data-ru="Демон завершает работу / подсистема не инициализирована" data-en="Daemon is shutting down / subsystem not initialized">Демон завершает работу / подсистема не инициализирована</td></tr>
-							<tr><td><code>500</code></td><td data-ru="Внутренняя ошибка (например, отказ файловой системы)" data-en="Internal error (e.g. filesystem failure)">Внутренняя ошибка (например, отказ файловой системы)</td></tr>
-						</tbody>
-					</table>
-					<p class="doc-more" data-i18n-html
-						data-ru="Полный справочник — <a href='https://github.com/jocray/sil-cloud/blob/main/docs/ru/3.md' target='_blank' rel='noopener'>docs/ru/3.md</a> · <a href='https://github.com/jocray/sil-cloud/blob/main/docs/en/3.md' target='_blank' rel='noopener'>docs/en/3.md</a>"
-						data-en="Full reference — <a href='https://github.com/jocray/sil-cloud/blob/main/docs/en/3.md' target='_blank' rel='noopener'>docs/en/3.md</a> · <a href='https://github.com/jocray/sil-cloud/blob/main/docs/ru/3.md' target='_blank' rel='noopener'>docs/ru/3.md</a>">Полный справочник — <a href="https://github.com/jocray/sil-cloud/blob/main/docs/ru/3.md" target="_blank" rel="noopener">docs/ru/3.md</a> · <a href="https://github.com/jocray/sil-cloud/blob/main/docs/en/3.md" target="_blank" rel="noopener">docs/en/3.md</a></p>
-				</div>
-			</div>
-		</section>
-	</main>
-	<footer class="site-footer">
-		<div class="footer-inner">
-			<a class="footer-brand" href="https://jocray.ru" target="_blank" rel="noopener">
-				<img src="../image/logo/jocray_symbol.png" alt="JOCRAY" width="28" height="28">
-				<span>© 2026 JOCRAY</span>
-			</a>
-			<p class="footer-tag" data-ru="SIL Cloud — персональный микро-оркестратор. Чистый Go, без CDN и внешних зависимостей."
-				data-en="SIL Cloud — a personal micro-orchestrator. Pure Go, no CDN, no external dependencies.">SIL Cloud — персональный микро-оркестратор. Чистый Go, без CDN и внешних зависимостей.</p>
-			<nav class="footer-links" aria-label="Ссылки" data-ru-aria-label="Ссылки" data-en-aria-label="Links">
-				<a href="../index.html" data-ru="Главная" data-en="Home">Главная</a>
-				<a href="about.html" data-ru="О проекте" data-en="About">О проекте</a>
-				<a href="possibilities.html" data-ru="Возможности" data-en="Features">Возможности</a>
-				<a href="https://github.com/jocray/sil-cloud" target="_blank" rel="noopener">GitHub</a>
-			</nav>
-		</div>
-	</footer>
-	<div id="toast" class="toast" role="status" aria-live="polite"></div>
-	<script src="../js/i18n.js"></script>
-	<script src="../js/ui.js"></script>
+</div>
+<h4 data-ru="Ключевые эндпоинты" data-en="Key endpoints" data-es="Endpoints clave" data-fr="Points d'accès clés" data-ar="نقاط النهاية الرئيسية" data-zh="关键端点">Ключевые эндпоинты</h4>
+<table class="doc-table">
+<thead><tr><th data-ru="Метод и путь" data-en="Method &amp; path" data-es="Método y ruta" data-fr="Méthode et chemin" data-ar="الطريقة والمسار" data-zh="方法与路径">Метод и путь</th><th data-ru="Назначение" data-en="Purpose" data-es="Función" data-fr="Rôle" data-ar="الغرض" data-zh="用途">Назначение</th></tr></thead>
+<tbody>
+<tr><td>GET /api/status</td><td data-ru="Метрики хоста и сводка аллокаций" data-en="Host metrics and allocation summary" data-es="Métricas del host y resumen de asignaciones" data-fr="Métriques de l'hôte et récap des allocations" data-ar="مقاييس المضيف وملخص التخصيصات" data-zh="主机指标与分配概览">Метрики хоста и сводка аллокаций</td></tr>
+<tr><td>GET /api/events?after=N</td><td data-ru="Лента событий (300 последних, монотонный seq)" data-en="Event feed (last 300, monotonic seq)" data-es="Feed de eventos (últimos 300, seq monótono)" data-fr="Flux d'événements (300 derniers, seq monotone)" data-ar="سجل الأحداث (آخر 300، seq متزايد)" data-zh="事件流（最近 300 条，单调递增 seq）">Лента событий (300 последних, монотонный seq)</td></tr>
+<tr><td>GET /api/locations</td><td data-ru="Список локаций с состоянием и метриками" data-en="List of locations with state and metrics" data-es="Lista de ubicaciones con estado y métricas" data-fr="Liste des localisations avec état et métriques" data-ar="قائمة المواقع بالحالة والمقاييس" data-zh="位置列表（含状态与指标）">Список локаций с состоянием и метриками</td></tr>
+<tr><td>POST /api/locations</td><td data-ru="Создать локацию (JSON) → 201" data-en="Create a location (JSON) → 201" data-es="Crear una ubicación (JSON) → 201" data-fr="Créer une localisation (JSON) → 201" data-ar="إنشاء موقع (JSON) → 201" data-zh="创建位置（JSON）→ 201">Создать локацию (JSON) → 201</td></tr>
+<tr><td>PATCH /api/locations/{slug}</td><td data-ru="Частичное обновление конфигурации" data-en="Partial configuration update" data-es="Actualización parcial de la configuración" data-fr="Mise à jour partielle de la configuration" data-ar="تحديث جزئي للإعداد" data-zh="部分更新配置">Частичное обновление конфигурации</td></tr>
+<tr><td>DELETE /api/locations/{slug}</td><td data-ru="Остановить и удалить вместе с файлами → 204" data-en="Stop and delete along with files → 204" data-es="Detener y eliminar junto con los archivos → 204" data-fr="Arrêter et supprimer avec les fichiers → 204" data-ar="إيقاف وحذف مع الملفات → 204" data-zh="停止并连同文件删除 → 204">Остановить и удалить вместе с файлами → 204</td></tr>
+<tr><td>POST …/start · …/stop · …/restart</td><td data-ru="Управление процессом локации" data-en="Location process control" data-es="Control del proceso de la ubicación" data-fr="Contrôle du processus de la localisation" data-ar="التحكم في عملية الموقع" data-zh="位置进程控制">Управление процессом локации</td></tr>
+<tr><td>GET …/logs?after=&amp;tail=</td><td data-ru="Логи: lines[], last_seq (tail ≤ 3000)" data-en="Logs: lines[], last_seq (tail ≤ 3000)" data-es="Registros: lines[], last_seq (tail ≤ 3000)" data-fr="Journaux : lines[], last_seq (tail ≤ 3000)" data-ar="السجلات: lines[] وlast_seq (tail ≤ 3000)" data-zh="日志：lines[]、last_seq（tail ≤ 3000）">Логи: lines[], last_seq (tail ≤ 3000)</td></tr>
+<tr><td>GET/POST …/files</td><td data-ru="Список файлов / загрузка (multipart file, path, exec)" data-en="File list / upload (multipart file, path, exec)" data-es="Lista de archivos / subida (multipart file, path, exec)" data-fr="Liste des fichiers / téléversement (multipart file, path, exec)" data-ar="قائمة الملفات / رفع (multipart file وpath وexec)" data-zh="文件列表 / 上传（multipart file、path、exec）">Список файлов / загрузка (multipart file, path, exec)</td></tr>
+<tr><td>GET/PATCH/DELETE …/files/{path}</td><td data-ru="Скачать / chmod +x / удалить файл" data-en="Download / chmod +x / delete a file" data-es="Descargar / chmod +x / eliminar un archivo" data-fr="Télécharger / chmod +x / supprimer un fichier" data-ar="تنزيل / chmod +x / حذف ملف" data-zh="下载 / chmod +x / 删除文件">Скачать / chmod +x / удалить файл</td></tr>
+<tr><td>GET …/export · POST /api/import</td><td data-ru="Экспорт / импорт .zip-снапшота" data-en="Export / import a .zip snapshot" data-es="Exportar / importar un snapshot .zip" data-fr="Export / import d'un instantané .zip" data-ar="تصدير / استيراد لقطة .zip" data-zh="导出 / 导入 .zip 快照">Экспорт / импорт .zip-снапшота</td></tr>
+<tr><td>POST /api/demo</td><td data-ru="Создать и запустить демо-локацию (@demo)" data-en="Create and start a demo location (@demo)" data-es="Crear e iniciar una ubicación demo (@demo)" data-fr="Créer et lancer une localisation démo (@demo)" data-ar="إنشاء وتشغيل موقع تجريبي (@demo)" data-zh="创建并启动演示位置（@demo）">Создать и запустить демо-локацию (@demo)</td></tr>
+<tr><td>GET/PUT /api/settings</td><td data-ru="Маскированные настройки кластера и интеграций" data-en="Masked cluster and integration settings" data-es="Ajustes enmascarados del clúster e integraciones" data-fr="Réglages masqués du cluster et des intégrations" data-ar="إعدادات مقنّعة للعنقود والتكاملات" data-zh="脱敏后的集群与集成设置">Маскированные настройки кластера и интеграций</td></tr>
+<tr><td>GET /api/cluster</td><td data-ru="Локальный статус + узлы + суммарные ресурсы" data-en="Local status + nodes + total resources" data-es="Estado local + nodos + recursos totales" data-fr="Statut local + nœuds + ressources totales" data-ar="الحالة المحلية + العقد + مجموع الموارد" data-zh="本地状态 + 节点 + 资源合计">Локальный статус + узлы + суммарные ресурсы</td></tr>
+<tr><td>POST /api/nodes/test · POST /api/settings/test-notify</td><td data-ru="Проверка связи с узлом / тест Telegram и Webhook" data-en="Node connectivity check / Telegram &amp; webhook test" data-es="Prueba de conexión con el nodo / test de Telegram y webhook" data-fr="Test de connexion au nœud / test Telegram et webhook" data-ar="فحص الاتصال بالعقدة / اختبار تيليغرام وWebhook" data-zh="节点连通性检查 / Telegram 与 Webhook 测试">Проверка связи с узлом / тест Telegram и Webhook</td></tr>
+<tr><td>ANY /loc/{slug}/…</td><td data-ru="Reverse proxy к приложению (WebSocket поддержан)" data-en="Reverse proxy to the app (WebSocket supported)" data-es="Proxy inverso hacia la app (WebSocket soportado)" data-fr="Proxy inverse vers l'application (WebSocket pris en charge)" data-ar="وكيل عكسي إلى التطبيق (WebSocket مدعوم)" data-zh="反向代理到应用（支持 WebSocket）">Reverse proxy к приложению (WebSocket поддержан)</td></tr>
+</tbody>
+</table>
+<h4 data-ru="Коды ошибок" data-en="Error codes" data-es="Códigos de error" data-fr="Codes d'erreur" data-ar="رموز الأخطاء" data-zh="错误码">Коды ошибок</h4>
+<table class="doc-table">
+<thead><tr><th data-ru="Код" data-en="Code" data-es="Código" data-fr="Code" data-ar="الرمز" data-zh="代码">Код</th><th data-ru="Когда" data-en="When" data-es="Cuándo" data-fr="Quand" data-ar="متى" data-zh="触发条件">Когда</th></tr></thead>
+<tbody>
+<tr><td>400</td><td data-ru="Некорректный JSON, параметры локации, небезопасный путь файла" data-en="Invalid JSON, location parameters, unsafe file path" data-es="JSON inválido, parámetros de ubicación, ruta de archivo insegura" data-fr="JSON invalide, paramètres de localisation, chemin de fichier non sûr" data-ar="JSON غير صالح أو معاملات موقع أو مسار ملف غير آمن" data-zh="JSON 非法、位置参数错误、不安全的文件路径">Некорректный JSON, параметры локации, небезопасный путь файла</td></tr>
+<tr><td>401</td><td data-ru="Не передан или не подошёл токен" data-en="Token missing or invalid" data-es="Token ausente o incorrecto" data-fr="Jeton absent ou invalide" data-ar="الرمز غير مُرسل أو غير مطابق" data-zh="未提供令牌或令牌不匹配">Не передан или не подошёл токен</td></tr>
+<tr><td>404</td><td data-ru="Локация, файл или узел не найдены" data-en="Location, file or node not found" data-es="Ubicación, archivo o nodo no encontrados" data-fr="Localisation, fichier ou nœud introuvable" data-ar="الموقع أو الملف أو العقدة غير موجود" data-zh="位置、文件或节点不存在">Локация, файл или узел не найдены</td></tr>
+<tr><td>409</td><td data-ru="Slug занят или локация сейчас останавливается (ErrBusy)" data-en="Slug taken or the location is stopping right now (ErrBusy)" data-es="Slug ocupado o la ubicación se está deteniendo (ErrBusy)" data-fr="Slug déjà pris ou localisation en cours d'arrêt (ErrBusy)" data-ar="المعرّف محجوز أو الموقع قيد الإيقاف الآن (ErrBusy)" data-zh="slug 已被占用或位置正在停止（ErrBusy）">Slug занят или локация сейчас останавливается (ErrBusy)</td></tr>
+<tr><td>502</td><td data-ru="Удалённый узел или приложение локации не отвечает" data-en="Remote node or the location's app is not responding" data-es="El nodo remoto o la app de la ubicación no responde" data-fr="Le nœud distant ou l'application de la localisation ne répond pas" data-ar="العقدة البعيدة أو تطبيق الموقع لا يستجيب" data-zh="远程节点或位置应用无响应">Удалённый узел или приложение локации не отвечает</td></tr>
+<tr><td>503</td><td data-ru="Демон завершает работу / подсистема не инициализирована" data-en="Daemon is shutting down / subsystem not initialized" data-es="El demonio se está cerrando / subsistema sin inicializar" data-fr="Le démon s'arrête / sous-système non initialisé" data-ar="الخفيّ قيد الإغلاق / النظام الفرعي غير مهيأ" data-zh="守护进程正在退出 / 子系统未初始化">Демон завершает работу / подсистема не инициализирована</td></tr>
+<tr><td>500</td><td data-ru="Внутренняя ошибка (например, отказ файловой системы)" data-en="Internal error (e.g. a file system failure)" data-es="Error interno (por ejemplo, fallo del sistema de archivos)" data-fr="Erreur interne (par exemple, panne du système de fichiers)" data-ar="خطأ داخلي (مثل فشل نظام الملفات)" data-zh="内部错误（例如文件系统故障）">Внутренняя ошибка (например, отказ файловой системы)</td></tr>
+</tbody>
+</table>
+<p class="doc-more"><span data-ru="Полный справочник —" data-en="Full reference —" data-es="Referencia completa —" data-fr="Référence complète —" data-ar="المرجع الكامل —" data-zh="完整参考 —">Полный справочник —</span> <a href="https://github.com/jocray/sil-cloud/blob/main/docs/ru/3.md" target="_blank" rel="noopener">docs/ru/3.md</a> · <a href="https://github.com/jocray/sil-cloud/blob/main/docs/en/3.md" target="_blank" rel="noopener">docs/en/3.md</a></p>
+</section>
+</div>
+</div>
+</main>
+<footer class="site-footer">
+<div class="footer-inner footer-min">
+<a class="footer-brand" href="https://jocray.ru" target="_blank" rel="noopener"><img src="../image/logo/jocray.png" alt="JOCRAY" width="28" height="28"><span data-ru="© 2026 JOCRAY. Все права защищены." data-en="© 2026 JOCRAY. All rights reserved." data-es="© 2026 JOCRAY. Todos los derechos reservados." data-fr="© 2026 JOCRAY. Tous droits réservés." data-ar="© 2026 JOCRAY. جميع الحقوق محفوظة." data-zh="© 2026 JOCRAY。保留所有权利。">© 2026 JOCRAY. All rights reserved.</span></a>
+<a class="footer-support" href="https://dalink.to/jocray" target="_blank" rel="noopener" data-ru="Поддержать проект" data-en="Support the project" data-es="Apoyar el proyecto" data-fr="Soutenir le projet" data-ar="ادعم المشروع" data-zh="支持项目">Поддержать проект</a>
+</div>
+</footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="../js/i18n.js"></script>
+<script src="../js/ui.js"></script>
 </body>
 </html>
