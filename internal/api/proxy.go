@@ -26,16 +26,19 @@ var proxyTransport = func() *http.Transport {
 func openFile(abs string) (*os.File, error) { return os.Open(abs) }
 
 func (a *API) proxyRedirect(w http.ResponseWriter, r *http.Request) {
-	target := "/loc/" + r.PathValue("slug") + "/"
+	if _, err := a.m.View(r.PathValue("slug")); errors.Is(err, location.ErrNotFound) {
+		proxyPage(w, http.StatusNotFound, "Локация не найдена",
+			"Локации с таким slug нет в этом SIL Cloud.")
+		return
+	}
+	slug := r.PathValue("slug")
+	target := "/loc/" + slug + "/"
 	if r.URL.RawQuery != "" {
 		target += "?" + r.URL.RawQuery
 	}
 	http.Redirect(w, r, target, http.StatusTemporaryRedirect)
 }
 
-// proxy: /loc/<slug>/path -> 127.0.0.1:<port>/path.
-// Rewrite (Go 1.20+) сам корректно обрабатывает WebSocket-апгрейды;
-// SetXForwarded проставляет X-Forwarded-For/Host/Proto, плюс X-Forwarded-Prefix.
 func (a *API) proxy(w http.ResponseWriter, r *http.Request) {
 	slug := r.PathValue("slug")
 	target, ok := a.m.ProxyTarget(slug)
@@ -77,15 +80,30 @@ func (a *API) proxy(w http.ResponseWriter, r *http.Request) {
 func proxyPage(w http.ResponseWriter, status int, title, msg string) {
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 	w.WriteHeader(status)
-	fmt.Fprintf(w, `<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>%s — SIL Cloud</title>
-<style>body{font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;
-min-height:100vh;margin:0;background:#f4f6f4;color:#1b241d}
-@media(prefers-color-scheme:dark){body{background:#0e1512;color:#e6efe9}.c{background:#15201b;border-color:#23342c}}
-.c{max-width:420px;background:#fff;border:1px solid #dde5dd;border-radius:16px;padding:28px;text-align:center}
-.b{display:inline-block;background:#107c10;color:#fff;font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px}
-h1{font-size:20px;margin:12px 0 8px}p{color:#5f6f63;font-size:14px;line-height:1.6;margin:0 0 16px}
-a{color:#107c10;font-weight:600;text-decoration:none}</style></head>
-<body><div class="c"><span class="b">SIL CLOUD</span><h1>%s</h1><p>%s</p>
-<a href="/">← Открыть консоль</a></div></body></html>`, title, title, msg)
+	fmt.Fprintf(w, `<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>%s — SIL CLOUD</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#050505;color:#ffffff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.card{max-width:560px;margin:24px;padding:32px;background:#0d0d0f;border:1px solid rgba(255,255,255,0.1);border-radius:16px;text-align:center}
+.badge{display:inline-block;padding:6px 14px;background:#ffffff;color:#050505;font-size:12px;font-weight:700;letter-spacing:.14em;border-radius:999px}
+h1{margin:18px 0 10px;font-size:24px;color:#ffffff}
+p{margin:0 0 22px;line-height:1.55;color:rgba(255,255,255,0.75)}
+a{color:#ffffff}
+</style>
+</head>
+<body>
+<main class="card">
+<div class="badge">SIL CLOUD</div>
+<h1>%s</h1>
+<p>%s</p>
+<a href="/">← Открыть консоль</a>
+</main>
+</body>
+</html>
+`, title, title, msg)
 }

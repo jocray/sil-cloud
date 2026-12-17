@@ -28,15 +28,15 @@ const (
 
 // NodeState — кэшированное состояние удалённого устройства.
 type NodeState struct {
-	ID        string               `json:"id"`
-	Name      string               `json:"name"`
-	URL       string               `json:"url"`
-	HasToken  bool                 `json:"has_token"`
-	Online    bool                 `json:"online"`
-	Error     string               `json:"error,omitempty"`
-	LatencyMS int64                `json:"latency_ms"`
-	CheckedAt time.Time            `json:"checked_at"`
-	Status    *manager.StatusView  `json:"status,omitempty"`
+	ID        string              `json:"id"`
+	Name      string              `json:"name"`
+	URL       string              `json:"url"`
+	HasToken  bool                `json:"has_token"`
+	Online    bool                `json:"online"`
+	Error     string              `json:"error,omitempty"`
+	LatencyMS int64               `json:"latency_ms"`
+	CheckedAt time.Time           `json:"checked_at"`
+	Status    *manager.StatusView `json:"status,omitempty"`
 }
 
 // Totals — суммарные ресурсы онлайн-устройств кластера (включая локальный хост).
@@ -350,13 +350,17 @@ func ProxyError(w http.ResponseWriter, r *http.Request, status int, msg string) 
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 	w.WriteHeader(status)
 	fmt.Fprintf(w, `<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>SIL Cloud — узел</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><title>SIL Cloud — узел</title>
 <style>body{font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;
-min-height:100vh;margin:0;background:#f4f6f4;color:#1b241d}
-.c{max-width:440px;background:#fff;border:1px solid #dde5dd;border-radius:16px;padding:28px;text-align:center}
-.b{display:inline-block;background:#107c10;color:#fff;font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px}
-h1{font-size:19px;margin:12px 0 8px}p{color:#5f6f63;font-size:14px;line-height:1.6;margin:0 0 16px}
-a{color:#107c10;font-weight:600;text-decoration:none}</style></head>
+min-height:100vh;margin:0;background:#050505;color:#ffffff}
+.c{max-width:440px;background:#0d0d0f;border:1px solid rgba(255,255,255,0.1);border-radius:18px;
+padding:28px;text-align:center;box-shadow:0 24px 80px rgba(0,0,0,0.6)}
+.b{display:inline-block;background:#ffffff;color:#050505;font-size:11px;font-weight:700;
+padding:3px 10px;border-radius:999px;letter-spacing:.4px}
+h1{font-size:19px;margin:12px 0 8px}p{color:#8e8e93;font-size:14px;line-height:1.6;margin:0 0 16px}
+a{color:#ffffff;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(255,255,255,0.28)}
+a:hover{border-bottom-color:#ffffff}</style></head>
 <body><div class="c"><span class="b">SIL CLOUD · КЛАСТЕР</span><h1>Узел недоступен</h1>
 <p>%s</p><a href="/">← Открыть консоль</a></div></body></html>`, htmlEscape(msg))
 }

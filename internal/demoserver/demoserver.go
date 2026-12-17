@@ -142,28 +142,31 @@ const pageHTML = `<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#050505">
 <title>SIL demo — %%NAME%%</title>
 <style>
 :root{color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-background:#0e1512;color:#e6efe9;min-height:100vh;display:flex;
+background:#050505;color:#ffffff;min-height:100vh;display:flex;
 align-items:center;justify-content:center;padding:20px}
-.card{max-width:560px;width:100%;background:#15201b;border:1px solid #23342c;
-border-radius:16px;padding:28px}
-.badge{display:inline-block;background:#107c10;color:#fff;font-size:12px;
+.card{max-width:560px;width:100%;background:#0d0d0f;border:1px solid rgba(255,255,255,0.1);
+border-radius:18px;padding:28px;box-shadow:0 24px 80px rgba(0,0,0,0.6)}
+.badge{display:inline-block;background:#ffffff;color:#050505;font-size:12px;
 font-weight:700;padding:3px 10px;border-radius:999px;letter-spacing:.4px}
 h1{font-size:22px;margin:12px 0 4px}
-.sub{color:#8fa697;font-size:13px;margin-bottom:20px}
+.sub{color:#8e8e93;font-size:13px;margin-bottom:20px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.cell{background:#0e1512;border:1px solid #23342c;border-radius:10px;padding:12px}
-.cell b{display:block;font-size:16px;color:#3ecf3e;margin-top:2px;word-break:break-all}
-.cell span{font-size:11px;color:#8fa697;text-transform:uppercase;letter-spacing:.5px}
-.foot{margin-top:20px;font-size:12px;color:#8fa697;line-height:1.6}
-.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#3ecf3e;
-margin-right:6px;animation:p 2s infinite}
+.cell{background:#08080a;border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:12px}
+.cell b{display:block;font-size:16px;color:#ffffff;margin-top:2px;word-break:break-all}
+.cell span{font-size:11px;color:#8e8e93;text-transform:uppercase;letter-spacing:.5px}
+.foot{margin-top:20px;font-size:12px;color:#8e8e93;line-height:1.6}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#32d74b;
+box-shadow:0 0 8px rgba(50,215,75,0.55);margin-right:6px;animation:p 2s infinite}
 @keyframes p{50%{opacity:.35}}
-a{color:#3ecf3e}
+a{color:#ffffff;border-bottom:1px solid rgba(255,255,255,0.28);text-decoration:none}
+a:hover{border-bottom-color:#ffffff}
 </style>
 </head>
 <body>
