@@ -1,6 +1,6 @@
 ---
 name: bw-embedded-ui
-description: SIL Cloud frontend rules — fixed premium Black & White theme (deep black 050505, pure white ffffff) with no theme switcher, zero CDN and zero bundlers, Vanilla JS 'use strict' and modular CSS/JS, console via go:embed, XSS safety via textContent and h(), bilingual data-ru/data-en strings on the website. Read when editing the embedded console app/static/ and the website web/.
+description: SIL Cloud frontend rules — fixed premium Black & White theme (deep black 050505, pure white ffffff) with no theme switcher, zero CDN and zero bundlers, Vanilla JS 'use strict' and modular CSS/JS, console via go:embed, XSS safety via textContent and h(), six UN-language data-ru/data-en/data-es/data-fr/data-ar/data-zh strings on the website (RTL for Arabic). Read when editing the embedded console app/static/ and the website web/.
 ---
 
 # Skill: Black & White embedded UI (console and website)

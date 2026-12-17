@@ -6,7 +6,7 @@ Main entry point for AI agents (Claude Code, Qwen, Cursor, Windsurf). Read this 
 
 SIL Cloud (Several Independent Locations) — a personal micro-orchestrator by JOCRAY. A single static Go binary turns a Linux PC, home server, or Android smartphone (Termux) into a personal mini-cloud: process supervisor, resource watchdog (RAM-kill + CPU throttling), reverse proxy `/loc/<slug>/`, file manager, live logs, `.zip` snapshots, a cluster of up to 16 devices, a Telegram bot, and webhooks.
 
-Version — `config.Version` in `internal/config/config.go` (currently 0.1.1), license MIT. Target platforms — `linux/amd64`, `linux/arm64` (Android/Termux). On macOS/Windows the project compiles and the console/API work, but launching locations is an intentional stub.
+Version — `config.Version` in `internal/config/config.go` (currently 0.1.2), license MIT. Target platforms — `linux/amd64`, `linux/arm64` (Android/Termux). On macOS/Windows the project compiles and the console/API work, but launching locations is an intentional stub.
 
 Zero external dependencies: standard Go library only (`go.mod` = module + go 1.22), everything builds with `CGO_ENABLED=0`. Console and website — vanilla HTML/CSS/JS without CDN or bundlers; the console is embedded into the binary via `embed`. Boundaries are honest: quota observation with reaction (watchdog, 2 s step), no namespaces/cgroups. A tool for trusted code, not a replacement for Docker/Kubernetes. Go comments and API error messages — in Russian; documentation is bilingual (RU/EN).
 

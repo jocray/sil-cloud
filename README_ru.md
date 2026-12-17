@@ -2,11 +2,11 @@
 
 # SIL Cloud
 
-**Превратите старый ноутбук, домашний сервер или Android-смартфон (Termux) в личное мини-облако с лимитами ресурсов, ссылками на проекты и Telegram-алертами — в одном Go-бинарнике.**
+**Превратите старый ноутбук, домашний сервер или Android-смартфон в мини-облако с лимитами ресурсов и Telegram-алертами.**
 
 [Открыть сайт](https://jocray.github.io/sil-cloud/) · [English Version](README.md) · [История изменений](CHANGELOG/)
 
-![Version](https://img.shields.io/badge/version-0.1.1-ffffff?style=flat-square&labelColor=050505)
+![Version](https://img.shields.io/badge/version-0.1.2-ffffff?style=flat-square&labelColor=050505)
 ![License](https://img.shields.io/badge/license-MIT-ffffff?style=flat-square&labelColor=050505)
 ![Platform](https://img.shields.io/badge/platform-linux_%26_Termux-ffffff?style=flat-square&labelColor=050505)
 ![JOCRAY](https://img.shields.io/badge/JOCRAY-050505?style=flat-square&labelColor=ffffff)

@@ -2,11 +2,11 @@
 
 # SIL Cloud
 
-**Turn any old laptop, home server, or Android phone (Termux) into a personal mini-cloud with resource limits, project links, and Telegram alerts — in a single Go binary.**
+**Turn any old laptop, home server, or Android phone into a mini-cloud with resource limits and Telegram alerts**
 
 [Open Website](https://jocray.github.io/sil-cloud/) · [Русская версия](README_ru.md) · [Changelog](CHANGELOG/)
 
-![Version](https://img.shields.io/badge/version-0.1.1-ffffff?style=flat-square&labelColor=050505)
+![Version](https://img.shields.io/badge/version-0.1.2-ffffff?style=flat-square&labelColor=050505)
 ![License](https://img.shields.io/badge/license-MIT-ffffff?style=flat-square&labelColor=050505)
 ![Platform](https://img.shields.io/badge/platform-linux_%26_Termux-ffffff?style=flat-square&labelColor=050505)
 ![JOCRAY](https://img.shields.io/badge/JOCRAY-050505?style=flat-square&labelColor=ffffff)
