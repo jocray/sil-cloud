@@ -132,9 +132,9 @@ func Start(s Spec) (*Process, error) {
 	return p, nil
 }
 
-func (p *Process) Pid() int             { return p.pgid }
-func (p *Process) PGID() int            { return p.pgid }
-func (p *Process) StartedAt() time.Time { return p.startedAt }
+func (p *Process) Pid() int              { return p.pgid }
+func (p *Process) PGID() int             { return p.pgid }
+func (p *Process) StartedAt() time.Time  { return p.startedAt }
 func (p *Process) Done() <-chan struct{} { return p.done }
 
 // Err валиден после закрытия Done().
