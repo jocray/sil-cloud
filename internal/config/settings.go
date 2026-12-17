@@ -13,13 +13,10 @@ import (
 	"sync"
 )
 
-// MaxNodes — потолок подключённых удалённых устройств.
 const MaxNodes = 16
 
-// DefaultNotifyEvents — события, которые уходят в Telegram по умолчанию.
 var DefaultNotifyEvents = []string{"crash", "oom", "restart", "node_offline"}
 
-// NotifyKinds — допустимые типы событий для алертов (whitelist).
 var NotifyKinds = []string{
 	"crash", "oom", "restart", "error",
 	"node_offline", "node_online", "stop", "throttle",
@@ -30,7 +27,6 @@ var (
 	botTokenRe = regexp.MustCompile(`^[0-9]{5,}:[A-Za-z0-9_-]{20,}$`)
 )
 
-// Node — подключённое удалённое устройство с демоном SIL Cloud.
 type Node struct {
 	ID    string `json:"id"`
 	Name  string `json:"name"`
@@ -38,7 +34,6 @@ type Node struct {
 	Token string `json:"token,omitempty"`
 }
 
-// Telegram — настройки бота и алертов.
 type Telegram struct {
 	Enabled      bool     `json:"enabled"`
 	BotToken     string   `json:"bot_token,omitempty"`
@@ -46,13 +41,11 @@ type Telegram struct {
 	NotifyEvents []string `json:"notify_events"`
 }
 
-// Webhook — исходящий JSON-хук на все события оркестратора.
 type Webhook struct {
 	Enabled bool   `json:"enabled"`
 	URL     string `json:"url"`
 }
 
-// Settings — содержимое <DataDir>/settings.json.
 type Settings struct {
 	Nodes    []Node   `json:"nodes"`
 	Telegram Telegram `json:"telegram"`
@@ -68,7 +61,6 @@ func DefaultSettings() Settings {
 	}
 }
 
-// NodeByID ищет узел в снимке настроек.
 func (s Settings) NodeByID(id string) (Node, bool) {
 	if id == "" {
 		return Node{}, false
@@ -80,8 +72,6 @@ func (s Settings) NodeByID(id string) (Node, bool) {
 	}
 	return Node{}, false
 }
-
-// ---------- маскированные представления (GET /api/settings) ----------
 
 type NodeView struct {
 	ID       string `json:"id"`
@@ -111,9 +101,6 @@ type SettingsView struct {
 	MaxNodes int          `json:"max_nodes"`
 }
 
-// ---------- входные патчи (PUT /api/settings) ----------
-
-// NodeInput: пустой Token = сохранить прежний токен узла с тем же ID.
 type NodeInput struct {
 	ID    string `json:"id"`
 	Name  string `json:"name"`
@@ -140,16 +127,12 @@ type SettingsInput struct {
 	Webhook  *WebhookInput  `json:"webhook"`
 }
 
-// ---------- хранилище ----------
-
-// SettingsStore — потокобезопасный кэш настроек + атомарная запись на диск.
 type SettingsStore struct {
 	mu   sync.Mutex
 	path string
 	s    Settings
 }
 
-// OpenSettings читает settings.json; отсутствие файла — это дефолты, не ошибка.
 func OpenSettings(dataDir string) (*SettingsStore, error) {
 	st := &SettingsStore{path: filepath.Join(dataDir, "settings.json"), s: DefaultSettings()}
 	b, err := os.ReadFile(st.path)
@@ -179,14 +162,12 @@ func normalize(s Settings) Settings {
 
 func (s *SettingsStore) Path() string { return s.path }
 
-// Get возвращает глубокую копию настроек (секреты внутри — только для бэкенда).
 func (s *SettingsStore) Get() Settings {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	return cloneSettings(s.s)
 }
 
-// View — маскированный снимок для консоли: секретов нет, только флаги наличия.
 func (s *SettingsStore) View() SettingsView {
 	s.mu.Lock()
 	defer s.mu.Unlock()
@@ -209,12 +190,10 @@ func (s *SettingsStore) View() SettingsView {
 	return v
 }
 
-// Apply валидирует патч, атомарно персистит и обновляет кэш.
 func (s *SettingsStore) Apply(in SettingsInput) (Settings, error) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	next := cloneSettings(s.s)
-
 	if in.Nodes != nil {
 		if len(*in.Nodes) > MaxNodes {
 			return Settings{}, fmt.Errorf("нельзя подключить больше %d узлов", MaxNodes)
@@ -260,13 +239,14 @@ func (s *SettingsStore) Apply(in SettingsInput) (Settings, error) {
 		}
 		next.Nodes = nodes
 	}
-
 	if in.Telegram != nil {
 		t := in.Telegram
 		if t.Enabled != nil {
 			next.Telegram.Enabled = *t.Enabled
 		}
-		if t.BotToken != nil {
+		if t.ClearBotToken {
+			next.Telegram.BotToken = ""
+		} else if t.BotToken != nil {
 			tok := strings.TrimSpace(*t.BotToken)
 			if tok != "" {
 				if !botTokenRe.MatchString(tok) {
@@ -274,9 +254,6 @@ func (s *SettingsStore) Apply(in SettingsInput) (Settings, error) {
 				}
 				next.Telegram.BotToken = tok
 			}
-		}
-		if t.ClearBotToken {
-			next.Telegram.BotToken = ""
 		}
 		if t.ChatID != nil {
 			next.Telegram.ChatID = *t.ChatID
@@ -298,7 +275,6 @@ func (s *SettingsStore) Apply(in SettingsInput) (Settings, error) {
 			next.Telegram.NotifyEvents = kinds
 		}
 	}
-
 	if in.Webhook != nil {
 		if in.Webhook.Enabled != nil {
 			next.Webhook.Enabled = *in.Webhook.Enabled
@@ -316,7 +292,6 @@ func (s *SettingsStore) Apply(in SettingsInput) (Settings, error) {
 			}
 		}
 	}
-
 	if err := s.writeLocked(next); err != nil {
 		return Settings{}, err
 	}
