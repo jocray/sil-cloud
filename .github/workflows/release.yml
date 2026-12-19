@@ -1,0 +1,53 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build & publish release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.22'
+          cache: true
+
+      - name: Go env
+        run: go version && go env GOOS GOARCH CGO_ENABLED
+
+      - name: Build linux/amd64
+        env:
+          CGO_ENABLED: '0'
+          GOOS: linux
+          GOARCH: amd64
+        run: go build -trimpath -ldflags "-s -w" -o sil-cloud-linux-amd64 ./cmd/sil-cloud
+
+      - name: Build linux/arm64
+        env:
+          CGO_ENABLED: '0'
+          GOOS: linux
+          GOARCH: arm64
+        run: go build -trimpath -ldflags "-s -w" -o sil-cloud-linux-arm64 ./cmd/sil-cloud
+
+      - name: Smoke test (version)
+        run: |
+          chmod +x sil-cloud-linux-amd64
+          ./sil-cloud-linux-amd64 version
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            sil-cloud-linux-amd64
+            sil-cloud-linux-arm64
+          generate_release_notes: true
+          fail_on_unmatched_files: true

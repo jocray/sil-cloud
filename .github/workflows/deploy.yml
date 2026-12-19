@@ -1,4 +1,5 @@
 name: Deploy site to GitHub Pages
+
 on:
   push:
     branches: [main]
@@ -7,13 +8,16 @@ on:
       - 'public/**'
       - '.github/workflows/deploy.yml'
   workflow_dispatch:
+
 permissions:
   contents: read
   pages: write
   id-token: write
+
 concurrency:
   group: pages
   cancel-in-progress: true
+
 jobs:
   build:
     name: Build site (_site)
@@ -21,8 +25,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
+
       - name: Assemble site from web/ and public/
         run: |
           set -euo pipefail
@@ -33,6 +39,7 @@ jobs:
           touch _site/.nojekyll
           echo "--- _site ---"
           find _site -maxdepth 3 -print | sort
+
       - name: Check required assets
         run: |
           set -euo pipefail
@@ -47,15 +54,16 @@ jobs:
             _site/js/i18n.js \
             _site/js/ui.js \
             _site/js/hero3d.js \
-            _site/fonts/JOCRAY-Regular.woff2 \
-            _site/fonts/JOCRAY-Bold.woff2 \
+            _site/fonts/Onest-Regular.woff2 \
+            _site/fonts/Onest-SemiBold.woff2 \
+            _site/fonts/Onest-Bold.woff2 \
             _site/image/logo/silcloud.svg \
             _site/image/logo/jocray.png \
-            _site/image/preview/silcloud-banner.png \
-            _site/image/preview/silcloud-banner_ru.png
+            _site/image/preview/silcloud-banner.png
           do
             test -f "$f" || { echo "Missing asset: $f"; exit 1; }
           done
+
       - name: Check internal links resolve
         run: |
           set -euo pipefail
@@ -91,10 +99,12 @@ jobs:
               sys.exit(1)
           print('All internal links OK')
           PY
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+
   deploy:
     name: Deploy to GitHub Pages
     needs: build

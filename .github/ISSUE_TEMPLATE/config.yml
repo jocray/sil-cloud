@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability (private report)
+    url: https://github.com/jocray/sil-cloud/security/advisories/new
+    about: Please report vulnerabilities privately via GitHub Security Advisories — never open a public issue. Include a reproduction with placeholder secrets only.
+  - name: Documentation
+    url: https://jocray.github.io/sil-cloud/
+    about: Quick start, locations, cluster & bot, CLI and the full REST API reference — check the docs before opening an issue.

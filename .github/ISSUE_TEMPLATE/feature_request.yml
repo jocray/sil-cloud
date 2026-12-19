@@ -1,0 +1,34 @@
+name: Feature request
+description: Suggest an improvement or personal-cloud scenario
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the personal-cloud scenario first — what device, what project, what pain — then the proposed behavior.
+
+        Keep the scope in mind: SIL Cloud is **not** a Docker/Kubernetes replacement (no images, namespaces or hard cgroup quotas are planned), and every proposal must fit the **standard-library-only** rule — zero external Go dependencies, no CDN in the console.
+  - type: textarea
+    id: scenario
+    attributes:
+      label: Personal-cloud scenario & problem
+      description: What device is it (old laptop, home server, phone in Termux, a small fleet)? What workload runs there, and what is painful today?
+      placeholder: |
+        An old laptop runs my Telegram bot and a price scraper 24/7.
+        When the scraper spikes at night, I have no way to ...
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: |
+        How should SIL Cloud behave instead? Sketch the console/API/CLI change if you can.
+
+        Constraints: Go standard library only (`go.mod` without `require`), `CGO_ENABLED=0`, a lightweight supervisor with observable quotas for trusted code — honest isolation boundaries stay as they are.
+      placeholder: |
+        Add a per-location schedule so the scraper only runs at night.
+        This could be implemented with the standard library (time.Ticker) without new dependencies ...
+    validations:
+      required: true

@@ -1,0 +1,57 @@
+name: Bug report
+description: Report a bug or unexpected behavior
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug!
+
+        Please **never paste real secrets**: tokens, contents of `daemon.json` / `settings.json`, bot tokens or node tokens. Replace them with placeholders like `my-secret`.
+
+        Security vulnerabilities must not be reported here — use the private **Security Advisories** flow instead (see the issue chooser links).
+  - type: input
+    id: version
+    attributes:
+      label: Version & platform
+      description: Output of `sil-cloud version` and the platform (`uname -sm`; Android/Termux version if applicable).
+      placeholder: "SIL Cloud 0.2.0 (linux/amd64, go1.22.x) · Linux x86_64"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Exact steps, commands and console actions that trigger the bug. Start from a fresh daemon if possible.
+      placeholder: |
+        1. ./sil-cloud serve --data ./tmp-data --token "my-secret"
+        2. Open the console, press "Demo"
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs actual behavior
+      description: What did you expect to happen, and what happened instead?
+      placeholder: |
+        Expected: the demo location starts and opens via /loc/demo/.
+        Actual: the card immediately goes to "crashed".
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs & daemon flags (optional)
+      description: |
+        Daemon launch flags and environment, location logs (`sil-cloud logs <slug> -n 200`), daemon stdout or the event feed — whatever is relevant.
+
+        **Redact all tokens and secrets** before pasting: replace real values with placeholders.
+      placeholder: |
+        ./sil-cloud serve --data ./sil-data --listen 127.0.0.1:8080 --token "REDACTED"
+        [sil] started (port 9001, limits: 256 MB / 0.50 CPU)
+        ...
+      render: shell
+    validations:
+      required: false
