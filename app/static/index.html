@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" dir="ltr">
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -24,15 +24,23 @@
 		</span>
 		<div class="brand-text">
 			<h1>SIL Cloud</h1>
-			<span class="tag">Персональный микро-оркестратор</span>
+			<span class="tag" data-i18n="tagline">Персональный микро-оркестратор</span>
 		</div>
 	</div>
 	<div class="top-actions">
-		<span id="hostChip" class="chip">подключение…</span>
-		<button id="logoutBtn" class="icon-btn hidden" title="Выйти (сбросить токен)">⎋</button>
+		<span id="hostChip" class="chip" data-i18n="connecting">подключение…</span>
+		<select id="langSelect" class="lang-select" aria-label="Язык интерфейса" data-i18n-aria="langAria">
+			<option value="ru">RU</option>
+			<option value="en">EN</option>
+			<option value="de">DE</option>
+			<option value="fr">FR</option>
+			<option value="es">ES</option>
+			<option value="it">IT</option>
+		</select>
+		<button id="logoutBtn" class="icon-btn hidden" title="Выйти (сбросить токен)" data-i18n-title="logout">⎋</button>
 	</div>
 </header>
-<nav id="nodesBar" class="nodes-bar" aria-label="Устройства кластера"></nav>
+<nav id="nodesBar" class="nodes-bar" aria-label="Устройства кластера" data-i18n-aria="nodesAria"></nav>
 <div id="gate" class="gate hidden">
 	<div class="gate-card">
 		<span class="logo big">
@@ -44,63 +52,63 @@
 				</g>
 			</svg>
 		</span>
-		<h2>Требуется токен</h2>
-		<p>Консоль защищена токеном (флаг <code>--token</code> или переменная <code>SIL_TOKEN</code>).</p>
-		<input id="gateInput" type="password" placeholder="Введите токен" autocomplete="current-password">
-		<button id="gateBtn" class="btn btn-primary">Войти</button>
+		<h2 data-i18n="gateTitle">Требуется токен</h2>
+		<p data-i18n-html="gateDesc">Консоль защищена токеном (флаг <code>--token</code> или переменная <code>SIL_TOKEN</code>).</p>
+		<input id="gateInput" type="password" placeholder="Введите токен" data-i18n-ph="gatePh" autocomplete="current-password">
+		<button id="gateBtn" class="btn btn-primary" data-i18n="gateLogin">Войти</button>
 		<p id="gateErr" class="err"></p>
 	</div>
 </div>
 <main id="app" class="wrap">
 	<section id="clusterPanel" class="panel cluster-panel hidden">
 		<div class="host-head">
-			<h2>Кластер устройств</h2>
+			<h2 data-i18n="clusterTitle">Кластер устройств</h2>
 			<span id="clText" class="muted"></span>
 		</div>
 		<div class="meters">
 			<div class="meter-block">
-				<div class="meter-label"><span>RAM кластера</span><span id="clRamText">—</span></div>
+				<div class="meter-label"><span data-i18n="clusterRam">RAM кластера</span><span id="clRamText">—</span></div>
 				<div class="meter"><div id="clRamAlloc" class="alloc"></div><div id="clRamUsed" class="used"></div></div>
 			</div>
 			<div class="meter-block">
-				<div class="meter-label"><span>CPU кластера</span><span id="clCpuText">—</span></div>
+				<div class="meter-label"><span data-i18n="clusterCpu">CPU кластера</span><span id="clCpuText">—</span></div>
 				<div class="meter"><div id="clCpuAlloc" class="alloc"></div><div id="clCpuUsed" class="used"></div></div>
 			</div>
 		</div>
 	</section>
 	<section class="panel host-panel">
 		<div class="host-head">
-			<h2 id="hostTitle">Хост-устройство</h2>
+			<h2 id="hostTitle" data-i18n="hostTitle">Хост-устройство</h2>
 			<span id="hostMeta" class="muted"></span>
 		</div>
 		<div class="meters">
 			<div class="meter-block">
 				<div class="meter-label"><span>RAM</span><span id="ramText">—</span></div>
 				<div class="meter"><div id="ramAlloc" class="alloc"></div><div id="ramUsed" class="used"></div></div>
-				<div id="ramWarn" class="warn hidden">Переподписка RAM: сумма лимитов превышает память хоста</div>
+				<div id="ramWarn" class="warn hidden" data-i18n="ramWarn">Переподписка RAM: сумма лимитов превышает память хоста</div>
 			</div>
 			<div class="meter-block">
 				<div class="meter-label"><span>CPU</span><span id="cpuText">—</span></div>
 				<div class="meter"><div id="cpuAlloc" class="alloc"></div><div id="cpuUsed" class="used"></div></div>
-				<div id="cpuWarn" class="warn hidden">Переподписка CPU: сумма квот превышает число ядер</div>
+				<div id="cpuWarn" class="warn hidden" data-i18n="cpuWarn">Переподписка CPU: сумма квот превышает число ядер</div>
 			</div>
 		</div>
 		<div class="legend">
-			<span><i class="dot dot-alloc"></i>зарезервировано лимитами</span>
-			<span><i class="dot dot-used"></i>реально потребляется</span>
+			<span><i class="dot dot-alloc"></i><span data-i18n="legendAlloc">зарезервировано лимитами</span></span>
+			<span><i class="dot dot-used"></i><span data-i18n="legendUsed">реально потребляется</span></span>
 		</div>
 	</section>
 	<section class="toolbar">
-		<button id="newBtn" class="btn btn-primary">Новая локация</button>
-		<button id="demoBtn" class="btn">Демо</button>
-		<button id="importBtn" class="btn">Импорт .zip</button>
+		<button id="newBtn" class="btn btn-primary" data-i18n="newBtn">Новая локация</button>
+		<button id="demoBtn" class="btn" data-i18n="demoBtn">Демо</button>
+		<button id="importBtn" class="btn" data-i18n="importBtn">Импорт .zip</button>
 		<input id="importFile" type="file" accept=".zip,application/zip" class="hidden">
-		<input id="search" class="search" type="search" placeholder="Поиск по имени или slug…">
+		<input id="search" class="search" type="search" placeholder="Поиск по имени или slug…" data-i18n-ph="searchPh">
 	</section>
 	<section id="cards" class="cards"></section>
-	<p id="empty" class="empty hidden">Локаций пока нет. Создайте первую или нажмите «Демо».</p>
+	<p id="empty" class="empty hidden" data-i18n="empty">Локаций пока нет. Создайте первую или нажмите «Демо».</p>
 	<section class="panel events-panel">
-		<h2>События оркестратора</h2>
+		<h2 data-i18n="eventsTitle">События оркестратора</h2>
 		<div id="events" class="events"></div>
 	</section>
 </main>
@@ -108,105 +116,106 @@
 	<span id="ver">JOCRAY</span> · linux/amd64 · linux/arm64 · Termux
 </footer>
 <dialog id="editDlg">
-	<div class="dlg-head"><h2 id="edTitle">Локация</h2><button class="icon-btn" id="edClose" title="Закрыть">✕</button></div>
+	<div class="dlg-head"><h2 id="edTitle" data-i18n="editTitle">Локация</h2><button class="icon-btn" id="edClose" title="Закрыть" data-i18n-title="closeT">✕</button></div>
 	<div class="dlg-body">
-		<div class="field"><label for="edName">Название</label><input id="edName" type="text" maxlength="100" placeholder="Мой бот"></div>
-		<div class="field" id="edSlugField"><label for="edSlug">Slug (латиница, a-z 0-9 дефис; пусто = авто)</label><input id="edSlug" type="text" maxlength="32" placeholder="my-bot"></div>
-		<div class="field"><label for="edCommand">Команда (sh -c; <code>@demo</code> = встроенный сервер; порт доступен как <code>$SIL_PORT</code>)</label><input id="edCommand" type="text" placeholder="./myapp --port $SIL_PORT"></div>
+		<div class="field"><label for="edName" data-i18n="edName">Название</label><input id="edName" type="text" maxlength="100" placeholder="Мой бот" data-i18n-ph="edNamePh"></div>
+		<div class="field" id="edSlugField"><label for="edSlug" data-i18n="edSlug">Slug (латиница, a-z 0-9 дефис; пусто = авто)</label><input id="edSlug" type="text" maxlength="32" placeholder="my-bot"></div>
+		<div class="field"><label for="edCommand" data-i18n-html="edCommand">Команда (sh -c; <code>@demo</code> = встроенный сервер; порт доступен как <code>$SIL_PORT</code>)</label><input id="edCommand" type="text" placeholder="./myapp --port $SIL_PORT"></div>
 		<div class="grid3">
-			<div class="field"><label for="edRam">RAM лимит, МБ (0 = ∞)</label><input id="edRam" type="number" min="0" step="1" value="256"></div>
-			<div class="field"><label for="edCpu">CPU квота (0 = ∞)</label><input id="edCpu" type="number" min="0" step="0.25" value="1"></div>
-			<div class="field"><label for="edPort">Порт (0 = авто)</label><input id="edPort" type="number" min="0" max="65535" step="1" value="0"></div>
+			<div class="field"><label for="edRam" data-i18n="edRam">RAM лимит, МБ (0 = ∞)</label><input id="edRam" type="number" min="0" step="1" value="256"></div>
+			<div class="field"><label for="edCpu" data-i18n="edCpu">CPU квота (0 = ∞)</label><input id="edCpu" type="number" min="0" step="0.25" value="1"></div>
+			<div class="field"><label for="edPort" data-i18n="edPort">Порт (0 = авто)</label><input id="edPort" type="number" min="0" max="65535" step="1" value="0"></div>
 		</div>
 		<div class="checks">
-			<label class="check-row"><input id="edEnforce" type="checkbox" checked> Контролировать квоты (watchdog)</label>
-			<label class="check-row"><input id="edAutoStart" type="checkbox"> Автозапуск при старте демона</label>
-			<label class="check-row"><input id="edAutoRestart" type="checkbox" checked> Авто-перезапуск при аварии / OOM</label>
+			<label class="check-row"><input id="edEnforce" type="checkbox" checked><span data-i18n="edEnforce">Контролировать квоты (watchdog)</span></label>
+			<label class="check-row"><input id="edAutoStart" type="checkbox"><span data-i18n="edAutoStart">Автозапуск при старте демона</span></label>
+			<label class="check-row"><input id="edAutoRestart" type="checkbox" checked><span data-i18n="edAutoRestart">Авто-перезапуск при аварии / OOM</span></label>
 		</div>
 		<div class="field">
-			<label>ENV-переменные</label>
+			<label data-i18n="edEnv">ENV-переменные</label>
 			<div id="envRows" class="env-rows"></div>
-			<button id="addEnvBtn" class="btn btn-small">+ переменная</button>
+			<button id="addEnvBtn" class="btn btn-small" data-i18n="edAddEnv">+ переменная</button>
 		</div>
 		<p id="edHint" class="hint"></p>
 		<p id="edErr" class="err"></p>
 	</div>
 	<div class="dlg-foot">
-		<button id="edCancel" class="btn">Отмена</button>
-		<button id="edSave" class="btn btn-primary">Сохранить</button>
+		<button id="edCancel" class="btn" data-i18n="cancelBtn">Отмена</button>
+		<button id="edSave" class="btn btn-primary" data-i18n="saveBtn">Сохранить</button>
 	</div>
 </dialog>
 <dialog id="logsDlg">
 	<div class="dlg-head">
-		<h2 id="lgTitle">Логи</h2>
+		<h2 id="lgTitle" data-i18n="logsTitle">Логи</h2>
 		<span class="live"><i class="live-dot"></i>live</span>
-		<button class="icon-btn" id="lgClose" title="Закрыть">✕</button>
+		<button class="icon-btn" id="lgClose" title="Закрыть" data-i18n-title="closeT">✕</button>
 	</div>
 	<div class="log-wrap" id="lgWrap"><div id="lgBody"></div></div>
 </dialog>
 <dialog id="filesDlg">
-	<div class="dlg-head"><h2 id="flTitle">Файлы</h2><button class="icon-btn" id="flClose" title="Закрыть">✕</button></div>
+	<div class="dlg-head"><h2 id="flTitle" data-i18n="filesTitle">Файлы</h2><button class="icon-btn" id="flClose" title="Закрыть" data-i18n-title="closeT">✕</button></div>
 	<div class="dlg-body">
-		<p class="hint">Файлы лежат в рабочей директории локации. ELF-бинарники и скрипты с shebang получают <code>+x</code> автоматически.</p>
+		<p class="hint" data-i18n-html="filesHint">Файлы лежат в рабочей директории локации. ELF-бинарники и скрипты с shebang получают <code>+x</code> автоматически.</p>
 		<div class="file-scroll">
 			<table class="files-table">
-				<thead><tr><th>Путь</th><th>Размер</th><th>+x</th><th></th></tr></thead>
+				<thead><tr><th data-i18n="thPath">Путь</th><th data-i18n="thSize">Размер</th><th>+x</th><th></th></tr></thead>
 				<tbody id="flBody"></tbody>
 			</table>
 		</div>
-		<p id="flEmpty" class="hint hidden">Файлов пока нет.</p>
-		<label class="btn btn-primary upload-label" for="flUpload">⬆ Загрузить файлы</label>
+		<p id="flEmpty" class="hint hidden" data-i18n="filesEmpty">Файлов пока нет.</p>
+		<label class="btn btn-primary upload-label" for="flUpload" data-i18n="uploadBtn">⬆ Загрузить файлы</label>
 		<input id="flUpload" type="file" multiple class="hidden">
 		<p id="flErr" class="err"></p>
 	</div>
 </dialog>
 <dialog id="settingsDlg">
 	<div class="dlg-head">
-		<h2>Интеграции и узлы</h2>
-		<button class="icon-btn" id="stClose" title="Закрыть">✕</button>
+		<h2 data-i18n="settingsTitle">Интеграции и узлы</h2>
+		<button class="icon-btn" id="stClose" title="Закрыть" data-i18n-title="closeT">✕</button>
 	</div>
 	<div class="tabs">
-		<button class="tab active" id="tabBtnNodes" data-tab="nodes">Устройства (кластер)</button>
-		<button class="tab" id="tabBtnInt" data-tab="integrations">Telegram и Webhooks</button>
+		<button class="tab active" id="tabBtnNodes" data-tab="nodes" data-i18n="tabNodes">Устройства (кластер)</button>
+		<button class="tab" id="tabBtnInt" data-tab="integrations" data-i18n="tabInt">Telegram и Webhooks</button>
 	</div>
 	<div class="dlg-body">
 		<div id="tabNodes" class="tab-pane">
-			<p class="hint">Подключите другие устройства с запущенным <code>sil-cloud serve</code>: ноутбук, сервер, смартфон в Termux. Токен узла — это его <code>--token</code>. Настройки хранятся в <code>settings.json</code> (права 0600) локального демона.</p>
+			<p class="hint" data-i18n-html="nodesHint">Подключите другие устройства с запущенным <code>sil-cloud serve</code>: ноутбук, сервер, смартфон в Termux. Токен узла — это его <code>--token</code>. Настройки хранятся в <code>settings.json</code> (права 0600) локального демона.</p>
 			<div id="nodeRows" class="node-rows"></div>
-			<button id="addNodeBtn" class="btn btn-small">+ Добавить устройство</button>
-			<p class="hint">Пустое поле токена у сохранённого узла = оставить прежний токен.</p>
+			<button id="addNodeBtn" class="btn btn-small" data-i18n="addNodeBtn">+ Добавить устройство</button>
+			<p class="hint" data-i18n="tokenHint">Пустое поле токена у сохранённого узла = оставить прежний токен.</p>
 		</div>
 		<div id="tabIntegrations" class="tab-pane hidden">
-			<label class="check-row"><input id="tgEnabled" type="checkbox"> Включить Telegram-бота и алерты</label>
+			<label class="check-row"><input id="tgEnabled" type="checkbox"><span data-i18n="tgEnabled">Включить Telegram-бота и алерты</span></label>
 			<div class="field">
-				<label for="tgToken">Bot Token (от @BotFather)</label>
+				<label for="tgToken" data-i18n="tgToken">Bot Token (от @BotFather)</label>
 				<input id="tgToken" type="password" placeholder="123456789:AA…" autocomplete="off">
 			</div>
-			<label class="check-row"><input id="tgClear" type="checkbox"> Сбросить сохранённый Bot Token</label>
+			<label class="check-row"><input id="tgClear" type="checkbox"><span data-i18n="tgClear">Сбросить сохранённый Bot Token</span></label>
 			<div class="field">
-				<label for="tgChat">Chat ID владельца (сообщения из других чатов игнорируются)</label>
+				<label for="tgChat" data-i18n="tgChat">Chat ID владельца (сообщения из других чатов игнорируются)</label>
 				<input id="tgChat" type="number" step="1" placeholder="123456789">
 			</div>
 			<div class="field">
-				<label>События для алертов</label>
+				<label data-i18n="tgKinds">События для алертов</label>
 				<div id="tgKinds" class="kind-checks"></div>
 			</div>
-			<label class="check-row"><input id="whEnabled" type="checkbox"> Включить Webhook (JSON POST на все события)</label>
+			<label class="check-row"><input id="whEnabled" type="checkbox"><span data-i18n="whEnabled">Включить Webhook (JSON POST на все события)</span></label>
 			<div class="field">
 				<label for="whUrl">Webhook URL</label>
 				<input id="whUrl" type="text" placeholder="https://example.com/hook">
 			</div>
-			<p class="hint">Бот работает через getUpdates (long polling) — белый IP и проброс портов не нужны, работает и за NAT на смартфоне. Команды: /status, /list, /start, /stop, /restart, /logs, /help.</p>
+			<p class="hint" data-i18n="botHint">Бот работает через getUpdates (long polling) — белый IP и проброс портов не нужны, работает и за NAT на смартфоне. Команды: /status, /list, /start, /stop, /restart, /logs, /help.</p>
 		</div>
 		<p id="stErr" class="err"></p>
 	</div>
 	<div class="dlg-foot">
-		<button id="stTest" class="btn">Отправить тест</button>
-		<button id="stCancel" class="btn">Отмена</button>
-		<button id="stSave" class="btn btn-primary">Сохранить</button>
+		<button id="stTest" class="btn" data-i18n="testBtn">Отправить тест</button>
+		<button id="stCancel" class="btn" data-i18n="cancelBtn">Отмена</button>
+		<button id="stSave" class="btn btn-primary" data-i18n="saveBtn">Сохранить</button>
 	</div>
 </dialog>
 <div id="toast" class="toast hidden"></div>
+<script src="i18n.js"></script>
 <script src="utils.js"></script>
 <script src="dialogs.js"></script>
 <script src="app.js"></script>
